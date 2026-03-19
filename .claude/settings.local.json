@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree -L 2 -d /c/Users/USER/Documents/GitHub/SmartClinic-Mobile-Clinic-Management-System --ignore node_modules)"
+    ]
+  }
+}
