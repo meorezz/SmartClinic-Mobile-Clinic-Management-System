@@ -370,6 +370,6 @@ This project is licensed under the terms of the [MIT License](LICENSE).
 
 <div align="center">
 
-**Built with** &hearts; **by the SmartClinic Team**
+**Built with** &hearts; **by Meorezz, UNIMAS Final Year Software Engineering**
 
 </div>
