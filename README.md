@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/SmartClinic.jpg" alt="SmartClinic Banner" width="800"/>
+
 # SmartClinic
 
 ### Mobile Clinic Management System
