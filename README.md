@@ -1,6 +1,6 @@
 <div align="center">
 
-# SmartClinic.jpeg
+# "SmartClinic.jpeg"
 # SmartClinic
 
 ### Mobile Clinic Management System
