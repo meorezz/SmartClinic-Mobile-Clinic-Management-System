@@ -1,0 +1,278 @@
+import { API_ENDPOINTS } from '@/constants/api';
+import type {
+  LoginResponse,
+  User,
+  Appointment,
+  Doctor,
+  Patient,
+  MedicalRecord,
+  Prescription,
+  Billing,
+  AppointmentSummaryReport,
+  RevenueReport,
+  PatientVisitsReport,
+} from '@/types';
+
+// In-memory token storage (no native module dependencies)
+let _token: string | null = null;
+
+export async function getToken(): Promise<string | null> {
+  return _token;
+}
+
+export async function setToken(token: string): Promise<void> {
+  _token = token;
+}
+
+export async function removeToken(): Promise<void> {
+  _token = null;
+}
+
+async function authFetch(url: string, options: RequestInit = {}): Promise<Response> {
+  const token = await getToken();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...(options.headers as Record<string, string>),
+  };
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  return fetch(url, { ...options, headers });
+}
+
+async function handleResponse<T>(response: Response): Promise<T> {
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error || data.message || 'Request failed');
+  }
+  return data as T;
+}
+
+// Auth
+export async function login(username: string, password: string): Promise<LoginResponse> {
+  const res = await fetch(API_ENDPOINTS.login, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  });
+  return handleResponse<LoginResponse>(res);
+}
+
+export async function register(data: Record<string, string>): Promise<User> {
+  const res = await fetch(API_ENDPOINTS.register, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  return handleResponse<User>(res);
+}
+
+export async function getProfile(): Promise<User> {
+  const res = await authFetch(API_ENDPOINTS.profile);
+  return handleResponse<User>(res);
+}
+
+// Doctors
+export async function getDoctors(): Promise<Doctor[]> {
+  const res = await authFetch(API_ENDPOINTS.doctors);
+  return handleResponse<Doctor[]>(res);
+}
+
+export async function getDoctor(id: number): Promise<Doctor> {
+  const res = await authFetch(`${API_ENDPOINTS.doctors}/${id}`);
+  return handleResponse<Doctor>(res);
+}
+
+// Patients
+export async function getPatients(): Promise<Patient[]> {
+  const res = await authFetch(API_ENDPOINTS.patients);
+  return handleResponse<Patient[]>(res);
+}
+
+export async function getPatient(id: number): Promise<Patient> {
+  const res = await authFetch(`${API_ENDPOINTS.patients}/${id}`);
+  return handleResponse<Patient>(res);
+}
+
+// Appointments
+export async function getAppointments(): Promise<Appointment[]> {
+  const res = await authFetch(API_ENDPOINTS.appointments);
+  return handleResponse<Appointment[]>(res);
+}
+
+export async function getAppointment(id: number): Promise<Appointment> {
+  const res = await authFetch(`${API_ENDPOINTS.appointments}/${id}`);
+  return handleResponse<Appointment>(res);
+}
+
+export async function bookAppointment(data: {
+  doctor_id: number;
+  appointment_date: string;
+  appointment_time: string;
+  reason?: string;
+  notes?: string;
+}): Promise<Appointment> {
+  const res = await authFetch(API_ENDPOINTS.appointments, {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+  return handleResponse<Appointment>(res);
+}
+
+export async function updateAppointment(
+  id: number,
+  data: Partial<Appointment>
+): Promise<Appointment> {
+  const res = await authFetch(`${API_ENDPOINTS.appointments}/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+  return handleResponse<Appointment>(res);
+}
+
+export async function cancelAppointment(id: number): Promise<Appointment> {
+  const res = await authFetch(`${API_ENDPOINTS.appointments}/${id}/cancel`, {
+    method: 'PUT',
+  });
+  return handleResponse<Appointment>(res);
+}
+
+export async function getAvailableSlots(
+  doctorId: number,
+  date: string
+): Promise<string[]> {
+  const res = await authFetch(
+    `${API_ENDPOINTS.availableSlots}?doctor_id=${doctorId}&date=${date}`
+  );
+  return handleResponse<string[]>(res);
+}
+
+// Medical Records
+export async function getPatientMedicalRecords(patientId: number): Promise<MedicalRecord[]> {
+  const res = await authFetch(`${API_ENDPOINTS.medicalRecords}/patient/${patientId}`);
+  return handleResponse<MedicalRecord[]>(res);
+}
+
+export async function getMedicalRecord(id: number): Promise<MedicalRecord> {
+  const res = await authFetch(`${API_ENDPOINTS.medicalRecords}/${id}`);
+  return handleResponse<MedicalRecord>(res);
+}
+
+export async function createMedicalRecord(data: {
+  patient_id: number;
+  appointment_id: number;
+  diagnosis: string;
+  symptoms?: string;
+  treatment?: string;
+}): Promise<MedicalRecord> {
+  const res = await authFetch(API_ENDPOINTS.medicalRecords, {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+  return handleResponse<MedicalRecord>(res);
+}
+
+// Prescriptions
+export async function getPatientPrescriptions(patientId: number): Promise<Prescription[]> {
+  const res = await authFetch(`${API_ENDPOINTS.prescriptions}/patient/${patientId}`);
+  return handleResponse<Prescription[]>(res);
+}
+
+export async function getRecordPrescriptions(recordId: number): Promise<Prescription[]> {
+  const res = await authFetch(`${API_ENDPOINTS.prescriptions}/record/${recordId}`);
+  return handleResponse<Prescription[]>(res);
+}
+
+export async function createPrescription(data: {
+  record_id: number;
+  medication_name: string;
+  dosage: string;
+  frequency: string;
+  duration?: string;
+  instructions?: string;
+}): Promise<Prescription> {
+  const res = await authFetch(API_ENDPOINTS.prescriptions, {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+  return handleResponse<Prescription>(res);
+}
+
+// Billing
+export async function getPatientBillings(patientId: number): Promise<Billing[]> {
+  const res = await authFetch(`${API_ENDPOINTS.billing}/patient/${patientId}`);
+  return handleResponse<Billing[]>(res);
+}
+
+export async function getAllBillings(): Promise<Billing[]> {
+  const res = await authFetch(API_ENDPOINTS.billing);
+  return handleResponse<Billing[]>(res);
+}
+
+export async function getBilling(id: number): Promise<Billing> {
+  const res = await authFetch(`${API_ENDPOINTS.billing}/${id}`);
+  return handleResponse<Billing>(res);
+}
+
+export async function createBilling(data: {
+  appointment_id: number;
+  total_amount: number;
+  description?: string;
+}): Promise<Billing> {
+  const res = await authFetch(API_ENDPOINTS.billing, {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+  return handleResponse<Billing>(res);
+}
+
+export async function payBilling(
+  id: number,
+  paymentMethod: string
+): Promise<Billing> {
+  const res = await authFetch(`${API_ENDPOINTS.billing}/${id}/pay`, {
+    method: 'PUT',
+    body: JSON.stringify({ payment_method: paymentMethod }),
+  });
+  return handleResponse<Billing>(res);
+}
+
+// Reports
+export async function getAppointmentSummary(
+  startDate?: string,
+  endDate?: string
+): Promise<AppointmentSummaryReport> {
+  const params = new URLSearchParams();
+  if (startDate) params.append('start_date', startDate);
+  if (endDate) params.append('end_date', endDate);
+  const res = await authFetch(
+    `${API_ENDPOINTS.reports.appointmentSummary}?${params.toString()}`
+  );
+  return handleResponse<AppointmentSummaryReport>(res);
+}
+
+export async function getRevenueReport(
+  startDate?: string,
+  endDate?: string
+): Promise<RevenueReport> {
+  const params = new URLSearchParams();
+  if (startDate) params.append('start_date', startDate);
+  if (endDate) params.append('end_date', endDate);
+  const res = await authFetch(
+    `${API_ENDPOINTS.reports.revenue}?${params.toString()}`
+  );
+  return handleResponse<RevenueReport>(res);
+}
+
+export async function getPatientVisitsReport(
+  startDate?: string,
+  endDate?: string
+): Promise<PatientVisitsReport> {
+  const params = new URLSearchParams();
+  if (startDate) params.append('start_date', startDate);
+  if (endDate) params.append('end_date', endDate);
+  const res = await authFetch(
+    `${API_ENDPOINTS.reports.patientVisits}?${params.toString()}`
+  );
+  return handleResponse<PatientVisitsReport>(res);
+}

@@ -1,7 +1,17 @@
 {
   "permissions": {
     "allow": [
-      "Bash(tree -L 2 -d /c/Users/USER/Documents/GitHub/SmartClinic-Mobile-Clinic-Management-System --ignore node_modules)"
+      "Bash(tree -L 2 -d /c/Users/USER/Documents/GitHub/SmartClinic-Mobile-Clinic-Management-System --ignore node_modules)",
+      "Read(//c/Users/USER/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/4fac27ad-7bc2-4c66-9fe2-da0baed6f54c/2fb9310a-cc45-42ac-8645-0a1dc5bb994d/skills/docx/**)",
+      "Bash(python scripts/office/unpack.py \"C:\\\\Users\\\\USER\\\\Desktop\\\\FYP\\\\Final Report Finalize Ver.\\(84477\\) \\(3\\).docx\" unpacked/)",
+      "Bash(pandoc \"C:\\\\Users\\\\USER\\\\Desktop\\\\FYP\\\\Final Report Finalize Ver.\\(84477\\) \\(3\\).docx\" -o /tmp/report.md)",
+      "Read(//tmp/**)",
+      "Bash(pandoc 'C:\\\\Users\\\\USER\\\\Desktop\\\\FYP\\\\Final Report Finalize Ver.\\(84477\\) \\(3\\).docx' -t plain)",
+      "Bash(find C:UsersUSERDocumentsGitHubSmartClinic-Mobile-Clinic-Management-System -type f -name *.dart -o -name *.yaml -o -name *.json)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx expo:*)",
+      "Bash(npm uninstall:*)"
     ]
   }
 }
