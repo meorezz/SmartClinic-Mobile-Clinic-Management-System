@@ -53,6 +53,7 @@ export default function PatientDashboard() {
   const quickActions = [
     { icon: 'calendar-outline' as const, label: 'Book\nAppointment', route: '/(patient)/appointments' },
     { icon: 'time-outline' as const, label: 'My\nAppointments', route: '/(patient)/appointments' },
+    { icon: 'document-text-outline' as const, label: 'Medical\nRecords', route: '/(patient)/medical-records' },
     { icon: 'medkit-outline' as const, label: 'View\nPrescriptions', route: '/(patient)/prescriptions' },
     { icon: 'card-outline' as const, label: 'Billing &\nPayments', route: '/(patient)/billing' },
   ];

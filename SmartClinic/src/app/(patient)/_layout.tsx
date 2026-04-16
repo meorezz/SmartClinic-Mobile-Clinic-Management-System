@@ -47,6 +47,15 @@ export default function PatientLayout() {
         }}
       />
       <Tabs.Screen
+        name="medical-records"
+        options={{
+          title: 'Records',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="document-text-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="prescriptions"
         options={{
           title: 'Prescriptions',

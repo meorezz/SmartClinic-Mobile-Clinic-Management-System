@@ -122,10 +122,15 @@ export default function LoginScreen() {
             )}
           </TouchableOpacity>
 
-          {selectedRole === 'Patient' && (
+          {(selectedRole === 'Patient' || selectedRole === 'Doctor') && (
             <View style={styles.registerRow}>
               <Text style={styles.registerText}>Don't have an account? </Text>
-              <TouchableOpacity onPress={() => router.push('/register')}>
+              <TouchableOpacity
+                onPress={() =>
+                  router.push(
+                    selectedRole === 'Doctor' ? '/register-doctor' : '/register'
+                  )
+                }>
                 <Text style={styles.registerLink}>Register</Text>
               </TouchableOpacity>
             </View>

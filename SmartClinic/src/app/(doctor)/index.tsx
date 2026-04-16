@@ -17,6 +17,15 @@ import { useAuth } from '@/context/AuthContext';
 import * as api from '@/services/api';
 import type { Appointment } from '@/types';
 
+function formatDisplayDate(dateStr: string): string {
+  try {
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-MY', { weekday: 'short', month: 'short', day: 'numeric' });
+  } catch {
+    return dateStr;
+  }
+}
+
 export default function DoctorDashboard() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -53,15 +62,56 @@ export default function DoctorDashboard() {
   const confirmedCount = appointments.filter((a) => a.status === 'Confirmed').length;
   const completedCount = appointments.filter((a) => a.status === 'Completed').length;
 
+  // Next 5 upcoming appointments (today + future, pending/confirmed only)
   const upcomingAppointments = appointments
-    .filter((a) => a.status === 'Pending' || a.status === 'Confirmed')
+    .filter(
+      (a) =>
+        (a.status === 'Pending' || a.status === 'Confirmed') &&
+        a.appointment_date >= todayStr
+    )
+    .sort((a, b) => {
+      const dateCompare = a.appointment_date.localeCompare(b.appointment_date);
+      return dateCompare !== 0 ? dateCompare : a.appointment_time.localeCompare(b.appointment_time);
+    })
     .slice(0, 5);
+
+  // Unique patient count
+  const uniquePatients = new Set(appointments.map((a) => a.patient_id)).size;
+
+  const quickActions = [
+    {
+      icon: 'calendar-outline' as const,
+      label: 'My\nAppointments',
+      route: '/(doctor)/appointments',
+      color: AppColors.primary,
+    },
+    {
+      icon: 'clipboard-outline' as const,
+      label: 'Start\nConsultation',
+      route: '/(doctor)/consultation',
+      color: AppColors.secondary,
+    },
+    {
+      icon: 'people-outline' as const,
+      label: 'Patient\nRecords',
+      route: '/(doctor)/patients',
+      color: AppColors.confirmed,
+    },
+    {
+      icon: 'medkit-outline' as const,
+      label: 'Write\nPrescription',
+      route: '/(doctor)/prescriptions',
+      color: AppColors.pending,
+    },
+  ];
 
   return (
     <ScrollView
       style={[styles.container, { paddingTop: insets.top }]}
       contentContainerStyle={{ paddingBottom: insets.bottom + 80 }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />}>
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />
+      }>
       {/* Greeting */}
       <View style={styles.greeting}>
         <View>
@@ -99,27 +149,56 @@ export default function DoctorDashboard() {
       {/* Quick Actions */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Quick Actions</Text>
-        <View style={styles.actionsRow}>
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/(doctor)/consultation')}>
-            <Ionicons name="clipboard-outline" size={24} color={AppColors.primary} />
-            <Text style={styles.actionLabel}>Record{'\n'}Consultation</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/(doctor)/prescriptions')}>
-            <Ionicons name="medkit-outline" size={24} color={AppColors.secondary} />
-            <Text style={styles.actionLabel}>Create{'\n'}Prescription</Text>
-          </TouchableOpacity>
+        <View style={styles.actionsGrid}>
+          {quickActions.map((action) => (
+            <TouchableOpacity
+              key={action.label}
+              style={styles.actionCard}
+              onPress={() => router.push(action.route as any)}
+              activeOpacity={0.7}>
+              <View style={[styles.actionIconBg, { backgroundColor: action.color + '18' }]}>
+                <Ionicons name={action.icon} size={24} color={action.color} />
+              </View>
+              <Text style={styles.actionLabel}>{action.label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      {/* Overview bar */}
+      <View style={styles.section}>
+        <View style={styles.overviewBar}>
+          <View style={styles.overviewItem}>
+            <Ionicons name="people" size={18} color={AppColors.primary} />
+            <Text style={styles.overviewValue}>{uniquePatients}</Text>
+            <Text style={styles.overviewLabel}>Total Patients</Text>
+          </View>
+          <View style={styles.overviewDivider} />
+          <View style={styles.overviewItem}>
+            <Ionicons name="checkmark-done" size={18} color={AppColors.confirmed} />
+            <Text style={styles.overviewValue}>{completedCount}</Text>
+            <Text style={styles.overviewLabel}>Consultations</Text>
+          </View>
+          <View style={styles.overviewDivider} />
+          <View style={styles.overviewItem}>
+            <Ionicons name="today" size={18} color={AppColors.pending} />
+            <Text style={styles.overviewValue}>{todayAppointments.length}</Text>
+            <Text style={styles.overviewLabel}>Today's Queue</Text>
+          </View>
         </View>
       </View>
 
       {/* Upcoming Appointments */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Upcoming Appointments</Text>
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Upcoming Appointments</Text>
+          <TouchableOpacity onPress={() => router.push('/(doctor)/appointments')}>
+            <Text style={styles.seeAll}>See All</Text>
+          </TouchableOpacity>
+        </View>
         {upcomingAppointments.length === 0 ? (
           <View style={styles.emptyCard}>
+            <Ionicons name="calendar-outline" size={36} color={AppColors.textLight} />
             <Text style={styles.emptyText}>No upcoming appointments</Text>
           </View>
         ) : (
@@ -134,7 +213,7 @@ export default function DoctorDashboard() {
                     {apt.patient?.full_name || `Patient #${apt.patient_id}`}
                   </Text>
                   <Text style={styles.aptTime}>
-                    {apt.appointment_date} at {apt.appointment_time}
+                    {formatDisplayDate(apt.appointment_date)} at {apt.appointment_time}
                   </Text>
                 </View>
                 <StatusBadge status={apt.status} />
@@ -190,10 +269,23 @@ const styles = StyleSheet.create({
   statNumber: { fontSize: 20, fontWeight: '700', color: AppColors.text },
   statLabel: { fontSize: 11, color: AppColors.textSecondary, marginTop: 2 },
   section: { paddingHorizontal: 20, marginTop: 24 },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 14,
+  },
   sectionTitle: { fontSize: 18, fontWeight: '700', color: AppColors.text, marginBottom: 14 },
-  actionsRow: { flexDirection: 'row', gap: 12 },
+  seeAll: { fontSize: 14, fontWeight: '600', color: AppColors.primary, marginBottom: 14 },
+
+  // Quick actions grid
+  actionsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
   actionCard: {
-    flex: 1,
+    width: '47%',
     backgroundColor: AppColors.white,
     borderRadius: 16,
     padding: 16,
@@ -202,6 +294,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: AppColors.border,
   },
+  actionIconBg: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   actionLabel: {
     fontSize: 13,
     fontWeight: '600',
@@ -209,11 +308,35 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 18,
   },
+
+  // Overview bar
+  overviewBar: {
+    flexDirection: 'row',
+    backgroundColor: AppColors.white,
+    borderRadius: 16,
+    paddingVertical: 16,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+  },
+  overviewItem: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 4,
+  },
+  overviewValue: { fontSize: 18, fontWeight: '700', color: AppColors.text },
+  overviewLabel: { fontSize: 11, color: AppColors.textSecondary },
+  overviewDivider: {
+    width: 1,
+    backgroundColor: AppColors.border,
+  },
+
+  // Appointment cards
   emptyCard: {
     backgroundColor: AppColors.white,
     borderRadius: 14,
     padding: 24,
     alignItems: 'center',
+    gap: 8,
     borderWidth: 1,
     borderColor: AppColors.border,
   },
