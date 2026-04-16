@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import jwt_required, get_jwt
 from app import db
 from app.models.billing import Billing
 from app.models.appointment import Appointment
@@ -12,8 +12,8 @@ billing_bp = Blueprint("billing", __name__)
 @jwt_required()
 def generate_bill():
     """FR8: Billing Generation - Allow clinic staff to generate bills."""
-    identity = get_jwt_identity()
-    if identity["role"] not in ["Staff", "Admin"]:
+    claims = get_jwt()
+    if claims.get("role") not in ["Staff", "Admin"]:
         return jsonify({"error": "Only clinic staff can generate bills"}), 403
 
     data = request.get_json()
@@ -47,11 +47,11 @@ def generate_bill():
 @jwt_required()
 def make_payment(billing_id):
     """FR9: Online Payment - Allow patients to make online payments."""
-    identity = get_jwt_identity()
+    claims = get_jwt()
     bill = Billing.query.get_or_404(billing_id)
 
     # Patients can only pay their own bills
-    if identity["role"] == "Patient" and identity.get("patient_id") != bill.patient_id:
+    if claims.get("role") == "Patient" and claims.get("patient_id") != bill.patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     data = request.get_json()
@@ -74,8 +74,8 @@ def make_payment(billing_id):
 @jwt_required()
 def get_patient_bills(patient_id):
     """Get all bills for a patient."""
-    identity = get_jwt_identity()
-    if identity["role"] == "Patient" and identity.get("patient_id") != patient_id:
+    claims = get_jwt()
+    if claims.get("role") == "Patient" and claims.get("patient_id") != patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     bills = Billing.query.filter_by(patient_id=patient_id).order_by(
@@ -90,8 +90,8 @@ def get_bill(billing_id):
     """Get a specific bill."""
     bill = Billing.query.get_or_404(billing_id)
 
-    identity = get_jwt_identity()
-    if identity["role"] == "Patient" and identity.get("patient_id") != bill.patient_id:
+    claims = get_jwt()
+    if claims.get("role") == "Patient" and claims.get("patient_id") != bill.patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     return jsonify(bill.to_dict()), 200
@@ -101,8 +101,8 @@ def get_bill(billing_id):
 @jwt_required()
 def get_all_bills():
     """Get all bills (staff/admin only)."""
-    identity = get_jwt_identity()
-    if identity["role"] not in ["Staff", "Admin"]:
+    claims = get_jwt()
+    if claims.get("role") not in ["Staff", "Admin"]:
         return jsonify({"error": "Unauthorized"}), 403
 
     bills = Billing.query.order_by(Billing.created_at.desc()).all()

@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import jwt_required, get_jwt
 from app import db
 from app.models.appointment import Appointment
 from app.models.doctor import Doctor
@@ -12,9 +12,11 @@ appointments_bp = Blueprint("appointments", __name__)
 @jwt_required()
 def book_appointment():
     """FR3: Appointment Booking - Allow patients to book appointments online."""
-    identity = get_jwt_identity()
-    if identity["role"] != "Patient":
+    claims = get_jwt()
+    if claims.get("role") != "Patient":
         return jsonify({"error": "Only patients can book appointments"}), 403
+    if not claims.get("patient_id"):
+        return jsonify({"error": "Unauthorized"}), 403
 
     data = request.get_json()
     required = ["doctor_id", "appointment_date", "appointment_time"]
@@ -40,7 +42,7 @@ def book_appointment():
         return jsonify({"error": "This time slot is already booked"}), 409
 
     appointment = Appointment(
-        patient_id=identity["patient_id"],
+        patient_id=claims["patient_id"],
         doctor_id=data["doctor_id"],
         appointment_date=appt_date,
         appointment_time=appt_time,
@@ -61,15 +63,19 @@ def book_appointment():
 @jwt_required()
 def get_appointments():
     """FR4: View Appointments - Allow patients and doctors to view schedules."""
-    identity = get_jwt_identity()
-    role = identity["role"]
+    claims = get_jwt()
+    role = claims.get("role")
 
     if role == "Patient":
-        appointments = Appointment.query.filter_by(patient_id=identity["patient_id"]).order_by(
+        if not claims.get("patient_id"):
+            return jsonify({"error": "Unauthorized"}), 403
+        appointments = Appointment.query.filter_by(patient_id=claims["patient_id"]).order_by(
             Appointment.appointment_date.desc()
         ).all()
     elif role == "Doctor":
-        appointments = Appointment.query.filter_by(doctor_id=identity["doctor_id"]).order_by(
+        if not claims.get("doctor_id"):
+            return jsonify({"error": "Unauthorized"}), 403
+        appointments = Appointment.query.filter_by(doctor_id=claims["doctor_id"]).order_by(
             Appointment.appointment_date.desc()
         ).all()
     elif role in ["Staff", "Admin"]:
@@ -92,12 +98,12 @@ def get_appointment(appointment_id):
 @jwt_required()
 def update_appointment(appointment_id):
     """FR5: Appointment Management - Allow clinic staff to manage/update appointments."""
-    identity = get_jwt_identity()
+    claims = get_jwt()
     appointment = Appointment.query.get_or_404(appointment_id)
 
     # Staff/Admin can update any appointment; patients can only cancel their own
-    if identity["role"] == "Patient":
-        if identity.get("patient_id") != appointment.patient_id:
+    if claims.get("role") == "Patient":
+        if claims.get("patient_id") != appointment.patient_id:
             return jsonify({"error": "Unauthorized"}), 403
 
     data = request.get_json()
@@ -124,10 +130,10 @@ def update_appointment(appointment_id):
 @jwt_required()
 def cancel_appointment(appointment_id):
     """Cancel an appointment."""
-    identity = get_jwt_identity()
+    claims = get_jwt()
     appointment = Appointment.query.get_or_404(appointment_id)
 
-    if identity["role"] == "Patient" and identity.get("patient_id") != appointment.patient_id:
+    if claims.get("role") == "Patient" and claims.get("patient_id") != appointment.patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     appointment.status = "Cancelled"

@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import jwt_required, get_jwt
 from app import db
 from app.models.medical_record import MedicalRecord
 from app.models.appointment import Appointment
@@ -11,8 +11,8 @@ medical_records_bp = Blueprint("medical_records", __name__)
 @jwt_required()
 def create_medical_record():
     """FR6: Consultation Recording - Allow doctors to record consultation details."""
-    identity = get_jwt_identity()
-    if identity["role"] != "Doctor":
+    claims = get_jwt()
+    if claims.get("role") != "Doctor":
         return jsonify({"error": "Only doctors can create medical records"}), 403
 
     data = request.get_json()
@@ -25,7 +25,7 @@ def create_medical_record():
     appointment = Appointment.query.get(data["appointment_id"])
     if not appointment:
         return jsonify({"error": "Appointment not found"}), 404
-    if appointment.doctor_id != identity.get("doctor_id"):
+    if appointment.doctor_id != claims.get("doctor_id"):
         return jsonify({"error": "This appointment is not assigned to you"}), 403
 
     record = MedicalRecord(
@@ -51,10 +51,10 @@ def create_medical_record():
 @jwt_required()
 def get_patient_records(patient_id):
     """View medical history for a patient."""
-    identity = get_jwt_identity()
+    claims = get_jwt()
 
     # Patients can only view their own records
-    if identity["role"] == "Patient" and identity.get("patient_id") != patient_id:
+    if claims.get("role") == "Patient" and claims.get("patient_id") != patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     records = MedicalRecord.query.filter_by(patient_id=patient_id).order_by(
@@ -70,8 +70,8 @@ def get_medical_record(record_id):
     """Get a specific medical record."""
     record = MedicalRecord.query.get_or_404(record_id)
 
-    identity = get_jwt_identity()
-    if identity["role"] == "Patient" and identity.get("patient_id") != record.patient_id:
+    claims = get_jwt()
+    if claims.get("role") == "Patient" and claims.get("patient_id") != record.patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     result = record.to_dict()
@@ -83,8 +83,8 @@ def get_medical_record(record_id):
 @jwt_required()
 def update_medical_record(record_id):
     """Update a medical record (doctor only)."""
-    identity = get_jwt_identity()
-    if identity["role"] != "Doctor":
+    claims = get_jwt()
+    if claims.get("role") != "Doctor":
         return jsonify({"error": "Only doctors can update medical records"}), 403
 
     record = MedicalRecord.query.get_or_404(record_id)

@@ -1,11 +1,12 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import jwt_required, get_jwt
 from app import db
 from app.models.doctor import Doctor
 
 doctors_bp = Blueprint("doctors", __name__)
 
 
+@doctors_bp.route("", methods=["GET"])
 @doctors_bp.route("/", methods=["GET"])
 @jwt_required()
 def get_all_doctors():
@@ -26,10 +27,11 @@ def get_doctor(doctor_id):
 @jwt_required()
 def update_doctor(doctor_id):
     """Update doctor details."""
-    identity = get_jwt_identity()
-    if identity["role"] == "Doctor" and identity.get("doctor_id") != doctor_id:
+    claims = get_jwt()
+    role = claims.get("role")
+    if role == "Doctor" and claims.get("doctor_id") != doctor_id:
         return jsonify({"error": "Unauthorized"}), 403
-    if identity["role"] not in ["Doctor", "Admin"]:
+    if role not in ["Doctor", "Admin"]:
         return jsonify({"error": "Unauthorized"}), 403
 
     doctor = Doctor.query.get_or_404(doctor_id)

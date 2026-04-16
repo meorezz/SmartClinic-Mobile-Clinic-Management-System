@@ -144,7 +144,8 @@ export async function getAvailableSlots(
   const res = await authFetch(
     `${API_ENDPOINTS.availableSlots}?doctor_id=${doctorId}&date=${date}`
   );
-  return handleResponse<string[]>(res);
+  const data = await handleResponse<{ available_slots: string[] }>(res);
+  return data.available_slots;
 }
 
 // Medical Records

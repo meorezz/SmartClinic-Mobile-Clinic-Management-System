@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useCallback, useState, useMemo } from 'react';
+import React, { useCallback, useState, useMemo, useEffect } from 'react';
 import {
   View,
   Text,
@@ -59,6 +59,7 @@ export default function PatientAppointments() {
   const insets = useSafeAreaInsets();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
+  const [doctorsLoadError, setDoctorsLoadError] = useState<string | null>(null);
   const [showBooking, setShowBooking] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -87,12 +88,23 @@ export default function PatientAppointments() {
   const nextDays = useMemo(() => generateNextDays(14), []);
 
   const loadData = useCallback(async () => {
+    // Load independently so one failing request doesn't hide the doctor list.
     try {
-      const [appts, docs] = await Promise.all([api.getAppointments(), api.getDoctors()]);
+      const appts = await api.getAppointments();
       setAppointments(appts);
-      setDoctors(docs);
-    } catch {
-      // ignore
+    } catch (err) {
+      console.warn('Failed to load appointments', err);
+    }
+
+    try {
+      const docs = await api.getDoctors();
+      // Keep UI stable/predictable.
+      setDoctorsLoadError(null);
+      setDoctors([...docs].sort((a, b) => a.full_name.localeCompare(b.full_name)));
+    } catch (err) {
+      console.warn('Failed to load doctors', err);
+      const message = err instanceof Error ? err.message : 'Failed to load doctors';
+      setDoctorsLoadError(message);
     }
   }, []);
 
@@ -101,6 +113,13 @@ export default function PatientAppointments() {
       loadData();
     }, [loadData])
   );
+
+  // Ensure doctor list is loaded when user opens the booking modal.
+  useEffect(() => {
+    if (showBooking && doctors.length === 0) {
+      loadData();
+    }
+  }, [showBooking, doctors.length, loadData]);
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -397,43 +416,55 @@ export default function PatientAppointments() {
             {bookingStep === 1 && (
               <>
                 <Text style={styles.fieldLabel}>Choose a Doctor</Text>
-                {doctors.map((doc) => (
-                  <TouchableOpacity
-                    key={doc.doctor_id}
-                    style={[
-                      styles.doctorCard,
-                      selectedDoctor === doc.doctor_id && styles.doctorCardActive,
-                    ]}
-                    onPress={() => setSelectedDoctor(doc.doctor_id)}>
-                    <View style={[
-                      styles.doctorAvatarBg,
-                      selectedDoctor === doc.doctor_id && styles.doctorAvatarBgActive,
-                    ]}>
-                      <Ionicons
-                        name="person"
-                        size={22}
-                        color={selectedDoctor === doc.doctor_id ? AppColors.white : AppColors.primary}
-                      />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={[
-                        styles.doctorCardName,
-                        selectedDoctor === doc.doctor_id && styles.doctorCardNameActive,
-                      ]}>
-                        Dr. {doc.full_name}
-                      </Text>
-                      <Text style={[
-                        styles.doctorCardSpec,
-                        selectedDoctor === doc.doctor_id && styles.doctorCardSpecActive,
-                      ]}>
-                        {doc.specialization}
-                      </Text>
-                    </View>
-                    {selectedDoctor === doc.doctor_id && (
-                      <Ionicons name="checkmark-circle" size={24} color={AppColors.white} />
-                    )}
-                  </TouchableOpacity>
-                ))}
+                {doctors.length === 0 ? (
+                  <View style={styles.noSlotsMsg}>
+                    <Ionicons name="information-circle-outline" size={18} color={AppColors.textLight} />
+                    <Text style={styles.noSlotsMsgText}>
+                      {doctorsLoadError ? doctorsLoadError : 'No doctors found. Please try again later.'}
+                    </Text>
+                  </View>
+                ) : (
+                  doctors.map((doc) => (
+                    <TouchableOpacity
+                      key={doc.doctor_id}
+                      style={[
+                        styles.doctorCard,
+                        selectedDoctor === doc.doctor_id && styles.doctorCardActive,
+                      ]}
+                      onPress={() => setSelectedDoctor(doc.doctor_id)}>
+                      <View
+                        style={[
+                          styles.doctorAvatarBg,
+                          selectedDoctor === doc.doctor_id && styles.doctorAvatarBgActive,
+                        ]}>
+                        <Ionicons
+                          name="person"
+                          size={22}
+                          color={selectedDoctor === doc.doctor_id ? AppColors.white : AppColors.primary}
+                        />
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Text
+                          style={[
+                            styles.doctorCardName,
+                            selectedDoctor === doc.doctor_id && styles.doctorCardNameActive,
+                          ]}>
+                          Dr. {doc.full_name}
+                        </Text>
+                        <Text
+                          style={[
+                            styles.doctorCardSpec,
+                            selectedDoctor === doc.doctor_id && styles.doctorCardSpecActive,
+                          ]}>
+                        {doc.specialization} | Lic. {doc.license_number}
+                        </Text>
+                      </View>
+                      {selectedDoctor === doc.doctor_id && (
+                        <Ionicons name="checkmark-circle" size={24} color={AppColors.white} />
+                      )}
+                    </TouchableOpacity>
+                  ))
+                )}
 
                 <TouchableOpacity
                   style={[styles.nextBtn, !selectedDoctor && styles.nextBtnDisabled]}
@@ -563,7 +594,7 @@ export default function PatientAppointments() {
                         Dr. {selectedDoctorInfo?.full_name}
                       </Text>
                       <Text style={styles.confirmSub}>
-                        {selectedDoctorInfo?.specialization}
+                        {selectedDoctorInfo?.specialization} | Lic. {selectedDoctorInfo?.license_number}
                       </Text>
                     </View>
                   </View>

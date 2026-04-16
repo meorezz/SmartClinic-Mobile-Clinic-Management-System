@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import jwt_required, get_jwt
 from app import db
 from app.models.patient import Patient
 
@@ -10,8 +10,8 @@ patients_bp = Blueprint("patients", __name__)
 @jwt_required()
 def get_all_patients():
     """Get all patients (staff/doctor/admin access)."""
-    identity = get_jwt_identity()
-    if identity["role"] not in ["Doctor", "Staff", "Admin"]:
+    claims = get_jwt()
+    if claims.get("role") not in ["Doctor", "Staff", "Admin"]:
         return jsonify({"error": "Unauthorized"}), 403
 
     patients = Patient.query.all()
@@ -22,9 +22,9 @@ def get_all_patients():
 @jwt_required()
 def get_patient(patient_id):
     """Get patient by ID."""
-    identity = get_jwt_identity()
+    claims = get_jwt()
     # Patients can only view their own profile
-    if identity["role"] == "Patient" and identity.get("patient_id") != patient_id:
+    if claims.get("role") == "Patient" and claims.get("patient_id") != patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     patient = Patient.query.get_or_404(patient_id)
@@ -35,8 +35,8 @@ def get_patient(patient_id):
 @jwt_required()
 def update_patient(patient_id):
     """Update patient details."""
-    identity = get_jwt_identity()
-    if identity["role"] == "Patient" and identity.get("patient_id") != patient_id:
+    claims = get_jwt()
+    if claims.get("role") == "Patient" and claims.get("patient_id") != patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     patient = Patient.query.get_or_404(patient_id)

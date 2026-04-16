@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import jwt_required, get_jwt
 from app import db
 from app.models.appointment import Appointment
 from app.models.billing import Billing
@@ -15,8 +15,8 @@ reports_bp = Blueprint("reports", __name__)
 @jwt_required()
 def appointment_summary():
     """FR11: Report Generation - Appointment summary report."""
-    identity = get_jwt_identity()
-    if identity["role"] not in ["Staff", "Admin"]:
+    claims = get_jwt()
+    if claims.get("role") not in ["Staff", "Admin"]:
         return jsonify({"error": "Unauthorized"}), 403
 
     start_date = request.args.get("start_date")
@@ -49,8 +49,8 @@ def appointment_summary():
 @jwt_required()
 def revenue_report():
     """Revenue/payment report for clinic staff."""
-    identity = get_jwt_identity()
-    if identity["role"] not in ["Staff", "Admin"]:
+    claims = get_jwt()
+    if claims.get("role") not in ["Staff", "Admin"]:
         return jsonify({"error": "Unauthorized"}), 403
 
     start_date = request.args.get("start_date")
@@ -88,8 +88,8 @@ def revenue_report():
 @jwt_required()
 def patient_visits_report():
     """Patient visits report."""
-    identity = get_jwt_identity()
-    if identity["role"] not in ["Staff", "Admin"]:
+    claims = get_jwt()
+    if claims.get("role") not in ["Staff", "Admin"]:
         return jsonify({"error": "Unauthorized"}), 403
 
     start_date = request.args.get("start_date")

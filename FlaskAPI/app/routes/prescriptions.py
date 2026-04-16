@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import jwt_required, get_jwt
 from app import db
 from app.models.prescription import Prescription
 from app.models.medical_record import MedicalRecord
@@ -12,8 +12,8 @@ prescriptions_bp = Blueprint("prescriptions", __name__)
 @jwt_required()
 def create_prescription():
     """FR7: Prescription Management - Allow doctors to create digital prescriptions."""
-    identity = get_jwt_identity()
-    if identity["role"] != "Doctor":
+    claims = get_jwt()
+    if claims.get("role") != "Doctor":
         return jsonify({"error": "Only doctors can create prescriptions"}), 403
 
     data = request.get_json()
@@ -28,7 +28,7 @@ def create_prescription():
 
     prescription = Prescription(
         record_id=data["record_id"],
-        doctor_id=identity["doctor_id"],
+        doctor_id=claims["doctor_id"],
         medication_name=data["medication_name"],
         dosage=data["dosage"],
         frequency=data["frequency"],
@@ -57,8 +57,8 @@ def get_prescriptions_by_record(record_id):
 @jwt_required()
 def get_patient_prescriptions(patient_id):
     """FR10 (View Prescription): Get all prescriptions for a patient."""
-    identity = get_jwt_identity()
-    if identity["role"] == "Patient" and identity.get("patient_id") != patient_id:
+    claims = get_jwt()
+    if claims.get("role") == "Patient" and claims.get("patient_id") != patient_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     prescriptions = (
