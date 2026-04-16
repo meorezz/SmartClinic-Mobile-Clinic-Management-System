@@ -19,18 +19,27 @@ import { StatusBadge } from '@/components/StatusBadge';
 import * as api from '@/services/api';
 import type { Billing, Appointment } from '@/types';
 
+const PAYMENT_METHODS = ['Cash', 'Card', 'Online Transfer', 'Insurance'];
+
 export default function StaffBilling() {
   const insets = useSafeAreaInsets();
   const [billings, setBillings] = useState<Billing[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [refreshing, setRefreshing] = useState(false);
+  const [filter, setFilter] = useState<string>('All');
   const [showCreate, setShowCreate] = useState(false);
+  const [showPay, setShowPay] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [payLoading, setPayLoading] = useState(false);
 
   // Create form
   const [selectedApptId, setSelectedApptId] = useState<number | null>(null);
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
+
+  // Pay form
+  const [selectedBill, setSelectedBill] = useState<Billing | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState('');
 
   const loadData = useCallback(async () => {
     try {
@@ -76,7 +85,7 @@ export default function StaffBilling() {
       });
       Alert.alert('Success', 'Bill generated successfully.');
       setShowCreate(false);
-      resetForm();
+      resetCreateForm();
       loadData();
     } catch (err: any) {
       Alert.alert('Error', err.message);
@@ -85,19 +94,52 @@ export default function StaffBilling() {
     }
   };
 
-  const resetForm = () => {
+  const handlePay = async () => {
+    if (!selectedBill || !paymentMethod) {
+      Alert.alert('Error', 'Please select a payment method.');
+      return;
+    }
+    setPayLoading(true);
+    try {
+      await api.payBilling(selectedBill.billing_id, paymentMethod);
+      Alert.alert('Success', 'Payment recorded successfully.');
+      setShowPay(false);
+      setSelectedBill(null);
+      setPaymentMethod('');
+      loadData();
+    } catch (err: any) {
+      Alert.alert('Error', err.message);
+    } finally {
+      setPayLoading(false);
+    }
+  };
+
+  const openPayModal = (bill: Billing) => {
+    setSelectedBill(bill);
+    setPaymentMethod('');
+    setShowPay(true);
+  };
+
+  const resetCreateForm = () => {
     setSelectedApptId(null);
     setAmount('');
     setDescription('');
   };
 
+  const filters = ['All', 'Unpaid', 'Paid'] as const;
   const unpaid = billings.filter((b) => b.payment_status === 'Unpaid');
   const paid = billings.filter((b) => b.payment_status === 'Paid');
 
+  const filteredBillings = billings.filter((b) => {
+    if (filter === 'All') return true;
+    return b.payment_status === filter;
+  });
+
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
+      {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Billing Management</Text>
+        <Text style={styles.headerTitle}>Billing</Text>
         <TouchableOpacity
           style={styles.createBtn}
           onPress={() => setShowCreate(true)}>
@@ -106,7 +148,7 @@ export default function StaffBilling() {
         </TouchableOpacity>
       </View>
 
-      {/* Summary cards */}
+      {/* Summary Cards */}
       <View style={styles.summaryRow}>
         <View style={[styles.summaryCard, { borderLeftColor: AppColors.error }]}>
           <Text style={styles.summaryAmount}>
@@ -122,16 +164,35 @@ export default function StaffBilling() {
         </View>
       </View>
 
+      {/* Filter Tabs */}
+      <View style={styles.filterRow}>
+        {filters.map((f) => (
+          <TouchableOpacity
+            key={f}
+            style={[styles.filterChip, filter === f && styles.filterChipActive]}
+            onPress={() => setFilter(f)}>
+            <Text style={[styles.filterText, filter === f && styles.filterTextActive]}>
+              {f}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* Billing List */}
       <ScrollView
         contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 80 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />}>
-        {billings.length === 0 ? (
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />
+        }>
+        {filteredBillings.length === 0 ? (
           <View style={styles.emptyState}>
             <Ionicons name="receipt-outline" size={48} color={AppColors.textLight} />
-            <Text style={styles.emptyText}>No bills generated yet</Text>
+            <Text style={styles.emptyText}>
+              No {filter !== 'All' ? filter.toLowerCase() : ''} bills
+            </Text>
           </View>
         ) : (
-          billings.map((bill) => (
+          filteredBillings.map((bill) => (
             <View key={bill.billing_id} style={styles.card}>
               <View style={styles.cardRow}>
                 <View style={styles.cardIcon}>
@@ -160,6 +221,17 @@ export default function StaffBilling() {
                   <Text style={styles.cardDate}>via {bill.payment_method}</Text>
                 )}
               </View>
+
+              {/* Mark as Paid button for unpaid bills */}
+              {bill.payment_status === 'Unpaid' && (
+                <TouchableOpacity
+                  style={styles.payBtn}
+                  onPress={() => openPayModal(bill)}
+                  activeOpacity={0.7}>
+                  <Ionicons name="cash-outline" size={16} color={AppColors.success} />
+                  <Text style={styles.payBtnText}>Mark as Paid</Text>
+                </TouchableOpacity>
+              )}
             </View>
           ))
         )}
@@ -173,7 +245,7 @@ export default function StaffBilling() {
           keyboardShouldPersistTaps="handled">
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>Generate Bill</Text>
-            <TouchableOpacity onPress={() => { setShowCreate(false); resetForm(); }}>
+            <TouchableOpacity onPress={() => { setShowCreate(false); resetCreateForm(); }}>
               <Ionicons name="close" size={24} color={AppColors.text} />
             </TouchableOpacity>
           </View>
@@ -240,6 +312,75 @@ export default function StaffBilling() {
           </TouchableOpacity>
         </ScrollView>
       </Modal>
+
+      {/* Pay Bill Modal */}
+      <Modal visible={showPay} animationType="slide" transparent>
+        <View style={styles.payModalOverlay}>
+          <View style={[styles.payModalContent, { paddingBottom: insets.bottom + 20 }]}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Record Payment</Text>
+              <TouchableOpacity onPress={() => { setShowPay(false); setSelectedBill(null); }}>
+                <Ionicons name="close" size={24} color={AppColors.text} />
+              </TouchableOpacity>
+            </View>
+
+            {selectedBill && (
+              <View style={styles.payBillInfo}>
+                <Text style={styles.payBillPatient}>
+                  {selectedBill.patient?.full_name || selectedBill.patient_name || 'Patient'}
+                </Text>
+                <Text style={styles.payBillAmount}>
+                  RM {Number(selectedBill.total_amount).toFixed(2)}
+                </Text>
+                {selectedBill.description && (
+                  <Text style={styles.payBillDesc}>{selectedBill.description}</Text>
+                )}
+              </View>
+            )}
+
+            <Text style={styles.fieldLabel}>Payment Method</Text>
+            <View style={styles.payMethodGrid}>
+              {PAYMENT_METHODS.map((method) => (
+                <TouchableOpacity
+                  key={method}
+                  style={[
+                    styles.payMethodChip,
+                    paymentMethod === method && styles.payMethodChipActive,
+                  ]}
+                  onPress={() => setPaymentMethod(method)}>
+                  <Ionicons
+                    name={
+                      method === 'Cash' ? 'cash-outline' :
+                      method === 'Card' ? 'card-outline' :
+                      method === 'Online Transfer' ? 'phone-portrait-outline' :
+                      'shield-checkmark-outline'
+                    }
+                    size={18}
+                    color={paymentMethod === method ? AppColors.white : AppColors.primary}
+                  />
+                  <Text style={[
+                    styles.payMethodText,
+                    paymentMethod === method && styles.payMethodTextActive,
+                  ]}>
+                    {method}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            <TouchableOpacity
+              style={[styles.submitBtn, (!paymentMethod || payLoading) && { opacity: 0.7 }]}
+              onPress={handlePay}
+              disabled={!paymentMethod || payLoading}>
+              {payLoading ? (
+                <ActivityIndicator color={AppColors.white} />
+              ) : (
+                <Text style={styles.submitBtnText}>Confirm Payment</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -282,6 +423,24 @@ const styles = StyleSheet.create({
   },
   summaryAmount: { fontSize: 18, fontWeight: '700', color: AppColors.text },
   summaryLabel: { fontSize: 12, color: AppColors.textSecondary, marginTop: 2 },
+  filterRow: {
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    gap: 8,
+    marginTop: 14,
+    marginBottom: 4,
+  },
+  filterChip: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: AppColors.surface,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+  },
+  filterChipActive: { backgroundColor: AppColors.primary, borderColor: AppColors.primary },
+  filterText: { fontSize: 13, fontWeight: '600', color: AppColors.textSecondary },
+  filterTextActive: { color: AppColors.white },
   emptyState: { alignItems: 'center', paddingVertical: 60, gap: 12 },
   emptyText: { fontSize: 15, color: AppColors.textSecondary },
   card: {
@@ -313,8 +472,19 @@ const styles = StyleSheet.create({
     borderTopColor: AppColors.border,
   },
   cardDate: { fontSize: 12, color: AppColors.textLight },
+  payBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    marginTop: 10,
+    paddingVertical: 10,
+    borderRadius: 10,
+    backgroundColor: '#D1FAE5',
+  },
+  payBtnText: { fontSize: 14, fontWeight: '600', color: AppColors.success },
 
-  // Modal
+  // Modals
   modalContainer: { flex: 1, backgroundColor: AppColors.white, paddingHorizontal: 20 },
   modalHeader: {
     flexDirection: 'row',
@@ -362,4 +532,45 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   submitBtnText: { color: AppColors.white, fontSize: 17, fontWeight: '700' },
+
+  // Pay Modal
+  payModalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'flex-end',
+  },
+  payModalContent: {
+    backgroundColor: AppColors.white,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 20,
+  },
+  payBillInfo: {
+    backgroundColor: AppColors.surface,
+    borderRadius: 14,
+    padding: 16,
+    gap: 4,
+  },
+  payBillPatient: { fontSize: 15, fontWeight: '600', color: AppColors.text },
+  payBillAmount: { fontSize: 20, fontWeight: '700', color: AppColors.primary },
+  payBillDesc: { fontSize: 13, color: AppColors.textSecondary, marginTop: 2 },
+  payMethodGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  payMethodChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 12,
+    backgroundColor: AppColors.surface,
+    borderWidth: 1.5,
+    borderColor: AppColors.border,
+  },
+  payMethodChipActive: { backgroundColor: AppColors.primary, borderColor: AppColors.primary },
+  payMethodText: { fontSize: 14, fontWeight: '600', color: AppColors.text },
+  payMethodTextActive: { color: AppColors.white },
 });

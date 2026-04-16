@@ -61,8 +61,9 @@ export default function StaffDashboard() {
 
   const quickActions = [
     { icon: 'calendar-outline' as const, label: 'Manage\nAppointments', route: '/(staff)/appointments', color: AppColors.primary },
-    { icon: 'card-outline' as const, label: 'Manage\nBilling', route: '/(staff)/billing', color: AppColors.secondary },
-    { icon: 'bar-chart-outline' as const, label: 'Generate\nReports', route: '/(staff)/reports', color: AppColors.primaryDark },
+    { icon: 'people-outline' as const, label: 'View\nPatients', route: '/(staff)/patients', color: AppColors.secondary },
+    { icon: 'card-outline' as const, label: 'Manage\nBilling', route: '/(staff)/billing', color: AppColors.primaryDark },
+    { icon: 'bar-chart-outline' as const, label: 'Generate\nReports', route: '/(staff)/reports', color: '#7C3AED' },
   ];
 
   return (
@@ -226,9 +227,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: { fontSize: 18, fontWeight: '700', color: AppColors.text, marginBottom: 14 },
   seeAll: { fontSize: 14, fontWeight: '600', color: AppColors.primary, marginBottom: 14 },
-  actionsRow: { flexDirection: 'row', gap: 10 },
+  actionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   actionCard: {
-    flex: 1,
+    width: '47%',
     backgroundColor: AppColors.white,
     borderRadius: 14,
     padding: 14,

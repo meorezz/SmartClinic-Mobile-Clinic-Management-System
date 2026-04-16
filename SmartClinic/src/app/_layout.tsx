@@ -20,6 +20,7 @@ export default function RootLayout() {
         <Stack.Screen name="login" />
         <Stack.Screen name="register" />
         <Stack.Screen name="register-doctor" />
+        <Stack.Screen name="register-staff" />
         <Stack.Screen name="(patient)" />
         <Stack.Screen name="(doctor)" />
         <Stack.Screen name="(staff)" />
