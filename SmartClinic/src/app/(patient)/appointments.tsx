@@ -314,7 +314,7 @@ export default function PatientAppointments() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardDoctor}>
-                    Dr. {apt.doctor?.full_name || `Doctor #${apt.doctor_id}`}
+                    Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'}
                   </Text>
                   {apt.doctor?.specialization && (
                     <Text style={styles.cardSpecialization}>{apt.doctor.specialization}</Text>
@@ -665,7 +665,7 @@ export default function PatientAppointments() {
                 <View style={styles.rescheduleCurrentRow}>
                   <Ionicons name="person" size={16} color={AppColors.textSecondary} />
                   <Text style={styles.rescheduleCurrentText}>
-                    Dr. {rescheduleAppt.doctor?.full_name || `Doctor #${rescheduleAppt.doctor_id}`}
+                    Dr. {rescheduleAppt.doctor?.full_name || rescheduleAppt.doctor_name || 'Doctor'}
                   </Text>
                 </View>
                 <View style={styles.rescheduleCurrentRow}>

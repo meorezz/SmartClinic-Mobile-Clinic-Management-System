@@ -41,6 +41,8 @@ export interface Appointment {
   appointment_id: number;
   patient_id: number;
   doctor_id: number;
+  patient_name?: string;
+  doctor_name?: string;
   appointment_date: string;
   appointment_time: string;
   status: 'Pending' | 'Confirmed' | 'Cancelled' | 'Completed';
@@ -55,6 +57,7 @@ export interface MedicalRecord {
   record_id: number;
   patient_id: number;
   appointment_id: number;
+  patient_name?: string;
   created_at: string;
   symptoms?: string;
   diagnosis: string;
@@ -66,6 +69,7 @@ export interface Prescription {
   prescription_id: number;
   record_id: number;
   doctor_id: number;
+  doctor_name?: string;
   medication_name: string;
   dosage: string;
   frequency: string;
@@ -79,6 +83,7 @@ export interface Billing {
   billing_id: number;
   appointment_id: number;
   patient_id: number;
+  patient_name?: string;
   total_amount: number;
   payment_status: 'Unpaid' | 'Paid' | 'Partial';
   payment_method?: string;

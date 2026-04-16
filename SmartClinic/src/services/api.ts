@@ -170,7 +170,8 @@ export async function createMedicalRecord(data: {
     method: 'POST',
     body: JSON.stringify(data),
   });
-  return handleResponse<MedicalRecord>(res);
+  const result = await handleResponse<{ record: MedicalRecord }>(res);
+  return result.record;
 }
 
 // Prescriptions
@@ -196,7 +197,8 @@ export async function createPrescription(data: {
     method: 'POST',
     body: JSON.stringify(data),
   });
-  return handleResponse<Prescription>(res);
+  const result = await handleResponse<{ prescription: Prescription }>(res);
+  return result.prescription;
 }
 
 // Billing

@@ -109,10 +109,10 @@ export default function StaffAppointments() {
               <View style={styles.cardTop}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardPatient}>
-                    {apt.patient?.full_name || `Patient #${apt.patient_id}`}
+                    {apt.patient?.full_name || apt.patient_name || 'Patient'}
                   </Text>
                   <Text style={styles.cardDoctor}>
-                    Dr. {apt.doctor?.full_name || apt.doctor_id}
+                    Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'}
                   </Text>
                 </View>
                 <StatusBadge status={apt.status} />

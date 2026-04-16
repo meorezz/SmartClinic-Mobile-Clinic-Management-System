@@ -133,7 +133,7 @@ export default function DoctorPrescriptions() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardPatient}>
-                    {apt.patient?.full_name || `Patient #${apt.patient_id}`}
+                    {apt.patient?.full_name || apt.patient_name || 'Patient'}
                   </Text>
                   <Text style={styles.cardDate}>
                     {apt.appointment_date} at {apt.appointment_time}
@@ -181,7 +181,7 @@ export default function DoctorPrescriptions() {
                         styles.recordChipText,
                         selectedRecord === rec.record_id && styles.recordChipTextActive,
                       ]}>
-                      #{rec.record_id} - {rec.diagnosis.substring(0, 30)}
+                      {(rec.patient_name || 'Patient')} - {rec.diagnosis.substring(0, 30)}
                     </Text>
                   </TouchableOpacity>
                 ))}

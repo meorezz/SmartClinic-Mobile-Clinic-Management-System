@@ -212,7 +212,7 @@ export default function DoctorConsultation() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardPatient}>
-                    {apt.patient?.full_name || `Patient #${apt.patient_id}`}
+                    {apt.patient?.full_name || apt.patient_name || 'Patient'}
                   </Text>
                   <Text style={styles.cardTime}>
                     {formatDisplayDate(apt.appointment_date)} at {apt.appointment_time}
@@ -271,7 +271,7 @@ export default function DoctorConsultation() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.patientInfoName}>
-                    {selectedApt.patient?.full_name || `Patient #${selectedApt.patient_id}`}
+                    {selectedApt.patient?.full_name || selectedApt.patient_name || 'Patient'}
                   </Text>
                   <Text style={styles.patientInfoDate}>
                     {formatDisplayDate(selectedApt.appointment_date)} at {selectedApt.appointment_time}

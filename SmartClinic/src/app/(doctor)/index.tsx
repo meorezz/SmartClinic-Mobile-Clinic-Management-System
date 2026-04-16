@@ -210,7 +210,7 @@ export default function DoctorDashboard() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.aptPatient}>
-                    {apt.patient?.full_name || `Patient #${apt.patient_id}`}
+                    {apt.patient?.full_name || apt.patient_name || 'Patient'}
                   </Text>
                   <Text style={styles.aptTime}>
                     {formatDisplayDate(apt.appointment_date)} at {apt.appointment_time}

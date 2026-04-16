@@ -73,7 +73,7 @@ export default function DoctorAppointments() {
   const handleConfirm = async (apt: Appointment) => {
     Alert.alert(
       'Confirm Appointment',
-      `Confirm appointment with ${apt.patient?.full_name || 'Patient #' + apt.patient_id}?`,
+      `Confirm appointment with ${apt.patient?.full_name || apt.patient_name || 'Patient'}?`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -193,7 +193,7 @@ export default function DoctorAppointments() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.cardPatient}>
-                      {apt.patient?.full_name || `Patient #${apt.patient_id}`}
+                      {apt.patient?.full_name || apt.patient_name || 'Patient'}
                     </Text>
                     <View style={styles.cardTimeRow}>
                       <Ionicons name="calendar-outline" size={14} color={AppColors.textSecondary} />

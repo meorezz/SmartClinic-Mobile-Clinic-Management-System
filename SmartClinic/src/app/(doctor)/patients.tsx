@@ -81,7 +81,7 @@ export default function DoctorPatients() {
     if (!existing) {
       patientMap.set(pid, {
         patient_id: pid,
-        full_name: apt.patient?.full_name || `Patient #${pid}`,
+        full_name: apt.patient?.full_name || apt.patient_name || 'Patient',
         lastVisit: apt.appointment_date,
         visitCount: 1,
       });

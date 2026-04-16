@@ -143,7 +143,7 @@ export default function StaffBilling() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardPatient}>
-                    {bill.patient?.full_name || `Patient #${bill.patient_id}`}
+                    {bill.patient?.full_name || bill.patient_name || 'Patient'}
                   </Text>
                   <Text style={styles.cardAmount}>
                     RM {Number(bill.total_amount).toFixed(2)}
@@ -195,13 +195,13 @@ export default function StaffBilling() {
                     styles.apptOptionText,
                     selectedApptId === apt.appointment_id && styles.apptOptionTextActive,
                   ]}>
-                    {apt.patient?.full_name || `Patient #${apt.patient_id}`} - {apt.appointment_date}
+                    {apt.patient?.full_name || apt.patient_name || 'Patient'} - {apt.appointment_date}
                   </Text>
                   <Text style={[
                     styles.apptOptionSub,
                     selectedApptId === apt.appointment_id && styles.apptOptionSubActive,
                   ]}>
-                    Dr. {apt.doctor?.full_name || apt.doctor_id}
+                    Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'}
                   </Text>
                 </TouchableOpacity>
               ))}

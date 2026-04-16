@@ -148,10 +148,10 @@ export default function StaffDashboard() {
             <View style={styles.aptRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.aptPatient}>
-                  {apt.patient?.full_name || `Patient #${apt.patient_id}`}
+                  {apt.patient?.full_name || apt.patient_name || 'Patient'}
                 </Text>
                 <Text style={styles.aptDetails}>
-                  Dr. {apt.doctor?.full_name || apt.doctor_id} - {apt.appointment_date} {apt.appointment_time}
+                  Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'} - {apt.appointment_date} {apt.appointment_time}
                 </Text>
               </View>
               <View style={[styles.statusDot, {

@@ -122,7 +122,7 @@ export default function PatientDashboard() {
                 </View>
                 <View style={styles.aptInfo}>
                   <Text style={styles.aptDoctor}>
-                    Dr. {apt.doctor?.full_name || `Doctor #${apt.doctor_id}`}
+                    Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'}
                   </Text>
                   <Text style={styles.aptTime}>
                     {apt.appointment_date} at {apt.appointment_time}
