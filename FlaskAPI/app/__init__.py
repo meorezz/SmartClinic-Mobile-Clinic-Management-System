@@ -55,6 +55,7 @@ def create_app():
     from app.routes.prescriptions import prescriptions_bp
     from app.routes.billing import billing_bp
     from app.routes.reports import reports_bp
+    from app.routes.chat import chat_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(patients_bp, url_prefix="/api/patients")
@@ -65,5 +66,6 @@ def create_app():
     app.register_blueprint(prescriptions_bp, url_prefix="/api/prescriptions")
     app.register_blueprint(billing_bp, url_prefix="/api/billing")
     app.register_blueprint(reports_bp, url_prefix="/api/reports")
+    app.register_blueprint(chat_bp, url_prefix="/api")
 
     return app

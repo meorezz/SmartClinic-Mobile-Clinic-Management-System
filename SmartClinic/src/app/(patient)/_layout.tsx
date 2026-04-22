@@ -2,9 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { AppColors } from '@/constants/colors';
+import { ChatProvider } from '@/context/ChatContext';
 
 export default function PatientLayout() {
   return (
+    <ChatProvider>
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -56,11 +58,11 @@ export default function PatientLayout() {
         }}
       />
       <Tabs.Screen
-        name="prescriptions"
+        name="chat"
         options={{
-          title: 'Prescriptions',
+          title: 'SmartBot',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="medkit-outline" size={size} color={color} />
+            <Ionicons name="medical" size={size} color={color} />
           ),
         }}
       />
@@ -74,6 +76,15 @@ export default function PatientLayout() {
         }}
       />
       <Tabs.Screen
+        name="prescriptions"
+        options={{
+          title: 'Prescriptions',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="medkit-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="profile"
         options={{
           title: 'Profile',
@@ -83,5 +94,6 @@ export default function PatientLayout() {
         }}
       />
     </Tabs>
+    </ChatProvider>
   );
 }

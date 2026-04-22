@@ -39,6 +39,9 @@ export const API_ENDPOINTS = {
   // Billing
   billing: `${API_BASE_URL}/billing`,
 
+  // Chat / SmartBot
+  chat: `${API_BASE_URL}/chat`,
+
   // Reports
   reports: {
     appointmentSummary: `${API_BASE_URL}/reports/appointment-summary`,
