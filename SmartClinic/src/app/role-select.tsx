@@ -18,13 +18,13 @@ const roles: { role: UserRole; icon: keyof typeof Ionicons.glyphMap; label: stri
     role: 'Doctor',
     icon: 'medkit-outline',
     label: 'Doctor',
-    description: 'Manage consultations, records & prescriptions',
+    description: 'Manage consultations, access patient medical histories, record consultation notes & manage prescriptions',
   },
   {
     role: 'Staff',
     icon: 'people-outline',
     label: 'Clinic Staff',
-    description: 'Manage appointments, billing & generate reports',
+    description: 'Manage patient registration, appointments, billing, & generating reports.',
   },
 ];
 
@@ -47,7 +47,7 @@ export default function RoleSelectScreen() {
       <View style={styles.header}>
         <Text style={styles.title}>Select Your Role</Text>
         <Text style={styles.subtitle}>
-          Choose how you want to access SmartClinic
+          Select as:
         </Text>
       </View>
 
