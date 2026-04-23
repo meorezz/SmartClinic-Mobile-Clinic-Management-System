@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { AppColors } from '@/constants/colors';
-import { ChatProvider } from '@/context/ChatContext';
+import { ChatProvider } from '@/context/PatientChatContext';
 
 export default function PatientLayout() {
   return (

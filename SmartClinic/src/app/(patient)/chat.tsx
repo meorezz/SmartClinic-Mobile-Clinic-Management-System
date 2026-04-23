@@ -17,7 +17,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppColors } from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
-import { useChat } from '@/context/ChatContext';
+import { useChat } from '@/context/PatientChatContext';
 import type { ChatMessage } from '@/services/chatService';
 
 // ─── Typing Indicator ────────────────────────────────────────────────────────
