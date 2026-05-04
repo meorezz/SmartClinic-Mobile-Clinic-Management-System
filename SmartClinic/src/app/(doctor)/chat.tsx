@@ -249,7 +249,7 @@ export default function DoctorChatScreen() {
           {isLoading ? (
             <ActivityIndicator size="small" color={AppColors.white} />
           ) : (
-            <Ionicons name="send" size={18} color={AppColors.white} />
+            <Ionicons name="send" size={18} color={AppColors.primaryDark} />
           )}
         </TouchableOpacity>
       </View>
@@ -299,14 +299,15 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   onlineDot: {
-    width: 7,
-    height: 7,
+    width: 8,
+    height: 8,
     borderRadius: 4,
-    backgroundColor: AppColors.primaryLight,
+    backgroundColor: AppColors.success,
   },
   onlineText: {
     fontSize: 12,
-    color: 'rgba(255,255,255,0.75)',
+    color: 'rgba(255,255,255,0.85)',
+    fontWeight: '600',
   },
   clearBtn: {
     padding: 6,
@@ -438,17 +439,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: AppColors.white,
-    borderWidth: 1.5,
-    borderColor: AppColors.primaryDark,
-    borderRadius: 20,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    backgroundColor: AppColors.surface,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
   },
   quickChipText: {
     fontSize: 13,
-    color: AppColors.primaryDark,
-    fontWeight: '600',
+    color: AppColors.primary,
+    fontWeight: '700',
   },
   inputBar: {
     flexDirection: 'row',
@@ -462,10 +463,10 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    minHeight: 42,
+    minHeight: 44,
     maxHeight: 100,
-    backgroundColor: AppColors.background,
-    borderRadius: 21,
+    backgroundColor: AppColors.surface,
+    borderRadius: 22,
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 15,
@@ -474,14 +475,14 @@ const styles = StyleSheet.create({
     borderColor: AppColors.border,
   },
   sendBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: AppColors.primaryDark,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: AppColors.secondary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sendBtnDisabled: {
-    backgroundColor: AppColors.textLight,
+    backgroundColor: AppColors.borderDark,
   },
 });

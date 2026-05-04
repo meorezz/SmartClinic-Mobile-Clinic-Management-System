@@ -2,14 +2,18 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { AppColors } from '@/constants/colors';
 
+/**
+ * Status badge palette tuned to match the Figma kit's pill chips:
+ * soft tinted backgrounds with strong colored text.
+ */
 const statusColors: Record<string, { bg: string; text: string }> = {
-  Pending: { bg: '#FEF3C7', text: '#B45309' },
-  Confirmed: { bg: '#D1FAE5', text: '#047857' },
-  Cancelled: { bg: '#FEE2E2', text: '#DC2626' },
-  Completed: { bg: '#E0F2FE', text: '#0369A1' },
-  Paid: { bg: '#D1FAE5', text: '#047857' },
-  Unpaid: { bg: '#FEE2E2', text: '#DC2626' },
-  Partial: { bg: '#FEF3C7', text: '#B45309' },
+  Pending:   { bg: '#FFF4DC', text: '#C7891A' },
+  Confirmed: { bg: '#DFF6E8', text: '#06A357' },
+  Cancelled: { bg: '#FFE5E5', text: '#E53935' },
+  Completed: { bg: '#E6E3FA', text: '#1E0E62' },
+  Paid:      { bg: '#DFF6E8', text: '#06A357' },
+  Unpaid:    { bg: '#FFE5E5', text: '#E53935' },
+  Partial:   { bg: '#FFF4DC', text: '#C7891A' },
 };
 
 export function StatusBadge({ status }: { status: string }) {
@@ -23,13 +27,14 @@ export function StatusBadge({ status }: { status: string }) {
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: 999,
     alignSelf: 'flex-start',
   },
   text: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.3,
   },
 });

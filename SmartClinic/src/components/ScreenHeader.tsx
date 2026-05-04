@@ -10,20 +10,33 @@ interface ScreenHeaderProps {
   rightAction?: React.ReactNode;
 }
 
+/**
+ * ScreenHeader — restyled to follow the Figma kit's app-bar style:
+ * a circular back button with subtle surface fill, larger weighted title,
+ * and an optional right-side action (icon button or custom node).
+ */
 export function ScreenHeader({ title, subtitle, onBack, rightAction }: ScreenHeaderProps) {
   return (
     <View style={styles.container}>
       <View style={styles.row}>
-        {onBack && (
-          <TouchableOpacity style={styles.backBtn} onPress={onBack}>
-            <Ionicons name="arrow-back" size={22} color={AppColors.text} />
+        {onBack ? (
+          <TouchableOpacity style={styles.backBtn} onPress={onBack} activeOpacity={0.7}>
+            <Ionicons name="chevron-back" size={22} color={AppColors.primary} />
           </TouchableOpacity>
+        ) : (
+          <View style={{ width: 44 }} />
         )}
         <View style={styles.titleContainer}>
-          <Text style={styles.title}>{title}</Text>
-          {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
+          <Text style={styles.title} numberOfLines={1}>
+            {title}
+          </Text>
+          {subtitle ? (
+            <Text style={styles.subtitle} numberOfLines={1}>
+              {subtitle}
+            </Text>
+          ) : null}
         </View>
-        {rightAction ?? <View style={{ width: 40 }} />}
+        {rightAction ?? <View style={{ width: 44 }} />}
       </View>
     </View>
   );
@@ -32,7 +45,9 @@ export function ScreenHeader({ title, subtitle, onBack, rightAction }: ScreenHea
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
-    paddingBottom: 12,
+    paddingTop: 8,
+    paddingBottom: 16,
+    backgroundColor: AppColors.background,
   },
   row: {
     flexDirection: 'row',
@@ -40,23 +55,27 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: AppColors.surface,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: AppColors.border,
   },
   titleContainer: {
     flex: 1,
+    alignItems: 'center',
   },
   title: {
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: '700',
     color: AppColors.text,
+    letterSpacing: 0.2,
   },
   subtitle: {
-    fontSize: 13,
+    fontSize: 12,
     color: AppColors.textSecondary,
     marginTop: 2,
   },

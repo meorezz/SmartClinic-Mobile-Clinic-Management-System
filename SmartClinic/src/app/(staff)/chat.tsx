@@ -21,8 +21,10 @@ import { useStaffChat } from '@/context/StaffChatContext';
 import type { ChatMessage } from '@/services/chatService';
 
 // Staff brand colour — distinct from patient (primary) and doctor (primaryDark)
-const STAFF_COLOR = '#059669';       // Emerald green
-const STAFF_COLOR_DARK = '#047857';  // Darker emerald
+const STAFF_COLOR = AppColors.primary;        // Figma navy
+const STAFF_COLOR_DARK = AppColors.primaryDark; // Figma deeper navy
+const STAFF_TINT_BG = AppColors.surface;       // Subtle lavender surface
+const STAFF_TINT_BORDER = AppColors.border;    // Light border
 
 // ─── Typing Indicator ─────────────────────────────────────────────────────────
 function TypingIndicator() {
@@ -251,7 +253,7 @@ export default function StaffChatScreen() {
           {isLoading ? (
             <ActivityIndicator size="small" color={AppColors.white} />
           ) : (
-            <Ionicons name="send" size={18} color={AppColors.white} />
+            <Ionicons name="send" size={18} color={AppColors.primaryDark} />
           )}
         </TouchableOpacity>
       </View>
@@ -263,7 +265,7 @@ export default function StaffChatScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F0FDF4', // Very light green tint
+    backgroundColor: STAFF_TINT_BG, // Very light green tint
   },
   header: {
     alignItems: 'center',
@@ -301,24 +303,25 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   onlineDot: {
-    width: 7,
-    height: 7,
+    width: 8,
+    height: 8,
     borderRadius: 4,
-    backgroundColor: '#6EE7B7', // Light emerald
+    backgroundColor: AppColors.success,
   },
   onlineText: {
     fontSize: 12,
-    color: 'rgba(255,255,255,0.75)',
+    color: 'rgba(255,255,255,0.85)',
+    fontWeight: '600',
   },
   infoBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#D1FAE5', // Very light green
+    backgroundColor: STAFF_TINT_BG, // Very light green
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#A7F3D0',
+    borderBottomColor: AppColors.border,
   },
   infoBannerText: {
     flex: 1,
@@ -376,7 +379,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     maxWidth: '78%',
     borderWidth: 1,
-    borderColor: '#D1FAE5',
+    borderColor: AppColors.border,
     shadowColor: AppColors.shadow,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.04,
@@ -409,7 +412,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     gap: 5,
     borderWidth: 1,
-    borderColor: '#D1FAE5',
+    borderColor: AppColors.border,
   },
   dot: {
     width: 7,
@@ -437,17 +440,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: AppColors.white,
-    borderWidth: 1.5,
-    borderColor: STAFF_COLOR,
-    borderRadius: 20,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    backgroundColor: AppColors.surface,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
   },
   quickChipText: {
     fontSize: 13,
     color: STAFF_COLOR_DARK,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   inputBar: {
     flexDirection: 'row',
@@ -456,31 +459,31 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     backgroundColor: AppColors.white,
     borderTopWidth: 1,
-    borderTopColor: '#D1FAE5',
+    borderTopColor: STAFF_TINT_BORDER,
     gap: 10,
   },
   input: {
     flex: 1,
-    minHeight: 42,
+    minHeight: 44,
     maxHeight: 100,
-    backgroundColor: '#F0FDF4',
-    borderRadius: 21,
+    backgroundColor: STAFF_TINT_BG,
+    borderRadius: 22,
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 15,
     color: AppColors.text,
     borderWidth: 1,
-    borderColor: '#A7F3D0',
+    borderColor: STAFF_TINT_BORDER,
   },
   sendBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: STAFF_COLOR_DARK,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: AppColors.secondary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sendBtnDisabled: {
-    backgroundColor: AppColors.textLight,
+    backgroundColor: AppColors.borderDark,
   },
 });

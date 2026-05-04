@@ -140,7 +140,7 @@ export default function RegisterStaffScreen() {
         style={[styles.container, { paddingTop: insets.top + 20 }]}
         contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
         keyboardShouldPersistTaps="handled">
-        <TouchableOpacity style={styles.backBtn} onPress={goBack}>
+        <TouchableOpacity style={styles.backBtn} onPress={goBack} activeOpacity={0.7}>
           <Ionicons name="arrow-back" size={24} color={AppColors.text} />
         </TouchableOpacity>
 
@@ -415,20 +415,22 @@ function InputField({
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: AppColors.white, paddingHorizontal: 24 },
+  container: { flex: 1, backgroundColor: AppColors.background, paddingHorizontal: 24 },
   backBtn: {
-    width: 40, height: 40, borderRadius: 12, backgroundColor: AppColors.surface,
+    width: 44, height: 44, borderRadius: 22, backgroundColor: AppColors.surface,
     alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  header: { marginTop: 24, marginBottom: 24 },
+  header: { marginTop: 20, marginBottom: 24 },
   roleChip: {
     flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', gap: 6,
-    backgroundColor: AppColors.surface, paddingHorizontal: 14, paddingVertical: 6,
-    borderRadius: 20, marginBottom: 16,
+    backgroundColor: AppColors.surface, paddingHorizontal: 12, paddingVertical: 6,
+    borderRadius: 999, marginBottom: 14,
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  roleChipText: { fontSize: 13, fontWeight: '600', color: AppColors.primary },
-  title: { fontSize: 28, fontWeight: '700', color: AppColors.text },
-  subtitle: { fontSize: 15, color: AppColors.textSecondary, marginTop: 8, lineHeight: 22 },
+  roleChipText: { fontSize: 12, fontWeight: '700', color: AppColors.primary, letterSpacing: 0.3 },
+  title: { fontSize: 28, fontWeight: '800', color: AppColors.text, letterSpacing: -0.5 },
+  subtitle: { fontSize: 14, color: AppColors.textSecondary, marginTop: 8, lineHeight: 20 },
 
   // Steps
   stepRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginBottom: 28 },
@@ -450,9 +452,9 @@ const styles = StyleSheet.create({
   inputGroup: { gap: 8 },
   label: { fontSize: 14, fontWeight: '600', color: AppColors.text },
   inputContainer: {
-    flexDirection: 'row', alignItems: 'center', backgroundColor: AppColors.surface,
-    borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14, gap: 12,
-    borderWidth: 1, borderColor: AppColors.border,
+    flexDirection: 'row', alignItems: 'center', backgroundColor: AppColors.white,
+    borderRadius: 16, paddingHorizontal: 16, paddingVertical: 14, gap: 12,
+    borderWidth: 1.5, borderColor: AppColors.border,
   },
   input: { flex: 1, fontSize: 15, color: AppColors.text },
 
@@ -460,8 +462,8 @@ const styles = StyleSheet.create({
   chipGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   selectChip: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
-    paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12,
-    backgroundColor: AppColors.surface, borderWidth: 1.5, borderColor: AppColors.border,
+    paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999,
+    backgroundColor: AppColors.white, borderWidth: 1.5, borderColor: AppColors.border,
   },
   selectChipActive: { backgroundColor: AppColors.primary, borderColor: AppColors.primary },
   selectChipText: { fontSize: 13, fontWeight: '600', color: AppColors.text },
@@ -480,20 +482,20 @@ const styles = StyleSheet.create({
   // Buttons
   nextBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-    backgroundColor: AppColors.primary, paddingVertical: 16, borderRadius: 14, marginTop: 8,
-    shadowColor: AppColors.primary, shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3, shadowRadius: 8, elevation: 6,
+    backgroundColor: AppColors.primary, paddingVertical: 16, borderRadius: 999, marginTop: 12,
+    shadowColor: AppColors.primary, shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.25, shadowRadius: 12, elevation: 6,
   },
-  nextBtnText: { color: AppColors.white, fontSize: 17, fontWeight: '700' },
+  nextBtnText: { color: AppColors.white, fontSize: 16, fontWeight: '700', letterSpacing: 0.3 },
   registerBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-    backgroundColor: AppColors.primary, paddingVertical: 16, borderRadius: 14, marginTop: 8,
-    shadowColor: AppColors.primary, shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3, shadowRadius: 8, elevation: 6,
+    backgroundColor: AppColors.primary, paddingVertical: 16, borderRadius: 999, marginTop: 12,
+    shadowColor: AppColors.primary, shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.25, shadowRadius: 12, elevation: 6,
   },
   registerBtnDisabled: { opacity: 0.7 },
-  registerBtnText: { color: AppColors.white, fontSize: 17, fontWeight: '700' },
-  loginRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 4 },
+  registerBtnText: { color: AppColors.white, fontSize: 16, fontWeight: '700', letterSpacing: 0.3 },
+  loginRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 12 },
   loginText: { fontSize: 14, color: AppColors.textSecondary },
-  loginLink: { fontSize: 14, fontWeight: '600', color: AppColors.primary },
+  loginLink: { fontSize: 14, fontWeight: '700', color: AppColors.primary },
 });

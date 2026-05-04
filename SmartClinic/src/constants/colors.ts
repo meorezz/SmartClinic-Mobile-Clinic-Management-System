@@ -1,27 +1,42 @@
+/**
+ * AppColors palette — restyled to match the Figma "Doctor & Health Care
+ * Booking App UI Kit" reference (dark navy primary, soft white surface,
+ * yellow accent). Token names are preserved so every screen keeps working.
+ */
 export const AppColors = {
-  primary: '#0891B2',       // Turquoise
-  primaryDark: '#0E7490',   // Darker turquoise
-  primaryLight: '#67E8F9',  // Light turquoise
-  secondary: '#38BDF8',     // Sky blue
-  secondaryDark: '#0284C7', // Darker sky blue
-  secondaryLight: '#BAE6FD',// Light sky blue
+  // Primary — deep indigo / navy from the Figma kit
+  primary: '#1E0E62',
+  primaryDark: '#170F49',
+  primaryLight: '#6E69A8',
+
+  // Secondary — supporting accent (yellow / gold) for CTAs & highlights
+  secondary: '#FFCB45',
+  secondaryDark: '#E0A800',
+  secondaryLight: '#FFE8A6',
+
+  // Neutrals
   white: '#FFFFFF',
-  background: '#F0FDFA',    // Very light teal tint
-  surface: '#ECFEFF',       // Light cyan surface
+  background: '#FFFFFF',     // Page background — clean white
+  surface: '#F4F5FA',         // Soft lavender-tinted surface for chips / icon bg
   card: '#FFFFFF',
-  border: '#E0F2FE',        // Light blue border
-  borderDark: '#B2E0EA',
-  text: '#0F172A',          // Dark slate
-  textSecondary: '#64748B', // Slate gray
-  textLight: '#94A3B8',     // Light slate
+  border: '#EFF0F6',          // Light divider
+  borderDark: '#D9DBE9',
+
+  // Text
+  text: '#170F49',            // Same family as primaryDark for cohesive headings
+  textSecondary: '#6E7191',   // Muted body
+  textLight: '#A0A3BD',       // Tertiary / placeholder
   textOnPrimary: '#FFFFFF',
-  success: '#10B981',
-  warning: '#F59E0B',
-  error: '#EF4444',
-  errorLight: '#FEE2E2',
-  pending: '#F59E0B',
-  confirmed: '#10B981',
-  cancelled: '#EF4444',
-  completed: '#0891B2',
-  shadow: '#0F172A',
+
+  // Semantic / status
+  success: '#06C270',
+  warning: '#FFB52E',
+  error: '#FF4D4F',
+  errorLight: '#FFE5E5',
+  pending: '#FFB52E',
+  confirmed: '#06C270',
+  cancelled: '#FF4D4F',
+  completed: '#1E0E62',
+
+  shadow: '#170F49',
 } as const;

@@ -141,8 +141,8 @@ export default function RegisterDoctorScreen() {
         style={[styles.container, { paddingTop: insets.top + 20 }]}
         contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
         keyboardShouldPersistTaps="handled">
-        <TouchableOpacity style={styles.backBtn} onPress={goBack}>
-          <Ionicons name="arrow-back" size={24} color={AppColors.text} />
+        <TouchableOpacity style={styles.backBtn} onPress={goBack} activeOpacity={0.7}>
+          <Ionicons name="chevron-back" size={22} color={AppColors.primary} />
         </TouchableOpacity>
 
         <View style={styles.header}>
@@ -403,19 +403,21 @@ function InputField({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.background,
     paddingHorizontal: 24,
   },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: AppColors.surface,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: AppColors.border,
   },
   header: {
-    marginTop: 24,
+    marginTop: 20,
     marginBottom: 24,
   },
   roleChip: {
@@ -424,20 +426,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     backgroundColor: AppColors.surface,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 20,
-    marginBottom: 16,
+    borderRadius: 999,
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: AppColors.border,
   },
   roleChipText: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 12,
+    fontWeight: '700',
     color: AppColors.primary,
+    letterSpacing: 0.3,
   },
   title: {
     fontSize: 28,
-    fontWeight: '700',
+    fontWeight: '800',
     color: AppColors.text,
+    letterSpacing: -0.5,
   },
   subtitle: {
     fontSize: 15,
@@ -503,12 +509,12 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: AppColors.surface,
-    borderRadius: 14,
+    backgroundColor: AppColors.white,
+    borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 14,
     gap: 12,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: AppColors.border,
   },
   input: {
@@ -532,8 +538,8 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: 12,
-    backgroundColor: AppColors.surface,
+    borderRadius: 999,
+    backgroundColor: AppColors.white,
     borderWidth: 1.5,
     borderColor: AppColors.border,
   },
@@ -589,18 +595,19 @@ const styles = StyleSheet.create({
     gap: 8,
     backgroundColor: AppColors.primary,
     paddingVertical: 16,
-    borderRadius: 14,
-    marginTop: 8,
+    borderRadius: 999,
+    marginTop: 12,
     shadowColor: AppColors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.25,
+    shadowRadius: 12,
     elevation: 6,
   },
   nextBtnText: {
     color: AppColors.white,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
+    letterSpacing: 0.3,
   },
   registerBtn: {
     flexDirection: 'row',
@@ -609,12 +616,12 @@ const styles = StyleSheet.create({
     gap: 8,
     backgroundColor: AppColors.primary,
     paddingVertical: 16,
-    borderRadius: 14,
-    marginTop: 8,
+    borderRadius: 999,
+    marginTop: 12,
     shadowColor: AppColors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.25,
+    shadowRadius: 12,
     elevation: 6,
   },
   registerBtnDisabled: {
@@ -622,13 +629,14 @@ const styles = StyleSheet.create({
   },
   registerBtnText: {
     color: AppColors.white,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
+    letterSpacing: 0.3,
   },
   loginRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 4,
+    marginTop: 12,
   },
   loginText: {
     fontSize: 14,
@@ -636,7 +644,7 @@ const styles = StyleSheet.create({
   },
   loginLink: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '700',
     color: AppColors.primary,
   },
 });

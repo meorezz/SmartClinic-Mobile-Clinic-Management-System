@@ -17,6 +17,8 @@ import { useAuth } from '@/context/AuthContext';
 import * as api from '@/services/api';
 import type { Appointment } from '@/types';
 
+type IconName = keyof typeof Ionicons.glyphMap;
+
 function formatDisplayDate(dateStr: string): string {
   try {
     const d = new Date(dateStr + 'T00:00:00');
@@ -62,7 +64,6 @@ export default function DoctorDashboard() {
   const confirmedCount = appointments.filter((a) => a.status === 'Confirmed').length;
   const completedCount = appointments.filter((a) => a.status === 'Completed').length;
 
-  // Next 5 upcoming appointments (today + future, pending/confirmed only)
   const upcomingAppointments = appointments
     .filter(
       (a) =>
@@ -75,34 +76,20 @@ export default function DoctorDashboard() {
     })
     .slice(0, 5);
 
-  // Unique patient count
   const uniquePatients = new Set(appointments.map((a) => a.patient_id)).size;
 
-  const quickActions = [
-    {
-      icon: 'calendar-outline' as const,
-      label: 'My\nAppointments',
-      route: '/(doctor)/appointments',
-      color: AppColors.primary,
-    },
-    {
-      icon: 'clipboard-outline' as const,
-      label: 'Start\nConsultation',
-      route: '/(doctor)/consultation',
-      color: AppColors.secondary,
-    },
-    {
-      icon: 'people-outline' as const,
-      label: 'Patient\nRecords',
-      route: '/(doctor)/patients',
-      color: AppColors.confirmed,
-    },
-    {
-      icon: 'medkit-outline' as const,
-      label: 'Write\nPrescription',
-      route: '/(doctor)/prescriptions',
-      color: AppColors.pending,
-    },
+  const stats: { label: string; value: number | string; icon: IconName; bg: string; color: string }[] = [
+    { label: 'Today',     value: todayAppointments.length, icon: 'today',           bg: '#E6E3FA', color: '#1E0E62' },
+    { label: 'Pending',   value: pendingCount,             icon: 'time',            bg: '#FFF4DC', color: '#C7891A' },
+    { label: 'Confirmed', value: confirmedCount,           icon: 'checkmark-circle',bg: '#DFF6E8', color: '#06A357' },
+    { label: 'Done',      value: completedCount,           icon: 'checkmark-done',  bg: '#E0F0FF', color: '#1E6FFF' },
+  ];
+
+  const quickActions: { icon: IconName; label: string; route: string; bg: string; color: string }[] = [
+    { icon: 'calendar-outline',  label: 'My\nAppointments',   route: '/(doctor)/appointments',   bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'clipboard-outline', label: 'Start\nConsultation',route: '/(doctor)/consultation',   bg: '#FFF4DC', color: '#C7891A' },
+    { icon: 'people-outline',    label: 'Patient\nRecords',   route: '/(doctor)/patients',       bg: '#DFF6E8', color: '#06A357' },
+    { icon: 'medkit-outline',    label: 'Write\nPrescription',route: '/(doctor)/prescriptions',  bg: '#FFE5E5', color: '#E53935' },
   ];
 
   return (
@@ -112,41 +99,55 @@ export default function DoctorDashboard() {
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />
       }>
-      {/* Greeting */}
       <View style={styles.greeting}>
-        <View>
+        <View style={{ flex: 1 }}>
           <Text style={styles.greetHello}>Good Day,</Text>
           <Text style={styles.greetName}>Dr. {doctorName}</Text>
-          <Text style={styles.greetSubtext}>
-            {user?.doctor?.specialization || 'General Practice'}
-          </Text>
+          <Text style={styles.greetSubtext}>{user?.doctor?.specialization || 'General Practice'}</Text>
         </View>
-        <View style={styles.avatarCircle}>
-          <Ionicons name="medkit" size={24} color={AppColors.primary} />
+        <TouchableOpacity style={styles.bellBtn} activeOpacity={0.7}>
+          <Ionicons name="notifications-outline" size={22} color={AppColors.primary} />
+          <View style={styles.bellDot} />
+        </TouchableOpacity>
+      </View>
+
+      {/* Hero banner */}
+      <View style={styles.bannerWrapper}>
+        <View style={styles.banner}>
+          <View style={styles.bannerCircleLg} />
+          <View style={styles.bannerCircleSm} />
+          <View style={{ flex: 1, gap: 6 }}>
+            <Text style={styles.bannerKicker}>TODAY'S QUEUE</Text>
+            <Text style={styles.bannerTitle}>
+              {todayAppointments.length} {todayAppointments.length === 1 ? 'appointment' : 'appointments'}{'\n'}scheduled today
+            </Text>
+            <TouchableOpacity
+              style={styles.bannerCta}
+              onPress={() => router.push('/(doctor)/appointments')}
+              activeOpacity={0.85}>
+              <Text style={styles.bannerCtaText}>View Queue</Text>
+              <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.bannerBadge}>
+            <Ionicons name="medical" size={36} color={AppColors.secondary} />
+          </View>
         </View>
       </View>
 
-      {/* Stats */}
-      <View style={styles.statsRow}>
-        <View style={[styles.statCard, { borderLeftColor: AppColors.primary }]}>
-          <Text style={styles.statNumber}>{todayAppointments.length}</Text>
-          <Text style={styles.statLabel}>Today</Text>
-        </View>
-        <View style={[styles.statCard, { borderLeftColor: AppColors.pending }]}>
-          <Text style={styles.statNumber}>{pendingCount}</Text>
-          <Text style={styles.statLabel}>Pending</Text>
-        </View>
-        <View style={[styles.statCard, { borderLeftColor: AppColors.confirmed }]}>
-          <Text style={styles.statNumber}>{confirmedCount}</Text>
-          <Text style={styles.statLabel}>Confirmed</Text>
-        </View>
-        <View style={[styles.statCard, { borderLeftColor: AppColors.completed }]}>
-          <Text style={styles.statNumber}>{completedCount}</Text>
-          <Text style={styles.statLabel}>Done</Text>
-        </View>
+      {/* Stats grid */}
+      <View style={styles.statsGrid}>
+        {stats.map((s) => (
+          <View key={s.label} style={styles.statCard}>
+            <View style={[styles.statIcon, { backgroundColor: s.bg }]}>
+              <Ionicons name={s.icon} size={18} color={s.color} />
+            </View>
+            <Text style={styles.statNumber}>{s.value}</Text>
+            <Text style={styles.statLabel}>{s.label}</Text>
+          </View>
+        ))}
       </View>
 
-      {/* Quick Actions */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Quick Actions</Text>
         <View style={styles.actionsGrid}>
@@ -156,7 +157,7 @@ export default function DoctorDashboard() {
               style={styles.actionCard}
               onPress={() => router.push(action.route as any)}
               activeOpacity={0.7}>
-              <View style={[styles.actionIconBg, { backgroundColor: action.color + '18' }]}>
+              <View style={[styles.actionIconBg, { backgroundColor: action.bg }]}>
                 <Ionicons name={action.icon} size={24} color={action.color} />
               </View>
               <Text style={styles.actionLabel}>{action.label}</Text>
@@ -165,30 +166,28 @@ export default function DoctorDashboard() {
         </View>
       </View>
 
-      {/* Overview bar */}
       <View style={styles.section}>
         <View style={styles.overviewBar}>
           <View style={styles.overviewItem}>
-            <Ionicons name="people" size={18} color={AppColors.primary} />
+            <Ionicons name="people" size={18} color="#1E6FFF" />
             <Text style={styles.overviewValue}>{uniquePatients}</Text>
             <Text style={styles.overviewLabel}>Total Patients</Text>
           </View>
           <View style={styles.overviewDivider} />
           <View style={styles.overviewItem}>
-            <Ionicons name="checkmark-done" size={18} color={AppColors.confirmed} />
+            <Ionicons name="checkmark-done" size={18} color="#06A357" />
             <Text style={styles.overviewValue}>{completedCount}</Text>
             <Text style={styles.overviewLabel}>Consultations</Text>
           </View>
           <View style={styles.overviewDivider} />
           <View style={styles.overviewItem}>
-            <Ionicons name="today" size={18} color={AppColors.pending} />
+            <Ionicons name="today" size={18} color="#C7891A" />
             <Text style={styles.overviewValue}>{todayAppointments.length}</Text>
             <Text style={styles.overviewLabel}>Today's Queue</Text>
           </View>
         </View>
       </View>
 
-      {/* Upcoming Appointments */}
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Upcoming Appointments</Text>
@@ -198,7 +197,9 @@ export default function DoctorDashboard() {
         </View>
         {upcomingAppointments.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Ionicons name="calendar-outline" size={36} color={AppColors.textLight} />
+            <View style={styles.emptyIconBg}>
+              <Ionicons name="calendar-outline" size={28} color={AppColors.primary} />
+            </View>
             <Text style={styles.emptyText}>No upcoming appointments</Text>
           </View>
         ) : (
@@ -206,19 +207,22 @@ export default function DoctorDashboard() {
             <View key={apt.appointment_id} style={styles.aptCard}>
               <View style={styles.aptRow}>
                 <View style={styles.aptIcon}>
-                  <Ionicons name="person" size={18} color={AppColors.primary} />
+                  <Ionicons name="person" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.aptPatient}>
+                  <Text style={styles.aptPatient} numberOfLines={1}>
                     {apt.patient?.full_name || apt.patient_name || 'Patient'}
                   </Text>
-                  <Text style={styles.aptTime}>
-                    {formatDisplayDate(apt.appointment_date)} at {apt.appointment_time}
-                  </Text>
+                  <View style={styles.aptMetaRow}>
+                    <Ionicons name="calendar-outline" size={12} color={AppColors.textSecondary} />
+                    <Text style={styles.aptTime}>
+                      {formatDisplayDate(apt.appointment_date)} · {apt.appointment_time}
+                    </Text>
+                  </View>
                 </View>
                 <StatusBadge status={apt.status} />
               </View>
-              {apt.reason && <Text style={styles.aptReason}>{apt.reason}</Text>}
+              {apt.reason ? <Text style={styles.aptReason}>{apt.reason}</Text> : null}
             </View>
           ))
         )}
@@ -234,137 +238,117 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingVertical: 24,
-    backgroundColor: AppColors.white,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    paddingTop: 16,
+    paddingBottom: 8,
   },
-  greetHello: { fontSize: 15, color: AppColors.textSecondary },
-  greetName: { fontSize: 24, fontWeight: '700', color: AppColors.text, marginTop: 2 },
-  greetSubtext: { fontSize: 13, color: AppColors.primary, marginTop: 4, fontWeight: '500' },
-  avatarCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+  greetHello: { fontSize: 14, color: AppColors.textSecondary },
+  greetName: { fontSize: 22, fontWeight: '800', color: AppColors.text, marginTop: 2, letterSpacing: -0.3 },
+  greetSubtext: { fontSize: 13, color: AppColors.primary, marginTop: 4, fontWeight: '600' },
+  bellBtn: {
+    width: 44, height: 44, borderRadius: 22,
     backgroundColor: AppColors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  statsRow: {
+  bellDot: {
+    position: 'absolute', top: 11, right: 12,
+    width: 8, height: 8, borderRadius: 4,
+    backgroundColor: AppColors.secondary,
+    borderWidth: 1.5, borderColor: AppColors.surface,
+  },
+  bannerWrapper: { paddingHorizontal: 20, marginTop: 14 },
+  banner: {
+    backgroundColor: AppColors.primary,
+    borderRadius: 20, padding: 20,
+    overflow: 'hidden',
+    flexDirection: 'row', alignItems: 'center',
+    minHeight: 130,
+  },
+  bannerCircleLg: { position: 'absolute', right: -40, top: -40, width: 140, height: 140, borderRadius: 70, backgroundColor: 'rgba(255,255,255,0.06)' },
+  bannerCircleSm: { position: 'absolute', right: 60, bottom: -20, width: 70, height: 70, borderRadius: 35, backgroundColor: 'rgba(255,203,69,0.10)' },
+  bannerKicker: { fontSize: 11, fontWeight: '700', color: AppColors.secondary, letterSpacing: 1.4 },
+  bannerTitle: { fontSize: 18, fontWeight: '800', color: AppColors.white, lineHeight: 24, letterSpacing: -0.2 },
+  bannerCta: {
+    flexDirection: 'row', alignItems: 'center', gap: 6,
+    backgroundColor: AppColors.secondary,
+    paddingHorizontal: 16, paddingVertical: 9,
+    borderRadius: 999, alignSelf: 'flex-start', marginTop: 6,
+  },
+  bannerCtaText: { color: AppColors.primaryDark, fontSize: 13, fontWeight: '700' },
+  bannerBadge: {
+    width: 64, height: 64, borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.10)',
+    alignItems: 'center', justifyContent: 'center', marginLeft: 12,
+  },
+  statsGrid: {
     flexDirection: 'row',
-    paddingHorizontal: 20,
-    marginTop: 20,
-    gap: 8,
+    paddingHorizontal: 20, marginTop: 18, gap: 10,
   },
   statCard: {
-    flex: 1,
-    backgroundColor: AppColors.white,
-    borderRadius: 12,
-    padding: 12,
-    alignItems: 'center',
-    borderLeftWidth: 3,
-    borderWidth: 1,
-    borderColor: AppColors.border,
+    flex: 1, backgroundColor: AppColors.white,
+    borderRadius: 16, padding: 12, gap: 6,
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  statNumber: { fontSize: 20, fontWeight: '700', color: AppColors.text },
-  statLabel: { fontSize: 11, color: AppColors.textSecondary, marginTop: 2 },
+  statIcon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  statNumber: { fontSize: 18, fontWeight: '800', color: AppColors.text },
+  statLabel: { fontSize: 11, color: AppColors.textSecondary, fontWeight: '600' },
   section: { paddingHorizontal: 20, marginTop: 24 },
   sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     marginBottom: 14,
   },
-  sectionTitle: { fontSize: 18, fontWeight: '700', color: AppColors.text, marginBottom: 14 },
-  seeAll: { fontSize: 14, fontWeight: '600', color: AppColors.primary, marginBottom: 14 },
-
-  // Quick actions grid
-  actionsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-  },
+  sectionTitle: { fontSize: 17, fontWeight: '800', color: AppColors.text, marginBottom: 14, letterSpacing: -0.2 },
+  seeAll: { fontSize: 13, fontWeight: '700', color: AppColors.primary, marginBottom: 14 },
+  actionsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   actionCard: {
-    width: '47%',
-    backgroundColor: AppColors.white,
-    borderRadius: 16,
-    padding: 16,
-    alignItems: 'center',
-    gap: 10,
-    borderWidth: 1,
-    borderColor: AppColors.border,
+    width: '47%', backgroundColor: AppColors.white,
+    borderRadius: 18, padding: 16,
+    alignItems: 'center', gap: 10,
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  actionIconBg: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  actionIconBg: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   actionLabel: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: AppColors.text,
-    textAlign: 'center',
-    lineHeight: 18,
+    fontSize: 13, fontWeight: '700', color: AppColors.text,
+    textAlign: 'center', lineHeight: 18,
   },
-
-  // Overview bar
   overviewBar: {
-    flexDirection: 'row',
-    backgroundColor: AppColors.white,
-    borderRadius: 16,
-    paddingVertical: 16,
-    borderWidth: 1,
-    borderColor: AppColors.border,
+    flexDirection: 'row', backgroundColor: AppColors.white,
+    borderRadius: 18, paddingVertical: 18,
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  overviewItem: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 4,
-  },
-  overviewValue: { fontSize: 18, fontWeight: '700', color: AppColors.text },
-  overviewLabel: { fontSize: 11, color: AppColors.textSecondary },
-  overviewDivider: {
-    width: 1,
-    backgroundColor: AppColors.border,
-  },
-
-  // Appointment cards
+  overviewItem: { flex: 1, alignItems: 'center', gap: 4 },
+  overviewValue: { fontSize: 18, fontWeight: '800', color: AppColors.text },
+  overviewLabel: { fontSize: 11, color: AppColors.textSecondary, fontWeight: '600' },
+  overviewDivider: { width: 1, backgroundColor: AppColors.border },
   emptyCard: {
     backgroundColor: AppColors.white,
-    borderRadius: 14,
-    padding: 24,
-    alignItems: 'center',
-    gap: 8,
-    borderWidth: 1,
-    borderColor: AppColors.border,
+    borderRadius: 18, padding: 24,
+    alignItems: 'center', gap: 12,
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  emptyText: { fontSize: 14, color: AppColors.textSecondary },
+  emptyIconBg: {
+    width: 56, height: 56, borderRadius: 28,
+    backgroundColor: AppColors.surface,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  emptyText: { fontSize: 14, color: AppColors.textSecondary, fontWeight: '500' },
   aptCard: {
     backgroundColor: AppColors.white,
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: AppColors.border,
+    borderRadius: 18, padding: 16, marginBottom: 12,
+    borderWidth: 1, borderColor: AppColors.border,
   },
   aptRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   aptIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+    width: 44, height: 44, borderRadius: 14,
     backgroundColor: AppColors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  aptPatient: { fontSize: 14, fontWeight: '600', color: AppColors.text },
-  aptTime: { fontSize: 12, color: AppColors.textSecondary, marginTop: 2 },
+  aptPatient: { fontSize: 15, fontWeight: '700', color: AppColors.text },
+  aptMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 3 },
+  aptTime: { fontSize: 12, color: AppColors.textSecondary, fontWeight: '500' },
   aptReason: {
-    fontSize: 12,
-    color: AppColors.textSecondary,
-    marginTop: 8,
-    paddingLeft: 48,
-    fontStyle: 'italic',
+    fontSize: 13, color: AppColors.textSecondary,
+    marginTop: 10, paddingLeft: 56, lineHeight: 18,
   },
 });

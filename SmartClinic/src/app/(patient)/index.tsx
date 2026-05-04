@@ -8,6 +8,7 @@ import {
   ScrollView,
   TouchableOpacity,
   RefreshControl,
+  TextInput,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppColors } from '@/constants/colors';
@@ -23,6 +24,7 @@ export default function PatientDashboard() {
   const { user } = useAuth();
   const [upcomingAppointments, setUpcomingAppointments] = useState<Appointment[]>([]);
   const [refreshing, setRefreshing] = useState(false);
+  const [search, setSearch] = useState('');
 
   const patientName = user?.patient?.full_name || user?.username || 'Patient';
 
@@ -50,34 +52,77 @@ export default function PatientDashboard() {
     setRefreshing(false);
   };
 
-  const quickActions = [
-    { icon: 'calendar-outline' as const, label: 'Book\nAppointment', route: '/(patient)/appointments' },
-    { icon: 'time-outline' as const, label: 'My\nAppointments', route: '/(patient)/appointments' },
-    { icon: 'document-text-outline' as const, label: 'Medical\nRecords', route: '/(patient)/medical-records' },
-    { icon: 'medkit-outline' as const, label: 'View\nPrescriptions', route: '/(patient)/prescriptions' },
-    { icon: 'card-outline' as const, label: 'Billing &\nPayments', route: '/(patient)/billing' },
+  const quickActions: {
+    icon: keyof typeof Ionicons.glyphMap;
+    label: string;
+    route: string;
+    bg: string;
+    color: string;
+  }[] = [
+    { icon: 'calendar-outline',      label: 'Book\nAppointment',  route: '/(patient)/appointments',    bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'time-outline',          label: 'My\nAppointments',   route: '/(patient)/appointments',    bg: '#FFF4DC', color: '#C7891A' },
+    { icon: 'document-text-outline', label: 'Medical\nRecords',   route: '/(patient)/medical-records', bg: '#DFF6E8', color: '#06A357' },
+    { icon: 'medkit-outline',        label: 'View\nPrescriptions',route: '/(patient)/prescriptions',   bg: '#FFE5E5', color: '#E53935' },
+    { icon: 'card-outline',          label: 'Billing &\nPayments',route: '/(patient)/billing',         bg: '#E0F0FF', color: '#1E6FFF' },
   ];
 
   return (
     <ScrollView
       style={[styles.container, { paddingTop: insets.top }]}
       contentContainerStyle={{ paddingBottom: insets.bottom + 80 }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />}>
-      {/* Greeting */}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />
+      }>
       <View style={styles.greeting}>
         <View style={styles.greetingLeft}>
           <Text style={styles.greetingHello}>Hello,</Text>
           <Text style={styles.greetingName}>{patientName}</Text>
           <Text style={styles.greetingSubtext}>How are you feeling today?</Text>
         </View>
-        <View style={styles.avatarContainer}>
-          <Ionicons name="person" size={28} color={AppColors.primary} />
+        <TouchableOpacity style={styles.bellBtn} activeOpacity={0.7}>
+          <Ionicons name="notifications-outline" size={22} color={AppColors.primary} />
+          <View style={styles.bellDot} />
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.searchWrapper}>
+        <View style={styles.searchBar}>
+          <Ionicons name="search" size={20} color={AppColors.textLight} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search doctors, records..."
+            placeholderTextColor={AppColors.textLight}
+            value={search}
+            onChangeText={setSearch}
+          />
+          <View style={styles.searchDivider} />
+          <Ionicons name="options-outline" size={20} color={AppColors.primary} />
         </View>
       </View>
 
-      {/* Quick Actions */}
+      <View style={styles.bannerWrapper}>
+        <View style={styles.banner}>
+          <View style={styles.bannerCircleLg} />
+          <View style={styles.bannerCircleSm} />
+          <View style={styles.bannerContent}>
+            <Text style={styles.bannerKicker}>SmartClinic</Text>
+            <Text style={styles.bannerTitle}>Your health,{'\n'}one tap away</Text>
+            <TouchableOpacity
+              style={styles.bannerCta}
+              onPress={() => router.push('/(patient)/appointments')}
+              activeOpacity={0.85}>
+              <Text style={styles.bannerCtaText}>Book Now</Text>
+              <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.bannerBadge}>
+            <Ionicons name="medkit" size={36} color={AppColors.secondary} />
+          </View>
+        </View>
+      </View>
+
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Quick Actions</Text>
+        <Text style={styles.sectionTitle}>Categories</Text>
         <View style={styles.quickGrid}>
           {quickActions.map((action) => (
             <TouchableOpacity
@@ -85,8 +130,8 @@ export default function PatientDashboard() {
               style={styles.quickCard}
               onPress={() => router.push(action.route as any)}
               activeOpacity={0.7}>
-              <View style={styles.quickIconBg}>
-                <Ionicons name={action.icon} size={24} color={AppColors.primary} />
+              <View style={[styles.quickIconBg, { backgroundColor: action.bg }]}>
+                <Ionicons name={action.icon} size={24} color={action.color} />
               </View>
               <Text style={styles.quickLabel}>{action.label}</Text>
             </TouchableOpacity>
@@ -94,7 +139,6 @@ export default function PatientDashboard() {
         </View>
       </View>
 
-      {/* Upcoming Appointments */}
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Upcoming Appointments</Text>
@@ -105,11 +149,14 @@ export default function PatientDashboard() {
 
         {upcomingAppointments.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Ionicons name="calendar-outline" size={40} color={AppColors.textLight} />
+            <View style={styles.emptyIconBg}>
+              <Ionicons name="calendar-outline" size={32} color={AppColors.primary} />
+            </View>
             <Text style={styles.emptyText}>No upcoming appointments</Text>
             <TouchableOpacity
               style={styles.emptyBtn}
-              onPress={() => router.push('/(patient)/appointments')}>
+              onPress={() => router.push('/(patient)/appointments')}
+              activeOpacity={0.85}>
               <Text style={styles.emptyBtnText}>Book Now</Text>
             </TouchableOpacity>
           </View>
@@ -117,20 +164,23 @@ export default function PatientDashboard() {
           upcomingAppointments.map((apt) => (
             <View key={apt.appointment_id} style={styles.appointmentCard}>
               <View style={styles.aptRow}>
-                <View style={styles.aptIconBg}>
-                  <Ionicons name="calendar" size={20} color={AppColors.primary} />
+                <View style={styles.aptAvatar}>
+                  <Ionicons name="person" size={22} color={AppColors.primary} />
                 </View>
                 <View style={styles.aptInfo}>
-                  <Text style={styles.aptDoctor}>
+                  <Text style={styles.aptDoctor} numberOfLines={1}>
                     Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'}
                   </Text>
-                  <Text style={styles.aptTime}>
-                    {apt.appointment_date} at {apt.appointment_time}
-                  </Text>
+                  <View style={styles.aptMetaRow}>
+                    <Ionicons name="calendar-outline" size={12} color={AppColors.textSecondary} />
+                    <Text style={styles.aptTime}>
+                      {apt.appointment_date} · {apt.appointment_time}
+                    </Text>
+                  </View>
                 </View>
                 <StatusBadge status={apt.status} />
               </View>
-              {apt.reason && <Text style={styles.aptReason}>{apt.reason}</Text>}
+              {apt.reason ? <Text style={styles.aptReason}>{apt.reason}</Text> : null}
             </View>
           ))
         )}
@@ -140,53 +190,125 @@ export default function PatientDashboard() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: AppColors.background,
-  },
+  container: { flex: 1, backgroundColor: AppColors.background },
   greeting: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingVertical: 24,
-    backgroundColor: AppColors.white,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
-    shadowColor: AppColors.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
+    paddingTop: 16,
+    paddingBottom: 8,
   },
-  greetingLeft: {},
-  greetingHello: {
-    fontSize: 15,
-    color: AppColors.textSecondary,
-  },
+  greetingLeft: { flex: 1 },
+  greetingHello: { fontSize: 14, color: AppColors.textSecondary },
   greetingName: {
-    fontSize: 24,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '800',
     color: AppColors.text,
     marginTop: 2,
+    letterSpacing: -0.3,
   },
-  greetingSubtext: {
-    fontSize: 13,
-    color: AppColors.textLight,
-    marginTop: 4,
-  },
-  avatarContainer: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+  greetingSubtext: { fontSize: 13, color: AppColors.textLight, marginTop: 4 },
+  bellBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: AppColors.surface,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: AppColors.border,
   },
-  section: {
-    paddingHorizontal: 20,
-    marginTop: 24,
+  bellDot: {
+    position: 'absolute',
+    top: 11,
+    right: 12,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: AppColors.secondary,
+    borderWidth: 1.5,
+    borderColor: AppColors.surface,
   },
+  searchWrapper: { paddingHorizontal: 20, marginTop: 16 },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: AppColors.surface,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+  },
+  searchInput: { flex: 1, fontSize: 14, color: AppColors.text, padding: 0 },
+  searchDivider: { width: 1, height: 18, backgroundColor: AppColors.borderDark },
+  bannerWrapper: { paddingHorizontal: 20, marginTop: 18 },
+  banner: {
+    backgroundColor: AppColors.primary,
+    borderRadius: 20,
+    padding: 20,
+    overflow: 'hidden',
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 130,
+  },
+  bannerCircleLg: {
+    position: 'absolute',
+    right: -40,
+    top: -40,
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    backgroundColor: 'rgba(255,255,255,0.06)',
+  },
+  bannerCircleSm: {
+    position: 'absolute',
+    right: 60,
+    bottom: -20,
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    backgroundColor: 'rgba(255,203,69,0.10)',
+  },
+  bannerContent: { flex: 1, gap: 8 },
+  bannerKicker: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: AppColors.secondary,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
+  bannerTitle: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: AppColors.white,
+    lineHeight: 26,
+    letterSpacing: -0.3,
+  },
+  bannerCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: AppColors.secondary,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: 999,
+    alignSelf: 'flex-start',
+    marginTop: 6,
+  },
+  bannerCtaText: { color: AppColors.primaryDark, fontSize: 13, fontWeight: '700' },
+  bannerBadge: {
+    width: 64,
+    height: 64,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.10)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 12,
+  },
+  section: { paddingHorizontal: 20, marginTop: 26 },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -194,26 +316,18 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   sectionTitle: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 17,
+    fontWeight: '800',
     color: AppColors.text,
     marginBottom: 14,
+    letterSpacing: -0.2,
   },
-  seeAll: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: AppColors.primary,
-    marginBottom: 14,
-  },
-  quickGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-  },
+  seeAll: { fontSize: 13, fontWeight: '700', color: AppColors.primary, marginBottom: 14 },
+  quickGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   quickCard: {
     width: '47%',
     backgroundColor: AppColors.white,
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 16,
     alignItems: 'center',
     gap: 10,
@@ -221,82 +335,72 @@ const styles = StyleSheet.create({
     borderColor: AppColors.border,
   },
   quickIconBg: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
-    backgroundColor: AppColors.surface,
+    width: 52,
+    height: 52,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
   quickLabel: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: '700',
     color: AppColors.text,
     textAlign: 'center',
     lineHeight: 18,
   },
   emptyCard: {
     backgroundColor: AppColors.white,
-    borderRadius: 16,
-    padding: 32,
+    borderRadius: 20,
+    padding: 28,
     alignItems: 'center',
-    gap: 12,
+    gap: 14,
     borderWidth: 1,
     borderColor: AppColors.border,
   },
-  emptyText: {
-    fontSize: 14,
-    color: AppColors.textSecondary,
-  },
-  emptyBtn: {
-    backgroundColor: AppColors.primary,
-    paddingHorizontal: 24,
-    paddingVertical: 10,
-    borderRadius: 10,
-  },
-  emptyBtnText: {
-    color: AppColors.white,
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  appointmentCard: {
-    backgroundColor: AppColors.white,
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: AppColors.border,
-  },
-  aptRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  aptIconBg: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+  emptyIconBg: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     backgroundColor: AppColors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  aptInfo: {
-    flex: 1,
+  emptyText: { fontSize: 14, color: AppColors.textSecondary, fontWeight: '500' },
+  emptyBtn: {
+    backgroundColor: AppColors.primary,
+    paddingHorizontal: 28,
+    paddingVertical: 12,
+    borderRadius: 999,
   },
-  aptDoctor: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: AppColors.text,
+  emptyBtnText: { color: AppColors.white, fontSize: 14, fontWeight: '700' },
+  appointmentCard: {
+    backgroundColor: AppColors.white,
+    borderRadius: 18,
+    padding: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: AppColors.border,
   },
-  aptTime: {
-    fontSize: 13,
-    color: AppColors.textSecondary,
-    marginTop: 2,
+  aptRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  aptAvatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    backgroundColor: AppColors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: AppColors.border,
   },
+  aptInfo: { flex: 1, gap: 4 },
+  aptDoctor: { fontSize: 15, fontWeight: '700', color: AppColors.text },
+  aptMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  aptTime: { fontSize: 12, color: AppColors.textSecondary, fontWeight: '500' },
   aptReason: {
     fontSize: 13,
     color: AppColors.textSecondary,
-    marginTop: 8,
-    paddingLeft: 52,
+    marginTop: 10,
+    paddingLeft: 60,
+    lineHeight: 18,
   },
 });

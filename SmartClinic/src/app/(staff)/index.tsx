@@ -16,6 +16,8 @@ import { useAuth } from '@/context/AuthContext';
 import * as api from '@/services/api';
 import type { Appointment, Billing } from '@/types';
 
+type IconName = keyof typeof Ionicons.glyphMap;
+
 export default function StaffDashboard() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -28,10 +30,7 @@ export default function StaffDashboard() {
 
   const loadData = useCallback(async () => {
     try {
-      const [appts, bills] = await Promise.all([
-        api.getAppointments(),
-        api.getAllBillings(),
-      ]);
+      const [appts, bills] = await Promise.all([api.getAppointments(), api.getAllBillings()]);
       setAppointments(appts);
       setBillings(bills);
     } catch {
@@ -59,65 +58,75 @@ export default function StaffDashboard() {
     .filter((b) => b.payment_status === 'Paid')
     .reduce((sum, b) => sum + Number(b.total_amount), 0);
 
-  const quickActions = [
-    { icon: 'calendar-outline' as const, label: 'Manage\nAppointments', route: '/(staff)/appointments', color: AppColors.primary },
-    { icon: 'people-outline' as const, label: 'View\nPatients', route: '/(staff)/patients', color: AppColors.secondary },
-    { icon: 'card-outline' as const, label: 'Manage\nBilling', route: '/(staff)/billing', color: AppColors.primaryDark },
-    { icon: 'bar-chart-outline' as const, label: 'Generate\nReports', route: '/(staff)/reports', color: '#7C3AED' },
+  const stats: { label: string; value: number | string; icon: IconName; bg: string; color: string }[] = [
+    { label: "Today's Appts", value: todayAppts.length,             icon: 'today',         bg: '#E6E3FA', color: '#1E0E62' },
+    { label: 'Pending',       value: pendingCount,                  icon: 'time',          bg: '#FFF4DC', color: '#C7891A' },
+    { label: 'Unpaid Bills',  value: unpaidCount,                   icon: 'alert-circle',  bg: '#FFE5E5', color: '#E53935' },
+    { label: 'Revenue',       value: `RM ${totalRevenue.toFixed(0)}`,icon: 'cash',          bg: '#DFF6E8', color: '#06A357' },
+  ];
+
+  const quickActions: { icon: IconName; label: string; route: string; bg: string; color: string }[] = [
+    { icon: 'calendar-outline',  label: 'Manage\nAppointments', route: '/(staff)/appointments', bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'people-outline',    label: 'View\nPatients',       route: '/(staff)/patients',     bg: '#DFF6E8', color: '#06A357' },
+    { icon: 'card-outline',      label: 'Manage\nBilling',      route: '/(staff)/billing',      bg: '#FFF4DC', color: '#C7891A' },
+    { icon: 'bar-chart-outline', label: 'Generate\nReports',    route: '/(staff)/reports',      bg: '#E0F0FF', color: '#1E6FFF' },
   ];
 
   return (
     <ScrollView
       style={[styles.container, { paddingTop: insets.top }]}
       contentContainerStyle={{ paddingBottom: insets.bottom + 80 }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />}>
-      {/* Greeting */}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />
+      }>
       <View style={styles.greeting}>
-        <View>
+        <View style={{ flex: 1 }}>
           <Text style={styles.greetHello}>Welcome,</Text>
           <Text style={styles.greetName}>{staffName}</Text>
           <Text style={styles.greetSubtext}>
-            {user?.clinic_staff?.position || 'Clinic Staff'} {user?.clinic_staff?.department ? `- ${user.clinic_staff.department}` : ''}
+            {user?.clinic_staff?.position || 'Clinic Staff'}
+            {user?.clinic_staff?.department ? ` · ${user.clinic_staff.department}` : ''}
           </Text>
         </View>
-        <View style={styles.avatarCircle}>
-          <Ionicons name="people" size={24} color={AppColors.primary} />
+        <TouchableOpacity style={styles.bellBtn} activeOpacity={0.7}>
+          <Ionicons name="notifications-outline" size={22} color={AppColors.primary} />
+          <View style={styles.bellDot} />
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.bannerWrapper}>
+        <View style={styles.banner}>
+          <View style={styles.bannerCircleLg} />
+          <View style={styles.bannerCircleSm} />
+          <View style={{ flex: 1, gap: 6 }}>
+            <Text style={styles.bannerKicker}>OPERATIONS</Text>
+            <Text style={styles.bannerTitle}>Manage your{'\n'}clinic with ease</Text>
+            <TouchableOpacity
+              style={styles.bannerCta}
+              onPress={() => router.push('/(staff)/reports')}
+              activeOpacity={0.85}>
+              <Text style={styles.bannerCtaText}>View Reports</Text>
+              <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.bannerBadge}>
+            <Ionicons name="briefcase" size={36} color={AppColors.secondary} />
+          </View>
         </View>
       </View>
 
-      {/* Stats */}
       <View style={styles.statsGrid}>
-        <View style={styles.statCard}>
-          <View style={[styles.statIcon, { backgroundColor: '#E0F2FE' }]}>
-            <Ionicons name="today" size={20} color={AppColors.primary} />
+        {stats.map((s) => (
+          <View key={s.label} style={styles.statCard}>
+            <View style={[styles.statIcon, { backgroundColor: s.bg }]}>
+              <Ionicons name={s.icon} size={18} color={s.color} />
+            </View>
+            <Text style={styles.statNumber} numberOfLines={1}>{s.value}</Text>
+            <Text style={styles.statLabel}>{s.label}</Text>
           </View>
-          <Text style={styles.statNumber}>{todayAppts.length}</Text>
-          <Text style={styles.statLabel}>Today's Appts</Text>
-        </View>
-        <View style={styles.statCard}>
-          <View style={[styles.statIcon, { backgroundColor: '#FEF3C7' }]}>
-            <Ionicons name="time" size={20} color={AppColors.pending} />
-          </View>
-          <Text style={styles.statNumber}>{pendingCount}</Text>
-          <Text style={styles.statLabel}>Pending</Text>
-        </View>
-        <View style={styles.statCard}>
-          <View style={[styles.statIcon, { backgroundColor: '#FEE2E2' }]}>
-            <Ionicons name="alert-circle" size={20} color={AppColors.error} />
-          </View>
-          <Text style={styles.statNumber}>{unpaidCount}</Text>
-          <Text style={styles.statLabel}>Unpaid Bills</Text>
-        </View>
-        <View style={styles.statCard}>
-          <View style={[styles.statIcon, { backgroundColor: '#D1FAE5' }]}>
-            <Ionicons name="cash" size={20} color={AppColors.success} />
-          </View>
-          <Text style={styles.statNumber}>RM {totalRevenue.toFixed(0)}</Text>
-          <Text style={styles.statLabel}>Revenue</Text>
-        </View>
+        ))}
       </View>
 
-      {/* Quick Actions */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Quick Actions</Text>
         <View style={styles.actionsRow}>
@@ -127,7 +136,7 @@ export default function StaffDashboard() {
               style={styles.actionCard}
               onPress={() => router.push(action.route as any)}
               activeOpacity={0.7}>
-              <View style={[styles.actionIconBg, { backgroundColor: AppColors.surface }]}>
+              <View style={[styles.actionIconBg, { backgroundColor: action.bg }]}>
                 <Ionicons name={action.icon} size={24} color={action.color} />
               </View>
               <Text style={styles.actionLabel}>{action.label}</Text>
@@ -136,7 +145,6 @@ export default function StaffDashboard() {
         </View>
       </View>
 
-      {/* Recent Appointments */}
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Recent Appointments</Text>
@@ -144,27 +152,31 @@ export default function StaffDashboard() {
             <Text style={styles.seeAll}>See All</Text>
           </TouchableOpacity>
         </View>
-        {appointments.slice(0, 4).map((apt) => (
-          <View key={apt.appointment_id} style={styles.aptCard}>
-            <View style={styles.aptRow}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.aptPatient}>
-                  {apt.patient?.full_name || apt.patient_name || 'Patient'}
-                </Text>
-                <Text style={styles.aptDetails}>
-                  Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'} - {apt.appointment_date} {apt.appointment_time}
-                </Text>
+        {appointments.slice(0, 4).map((apt) => {
+          const dotColor =
+            apt.status === 'Pending' ? '#C7891A' :
+            apt.status === 'Confirmed' ? '#06A357' :
+            apt.status === 'Completed' ? '#1E0E62' :
+            '#E53935';
+          return (
+            <View key={apt.appointment_id} style={styles.aptCard}>
+              <View style={styles.aptRow}>
+                <View style={styles.aptIcon}>
+                  <Ionicons name="person" size={20} color={AppColors.primary} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.aptPatient} numberOfLines={1}>
+                    {apt.patient?.full_name || apt.patient_name || 'Patient'}
+                  </Text>
+                  <Text style={styles.aptDetails} numberOfLines={1}>
+                    Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'} · {apt.appointment_date} {apt.appointment_time}
+                  </Text>
+                </View>
+                <View style={[styles.statusDot, { backgroundColor: dotColor }]} />
               </View>
-              <View style={[styles.statusDot, {
-                backgroundColor:
-                  apt.status === 'Pending' ? AppColors.pending :
-                  apt.status === 'Confirmed' ? AppColors.confirmed :
-                  apt.status === 'Completed' ? AppColors.completed :
-                  AppColors.cancelled,
-              }]} />
             </View>
-          </View>
-        ))}
+          );
+        })}
       </View>
     </ScrollView>
   );
@@ -177,91 +189,89 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingVertical: 24,
-    backgroundColor: AppColors.white,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    paddingTop: 16, paddingBottom: 8,
   },
-  greetHello: { fontSize: 15, color: AppColors.textSecondary },
-  greetName: { fontSize: 24, fontWeight: '700', color: AppColors.text, marginTop: 2 },
-  greetSubtext: { fontSize: 13, color: AppColors.primary, marginTop: 4, fontWeight: '500' },
-  avatarCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+  greetHello: { fontSize: 14, color: AppColors.textSecondary },
+  greetName: { fontSize: 22, fontWeight: '800', color: AppColors.text, marginTop: 2, letterSpacing: -0.3 },
+  greetSubtext: { fontSize: 13, color: AppColors.primary, marginTop: 4, fontWeight: '600' },
+  bellBtn: {
+    width: 44, height: 44, borderRadius: 22,
     backgroundColor: AppColors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: AppColors.border,
+  },
+  bellDot: {
+    position: 'absolute', top: 11, right: 12,
+    width: 8, height: 8, borderRadius: 4,
+    backgroundColor: AppColors.secondary,
+    borderWidth: 1.5, borderColor: AppColors.surface,
+  },
+  bannerWrapper: { paddingHorizontal: 20, marginTop: 14 },
+  banner: {
+    backgroundColor: AppColors.primary,
+    borderRadius: 20, padding: 20, overflow: 'hidden',
+    flexDirection: 'row', alignItems: 'center', minHeight: 130,
+  },
+  bannerCircleLg: { position: 'absolute', right: -40, top: -40, width: 140, height: 140, borderRadius: 70, backgroundColor: 'rgba(255,255,255,0.06)' },
+  bannerCircleSm: { position: 'absolute', right: 60, bottom: -20, width: 70, height: 70, borderRadius: 35, backgroundColor: 'rgba(255,203,69,0.10)' },
+  bannerKicker: { fontSize: 11, fontWeight: '700', color: AppColors.secondary, letterSpacing: 1.4 },
+  bannerTitle: { fontSize: 18, fontWeight: '800', color: AppColors.white, lineHeight: 24, letterSpacing: -0.2 },
+  bannerCta: {
+    flexDirection: 'row', alignItems: 'center', gap: 6,
+    backgroundColor: AppColors.secondary,
+    paddingHorizontal: 16, paddingVertical: 9, borderRadius: 999,
+    alignSelf: 'flex-start', marginTop: 6,
+  },
+  bannerCtaText: { color: AppColors.primaryDark, fontSize: 13, fontWeight: '700' },
+  bannerBadge: {
+    width: 64, height: 64, borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.10)',
+    alignItems: 'center', justifyContent: 'center', marginLeft: 12,
   },
   statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: 20,
-    marginTop: 20,
-    gap: 10,
+    flexDirection: 'row', flexWrap: 'wrap',
+    paddingHorizontal: 20, marginTop: 18, gap: 10,
   },
   statCard: {
-    width: '47%',
-    backgroundColor: AppColors.white,
-    borderRadius: 14,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: AppColors.border,
-    gap: 6,
+    width: '47%', backgroundColor: AppColors.white,
+    borderRadius: 16, padding: 14, gap: 6,
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  statIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  statNumber: { fontSize: 20, fontWeight: '700', color: AppColors.text },
-  statLabel: { fontSize: 12, color: AppColors.textSecondary },
+  statIcon: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  statNumber: { fontSize: 18, fontWeight: '800', color: AppColors.text },
+  statLabel: { fontSize: 12, color: AppColors.textSecondary, fontWeight: '600' },
   section: { paddingHorizontal: 20, marginTop: 24 },
   sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 14,
+    flexDirection: 'row', justifyContent: 'space-between',
+    alignItems: 'center', marginBottom: 14,
   },
-  sectionTitle: { fontSize: 18, fontWeight: '700', color: AppColors.text, marginBottom: 14 },
-  seeAll: { fontSize: 14, fontWeight: '600', color: AppColors.primary, marginBottom: 14 },
-  actionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  sectionTitle: { fontSize: 17, fontWeight: '800', color: AppColors.text, marginBottom: 14, letterSpacing: -0.2 },
+  seeAll: { fontSize: 13, fontWeight: '700', color: AppColors.primary, marginBottom: 14 },
+  actionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   actionCard: {
-    width: '47%',
-    backgroundColor: AppColors.white,
-    borderRadius: 14,
-    padding: 14,
-    alignItems: 'center',
-    gap: 8,
-    borderWidth: 1,
-    borderColor: AppColors.border,
+    width: '47%', backgroundColor: AppColors.white,
+    borderRadius: 18, padding: 16,
+    alignItems: 'center', gap: 10,
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  actionIconBg: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  actionIconBg: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   actionLabel: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: AppColors.text,
-    textAlign: 'center',
-    lineHeight: 16,
+    fontSize: 13, fontWeight: '700', color: AppColors.text,
+    textAlign: 'center', lineHeight: 18,
   },
   aptCard: {
     backgroundColor: AppColors.white,
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderColor: AppColors.border,
+    borderRadius: 16, padding: 14, marginBottom: 10,
+    borderWidth: 1, borderColor: AppColors.border,
   },
-  aptRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  aptPatient: { fontSize: 14, fontWeight: '600', color: AppColors.text },
-  aptDetails: { fontSize: 12, color: AppColors.textSecondary, marginTop: 2 },
-  statusDot: { width: 10, height: 10, borderRadius: 5 },
+  aptRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  aptIcon: {
+    width: 40, height: 40, borderRadius: 12,
+    backgroundColor: AppColors.surface,
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: AppColors.border,
+  },
+  aptPatient: { fontSize: 14, fontWeight: '700', color: AppColors.text },
+  aptDetails: { fontSize: 12, color: AppColors.textSecondary, marginTop: 3, fontWeight: '500' },
+  statusDot: { width: 12, height: 12, borderRadius: 6 },
 });
