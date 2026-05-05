@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { CalendarPicker } from '@/components/CalendarPicker';
 import React, { useState } from 'react';
 import {
   View,
@@ -6,7 +7,6 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  TextInput,
   Alert,
   ActivityIndicator,
 } from 'react-native';
@@ -96,22 +96,20 @@ export default function StaffReports() {
         <View style={styles.dateRow}>
           <View style={{ flex: 1 }}>
             <Text style={styles.dateLabel}>Start Date</Text>
-            <TextInput
-              style={styles.dateInput}
-              placeholder="YYYY-MM-DD"
-              placeholderTextColor={AppColors.textLight}
+            <CalendarPicker
               value={startDate}
-              onChangeText={setStartDate}
+              onChange={setStartDate}
+              placeholder="DD-MM-YYYY"
+              containerStyle={styles.datePickerContainer}
             />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.dateLabel}>End Date</Text>
-            <TextInput
-              style={styles.dateInput}
-              placeholder="YYYY-MM-DD"
-              placeholderTextColor={AppColors.textLight}
+            <CalendarPicker
               value={endDate}
-              onChangeText={setEndDate}
+              onChange={setEndDate}
+              placeholder="DD-MM-YYYY"
+              containerStyle={styles.datePickerContainer}
             />
           </View>
         </View>
@@ -263,13 +261,11 @@ const styles = StyleSheet.create({
   typeLabelActive: { color: AppColors.white },
   dateRow: { flexDirection: 'row', gap: 12, marginBottom: 16 },
   dateLabel: { fontSize: 12, color: AppColors.textSecondary, marginBottom: 6 },
-  dateInput: {
+  datePickerContainer: {
     backgroundColor: AppColors.surface,
     borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: AppColors.text,
+    paddingVertical: 10,
     borderWidth: 1,
     borderColor: AppColors.border,
   },

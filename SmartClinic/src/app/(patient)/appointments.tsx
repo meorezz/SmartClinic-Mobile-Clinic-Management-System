@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { CalendarPicker } from '@/components/CalendarPicker';
 import React, { useCallback, useState, useMemo, useEffect } from 'react';
 import {
   View,
@@ -49,7 +50,10 @@ function generateNextDays(count: number): { label: string; value: string; day: s
 function formatDisplayDate(dateStr: string): string {
   try {
     const d = new Date(dateStr + 'T00:00:00');
-    return d.toLocaleDateString('en-MY', { weekday: 'short', month: 'short', day: 'numeric' });
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    return `${day}-${month}-${year}`;
   } catch {
     return dateStr;
   }
@@ -503,18 +507,12 @@ export default function PatientAppointments() {
                   ))}
                 </ScrollView>
 
-                {/* Or enter manually */}
-                <Text style={styles.orText}>or enter date manually</Text>
-                <TextInput
-                  style={styles.dateInput}
-                  placeholder="YYYY-MM-DD"
-                  placeholderTextColor={AppColors.textLight}
+                {/* Or pick any date with calendar */}
+                <Text style={styles.orText}>or pick another date</Text>
+                <CalendarPicker
                   value={date}
-                  onChangeText={(val) => {
-                    setDate(val);
-                    setAvailableSlots([]);
-                    setSelectedSlot(null);
-                  }}
+                  onChange={(val) => selectDate(val)}
+                  placeholder="DD-MM-YYYY"
                 />
                 {date.length === 10 && availableSlots.length === 0 && !loadingSlots && (
                   <TouchableOpacity style={styles.findSlotsBtn} onPress={() => selectedDoctor && fetchSlots(selectedDoctor, date)}>
@@ -699,6 +697,14 @@ export default function PatientAppointments() {
                   </TouchableOpacity>
                 ))}
               </ScrollView>
+
+              {/* Or pick any date with calendar */}
+              <Text style={[styles.orText, { marginTop: 8 }]}>or pick another date</Text>
+              <CalendarPicker
+                value={rescheduleDate}
+                onChange={(val) => { if (val) fetchRescheduleSlots(val); else setRescheduleDate(''); }}
+                placeholder="DD-MM-YYYY"
+              />
 
               {loadingRescheduleSlots && (
                 <View style={styles.slotsLoading}>

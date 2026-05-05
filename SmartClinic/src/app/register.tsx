@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { CalendarPicker } from '@/components/CalendarPicker';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -104,8 +105,14 @@ export default function RegisterScreen() {
           <InputField label="Phone Number *" icon="call-outline" placeholder="e.g., 0123456789"
             value={form.phone_number} onChangeText={(v) => updateField('phone_number', v)}
             keyboardType="phone-pad" />
-          <InputField label="Date of Birth *" icon="calendar-outline" placeholder="YYYY-MM-DD"
-            value={form.date_of_birth} onChangeText={(v) => updateField('date_of_birth', v)} />
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Date of Birth *</Text>
+            <CalendarPicker
+              value={form.date_of_birth}
+              onChange={(v) => updateField('date_of_birth', v)}
+              placeholder="DD-MM-YYYY"
+            />
+          </View>
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Gender *</Text>
