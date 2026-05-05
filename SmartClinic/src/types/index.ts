@@ -133,3 +133,16 @@ export interface PatientVisitsReport {
   end_date: string;
   generated_at: string;
 }
+
+export type NotificationType = 'appointment' | 'billing' | 'prescription' | 'medical_record' | 'general';
+
+export interface Notification {
+  notification_id: number;
+  user_id: number;
+  title: string;
+  message: string;
+  type: NotificationType;
+  related_id?: number;
+  is_read: boolean;
+  created_at: string;
+}

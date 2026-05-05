@@ -14,6 +14,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { AppColors } from '@/constants/colors';
 import { StatusBadge } from '@/components/StatusBadge';
 import { useAuth } from '@/context/AuthContext';
+import { useNotifications } from '@/context/NotificationContext';
 import * as api from '@/services/api';
 import type { Appointment } from '@/types';
 
@@ -32,6 +33,7 @@ export default function DoctorDashboard() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { user } = useAuth();
+  const { unreadCount } = useNotifications();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -105,9 +107,16 @@ export default function DoctorDashboard() {
           <Text style={styles.greetName}>Dr. {doctorName}</Text>
           <Text style={styles.greetSubtext}>{user?.doctor?.specialization || 'General Practice'}</Text>
         </View>
-        <TouchableOpacity style={styles.bellBtn} activeOpacity={0.7}>
+        <TouchableOpacity
+          style={styles.bellBtn}
+          activeOpacity={0.7}
+          onPress={() => router.push('/(doctor)/notifications')}>
           <Ionicons name="notifications-outline" size={22} color={AppColors.primary} />
-          <View style={styles.bellDot} />
+          {unreadCount > 0 && (
+            <View style={styles.bellBadge}>
+              <Text style={styles.bellBadgeText}>{unreadCount > 9 ? '9+' : unreadCount}</Text>
+            </View>
+          )}
         </TouchableOpacity>
       </View>
 
@@ -250,12 +259,15 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: AppColors.border,
   },
-  bellDot: {
-    position: 'absolute', top: 11, right: 12,
-    width: 8, height: 8, borderRadius: 4,
-    backgroundColor: AppColors.secondary,
-    borderWidth: 1.5, borderColor: AppColors.surface,
+  bellBadge: {
+    position: 'absolute', top: 6, right: 6,
+    minWidth: 16, height: 16, borderRadius: 8,
+    backgroundColor: '#E53935',
+    alignItems: 'center', justifyContent: 'center',
+    paddingHorizontal: 3,
+    borderWidth: 1.5, borderColor: AppColors.white,
   },
+  bellBadgeText: { fontSize: 9, fontWeight: '800', color: '#fff' },
   bannerWrapper: { paddingHorizontal: 20, marginTop: 14 },
   banner: {
     backgroundColor: AppColors.primary,

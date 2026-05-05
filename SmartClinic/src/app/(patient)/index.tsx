@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppColors } from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
+import { useNotifications } from '@/context/NotificationContext';
 import { StatusBadge } from '@/components/StatusBadge';
 import * as api from '@/services/api';
 import type { Appointment } from '@/types';
@@ -22,6 +23,7 @@ export default function PatientDashboard() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { user } = useAuth();
+  const { unreadCount } = useNotifications();
   const [upcomingAppointments, setUpcomingAppointments] = useState<Appointment[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState('');
@@ -79,9 +81,16 @@ export default function PatientDashboard() {
           <Text style={styles.greetingName}>{patientName}</Text>
           <Text style={styles.greetingSubtext}>How are you feeling today?</Text>
         </View>
-        <TouchableOpacity style={styles.bellBtn} activeOpacity={0.7}>
+        <TouchableOpacity
+          style={styles.bellBtn}
+          activeOpacity={0.7}
+          onPress={() => router.push('/(patient)/notifications')}>
           <Ionicons name="notifications-outline" size={22} color={AppColors.primary} />
-          <View style={styles.bellDot} />
+          {unreadCount > 0 && (
+            <View style={styles.bellBadge}>
+              <Text style={styles.bellBadgeText}>{unreadCount > 9 ? '9+' : unreadCount}</Text>
+            </View>
+          )}
         </TouchableOpacity>
       </View>
 
@@ -219,16 +228,24 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: AppColors.border,
   },
-  bellDot: {
+  bellBadge: {
     position: 'absolute',
-    top: 11,
-    right: 12,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: AppColors.secondary,
+    top: 6,
+    right: 6,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: '#E53935',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 3,
     borderWidth: 1.5,
-    borderColor: AppColors.surface,
+    borderColor: AppColors.white,
+  },
+  bellBadgeText: {
+    fontSize: 9,
+    fontWeight: '800',
+    color: '#fff',
   },
   searchWrapper: { paddingHorizontal: 20, marginTop: 16 },
   searchBar: {

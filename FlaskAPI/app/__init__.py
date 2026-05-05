@@ -56,6 +56,7 @@ def create_app():
     from app.routes.billing import billing_bp
     from app.routes.reports import reports_bp
     from app.routes.chat import chat_bp
+    from app.routes.notifications import notifications_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(patients_bp, url_prefix="/api/patients")
@@ -67,5 +68,9 @@ def create_app():
     app.register_blueprint(billing_bp, url_prefix="/api/billing")
     app.register_blueprint(reports_bp, url_prefix="/api/reports")
     app.register_blueprint(chat_bp, url_prefix="/api")
+    app.register_blueprint(notifications_bp, url_prefix="/api/notifications")
+
+    # Ensure all models are imported so Flask-Migrate picks them up
+    from app.models import notification  # noqa: F401
 
     return app

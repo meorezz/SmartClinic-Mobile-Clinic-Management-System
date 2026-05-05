@@ -11,6 +11,7 @@ import type {
   AppointmentSummaryReport,
   RevenueReport,
   PatientVisitsReport,
+  Notification,
 } from '@/types';
 
 // In-memory token storage (no native module dependencies)
@@ -238,6 +239,32 @@ export async function payBilling(
     body: JSON.stringify({ payment_method: paymentMethod }),
   });
   return handleResponse<Billing>(res);
+}
+
+// Notifications
+export async function getNotifications(): Promise<Notification[]> {
+  const res = await authFetch(API_ENDPOINTS.notifications);
+  return handleResponse<Notification[]>(res);
+}
+
+export async function getUnreadCount(): Promise<number> {
+  const res = await authFetch(`${API_ENDPOINTS.notifications}/unread-count`);
+  const data = await handleResponse<{ unread_count: number }>(res);
+  return data.unread_count;
+}
+
+export async function markNotificationRead(id: number): Promise<void> {
+  const res = await authFetch(`${API_ENDPOINTS.notifications}/${id}/read`, {
+    method: 'PUT',
+  });
+  await handleResponse<unknown>(res);
+}
+
+export async function markAllNotificationsRead(): Promise<void> {
+  const res = await authFetch(`${API_ENDPOINTS.notifications}/read-all`, {
+    method: 'PUT',
+  });
+  await handleResponse<unknown>(res);
 }
 
 // Reports

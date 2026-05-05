@@ -48,4 +48,7 @@ export const API_ENDPOINTS = {
     revenue: `${API_BASE_URL}/reports/revenue`,
     patientVisits: `${API_BASE_URL}/reports/patient-visits`,
   },
+
+  // Notifications
+  notifications: `${API_BASE_URL}/notifications`,
 } as const;
