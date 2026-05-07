@@ -16,6 +16,7 @@ interface AuthContextType extends AuthState {
   selectedRole: UserRole | null;
   setSelectedRole: (role: UserRole | null) => void;
   refreshProfile: () => Promise<void>;
+  updateUser: (updated: User) => void;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -78,9 +79,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const updateUser = useCallback((updated: User) => {
+    setState((prev) => ({ ...prev, user: updated }));
+  }, []);
+
   return (
     <AuthContext.Provider
-      value={{ ...state, signIn, signUp, signOut, selectedRole, setSelectedRole, refreshProfile }}>
+      value={{ ...state, signIn, signUp, signOut, selectedRole, setSelectedRole, refreshProfile, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

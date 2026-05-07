@@ -12,6 +12,7 @@ class User(db.Model):
     email = db.Column(db.String(100), unique=True, nullable=False)
     phone_number = db.Column(db.String(20), nullable=False)
     role = db.Column(db.String(20), nullable=False, index=True)  # Patient / Doctor / Staff / Admin
+    profile_picture = db.Column(db.Text, nullable=True)  # Base64 encoded image stored in DB
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     # Relationships
@@ -32,5 +33,6 @@ class User(db.Model):
             "email": self.email,
             "phone_number": self.phone_number,
             "role": self.role,
+            "profile_picture": self.profile_picture,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }

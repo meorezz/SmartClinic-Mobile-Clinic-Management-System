@@ -42,9 +42,28 @@ async function authFetch(url: string, options: RequestInit = {}): Promise<Respon
 }
 
 async function handleResponse<T>(response: Response): Promise<T> {
+  const contentType = response.headers.get('content-type') ?? '';
+
+  // If the server returned HTML (404 page, 500 error page, wrong URL, etc.)
+  // don't try to parse it as JSON — give a clear error instead.
+  if (!contentType.includes('application/json')) {
+    const text = await response.text().catch(() => '');
+    if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error('API endpoint not found. Make sure the Flask server is running.');
+      }
+      if (response.status === 500) {
+        throw new Error('Server error. Check Flask logs — the database may need migration.');
+      }
+      throw new Error(`Unexpected server response (${response.status}). Check your API URL and server.`);
+    }
+    // 2xx but not JSON — shouldn't happen but handle gracefully
+    throw new Error('Server returned an unexpected non-JSON response.');
+  }
+
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.error || data.message || 'Request failed');
+    throw new Error(data.error || data.message || `Request failed (${response.status})`);
   }
   return data as T;
 }
@@ -71,6 +90,34 @@ export async function register(data: Record<string, string>): Promise<User> {
 export async function getProfile(): Promise<User> {
   const res = await authFetch(API_ENDPOINTS.profile);
   return handleResponse<User>(res);
+}
+
+export async function updateProfile(data: {
+  phone_number?: string;
+  email?: string;
+  full_name?: string;
+  gender?: string;
+  address?: string;
+  date_of_birth?: string;
+  specialization?: string;
+  position?: string;
+  department?: string;
+}): Promise<User> {
+  const res = await authFetch(API_ENDPOINTS.profileUpdate, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+  const result = await handleResponse<{ user: User }>(res);
+  return result.user;
+}
+
+export async function uploadProfilePicture(base64DataUri: string): Promise<User> {
+  const res = await authFetch(API_ENDPOINTS.profilePicture, {
+    method: 'POST',
+    body: JSON.stringify({ profile_picture: base64DataUri }),
+  });
+  const result = await handleResponse<{ user: User }>(res);
+  return result.user;
 }
 
 // Doctors

@@ -1,10 +1,17 @@
 import { Platform } from 'react-native';
 
-// Android emulator uses 10.0.2.2 to reach host machine's localhost
-// For physical device, use your computer's local IP address
+// ─── HOW TO SET THE CORRECT IP ────────────────────────────────────────────────
+// Android EMULATOR  → leave PHYSICAL_DEVICE_IP as null  (10.0.2.2 is used)
+// Android PHYSICAL  → set PHYSICAL_DEVICE_IP to your PC's local IP, e.g.:
+//                     const PHYSICAL_DEVICE_IP = '192.168.1.5';
+// Find your PC IP:  run  ipconfig  (Windows) or  ifconfig  (Mac/Linux)
+// ─────────────────────────────────────────────────────────────────────────────
+const PHYSICAL_DEVICE_IP: string | null = null; // ← change this for physical device
+
 const getBaseUrl = () => {
   if (Platform.OS === 'android') {
-    return 'http://10.0.2.2:5000/api';
+    const host = PHYSICAL_DEVICE_IP ?? '10.0.2.2';
+    return `http://${host}:5000/api`;
   }
   return 'http://localhost:5000/api';
 };
@@ -16,6 +23,8 @@ export const API_ENDPOINTS = {
   register: `${API_BASE_URL}/auth/register`,
   login: `${API_BASE_URL}/auth/login`,
   profile: `${API_BASE_URL}/auth/profile`,
+  profileUpdate: `${API_BASE_URL}/auth/profile`,
+  profilePicture: `${API_BASE_URL}/auth/profile/picture`,
 
   // Patients
   patients: `${API_BASE_URL}/patients`,

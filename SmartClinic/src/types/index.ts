@@ -6,6 +6,7 @@ export interface User {
   email: string;
   phone_number: string;
   role: UserRole;
+  profile_picture?: string | null;
   created_at: string;
   patient?: Patient;
   doctor?: Doctor;
