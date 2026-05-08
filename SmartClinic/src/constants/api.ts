@@ -42,6 +42,9 @@ export const API_ENDPOINTS = {
   // Medical Records
   medicalRecords: `${API_BASE_URL}/medical-records`,
 
+  // Medicines
+  medicines: `${API_BASE_URL}/medicines`,
+
   // Prescriptions
   prescriptions: `${API_BASE_URL}/prescriptions`,
 

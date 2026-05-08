@@ -89,6 +89,7 @@ def create_app():
     from app.routes.staff import staff_bp
     from app.routes.appointments import appointments_bp
     from app.routes.medical_records import medical_records_bp
+    from app.routes.medicines import medicines_bp
     from app.routes.prescriptions import prescriptions_bp
     from app.routes.billing import billing_bp
     from app.routes.reports import reports_bp
@@ -101,6 +102,7 @@ def create_app():
     app.register_blueprint(staff_bp, url_prefix="/api/staff")
     app.register_blueprint(appointments_bp, url_prefix="/api/appointments")
     app.register_blueprint(medical_records_bp, url_prefix="/api/medical-records")
+    app.register_blueprint(medicines_bp, url_prefix="/api/medicines")
     app.register_blueprint(prescriptions_bp, url_prefix="/api/prescriptions")
     app.register_blueprint(billing_bp, url_prefix="/api/billing")
     app.register_blueprint(reports_bp, url_prefix="/api/reports")

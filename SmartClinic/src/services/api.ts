@@ -5,6 +5,7 @@ import type {
   Appointment,
   Doctor,
   Patient,
+  Medicine,
   MedicalRecord,
   Prescription,
   Billing,
@@ -222,6 +223,13 @@ export async function createMedicalRecord(data: {
   return result.record;
 }
 
+// Medicines
+export async function getMedicines(search?: string): Promise<Medicine[]> {
+  const params = search ? `?search=${encodeURIComponent(search)}` : '';
+  const res = await authFetch(`${API_ENDPOINTS.medicines}/${params}`);
+  return handleResponse<Medicine[]>(res);
+}
+
 // Prescriptions
 export async function getPatientPrescriptions(patientId: number): Promise<Prescription[]> {
   const res = await authFetch(`${API_ENDPOINTS.prescriptions}/patient/${patientId}`);
@@ -235,7 +243,7 @@ export async function getRecordPrescriptions(recordId: number): Promise<Prescrip
 
 export async function createPrescription(data: {
   record_id: number;
-  medication_name: string;
+  medicine_id: number;
   dosage: string;
   frequency: string;
   duration?: string;

@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt
 from app import db
 from app.models.prescription import Prescription
+from app.models.medicine import Medicine
 from app.models.medical_record import MedicalRecord
 from app.services.notification_service import create_notification
 from datetime import datetime
@@ -17,7 +18,7 @@ def create_prescription():
         return jsonify({"error": "Only doctors can create prescriptions"}), 403
 
     data = request.get_json()
-    for field in ["record_id", "medication_name", "dosage", "frequency"]:
+    for field in ["record_id", "medicine_id", "dosage", "frequency"]:
         if not data.get(field):
             return jsonify({"error": f"{field} is required"}), 400
 
@@ -25,10 +26,14 @@ def create_prescription():
     if not record:
         return jsonify({"error": "Medical record not found"}), 404
 
+    medicine = Medicine.query.get(data["medicine_id"])
+    if not medicine:
+        return jsonify({"error": "Medicine not found"}), 404
+
     prescription = Prescription(
         record_id=data["record_id"],
         doctor_id=claims["doctor_id"],
-        medication_name=data["medication_name"],
+        medicine_id=data["medicine_id"],
         dosage=data["dosage"],
         frequency=data["frequency"],
         duration=data.get("duration"),
@@ -40,12 +45,15 @@ def create_prescription():
 
     patient_uid = record.patient.user_id if record.patient else None
     doctor_name = prescription.doctor.full_name if prescription.doctor else "Your doctor"
+    med_label = f"{medicine.generic_name} {medicine.strength or ''}".strip()
 
     if patient_uid:
         create_notification(
-            user_id=patient_uid, title="New Prescription Issued",
-            message="Dr. " + doctor_name + " has issued a prescription for " + data["medication_name"] + " (" + data["dosage"] + ", " + data["frequency"] + ").",
-            notif_type="prescription", related_id=prescription.prescription_id,
+            user_id=patient_uid,
+            title="New Prescription Issued",
+            message=f"Dr. {doctor_name} has issued a prescription for {med_label} ({data['dosage']}, {data['frequency']}).",
+            notif_type="prescription",
+            related_id=prescription.prescription_id,
         )
 
     db.session.commit()

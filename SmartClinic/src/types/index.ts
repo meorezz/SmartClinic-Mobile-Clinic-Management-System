@@ -66,12 +66,29 @@ export interface MedicalRecord {
   prescriptions?: Prescription[];
 }
 
+export interface Medicine {
+  medicine_id: number;
+  registration_number?: string | null;
+  generic_name: string;
+  brand_name?: string | null;
+  dosage_form?: string | null;
+  strength?: string | null;
+  packaging_description?: string | null;
+  quantity?: number | null;
+  retail_price?: number | null;
+  is_active: boolean;
+}
+
 export interface Prescription {
   prescription_id: number;
   record_id: number;
   doctor_id: number;
+  medicine_id: number;
+  // Convenience fields returned by the backend to_dict()
+  medication_name?: string | null;
+  brand_name?: string | null;
+  dosage_form?: string | null;
   doctor_name?: string;
-  medication_name: string;
   dosage: string;
   frequency: string;
   duration?: string;
