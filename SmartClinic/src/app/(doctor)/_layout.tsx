@@ -45,8 +45,7 @@ export default function DoctorLayout() {
             tabBarIcon: ({ color, size }) => <Ionicons name="pulse" size={size} color={color} /> }} />
           <Tabs.Screen name="patients" options={{ title: 'Patients',
             tabBarIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} /> }} />
-          <Tabs.Screen name="prescriptions" options={{ title: 'Prescriptions',
-            tabBarIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} /> }} />
+          <Tabs.Screen name="prescriptions" options={{ href: null }} />
           <Tabs.Screen name="profile" options={{ title: 'Profile',
             tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="notifications" options={{ href: null, headerShown: false }} />

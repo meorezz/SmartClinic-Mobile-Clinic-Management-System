@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useState, memo, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -32,6 +32,135 @@ interface PrescriptionEntry {
 }
 
 let prescriptionIdCounter = 0;
+
+// ── Predefined option lists ───────────────────────────────────────────────────
+const DOSAGE_OPTIONS = [
+  '½ tablet', '1 tablet', '1½ tablets', '2 tablets',
+  '1 capsule', '2 capsules',
+  '1 teaspoon (5 ml)', '2 teaspoons (10 ml)', '1 tablespoon (15 ml)',
+  '1 sachet', '1 puff', '2 puffs',
+  '1 drop', '2 drops',
+  '1 injection (as directed)',
+];
+
+const FREQUENCY_OPTIONS = [
+  'Once daily (OD)', 'Twice daily (BD)', 'Three times daily (TDS)',
+  'Four times daily (QID)', 'Every 4 hours', 'Every 6 hours',
+  'Every 8 hours', 'Every 12 hours',
+  'Once weekly', 'Twice weekly',
+  'At bedtime (ON)', 'As needed (PRN)',
+];
+
+const DURATION_OPTIONS = [
+  '1 day', '3 days', '5 days', '7 days',
+  '10 days', '14 days', '1 month', '2 months', '3 months',
+  'Until finished', 'Ongoing / Indefinite',
+];
+
+const INSTRUCTION_OPTIONS = [
+  'Take after meals', 'Take before meals', 'Take with food',
+  'Take on empty stomach', 'Take with a full glass of water',
+  'Swallow whole — do not crush or chew', 'Dissolve in water before taking',
+  'Apply to affected area', 'Apply a thin layer to affected area',
+  'Use as directed', 'Take at bedtime',
+  'Avoid alcohol while on this medication',
+  'May cause drowsiness — do not drive',
+];
+
+// ── Option picker bottom sheet ────────────────────────────────────────────────
+interface OptionPickerSheetProps {
+  visible: boolean;
+  title: string;
+  options: string[];
+  selected: string;
+  onSelect: (value: string) => void;
+  onClose: () => void;
+}
+
+const OptionPickerSheet = memo(({
+  visible, title, options, selected, onSelect, onClose,
+}: OptionPickerSheetProps) => (
+  <Modal visible={visible} animationType="slide" transparent>
+    <TouchableOpacity style={styles.optionOverlay} activeOpacity={1} onPress={onClose}>
+      <TouchableOpacity activeOpacity={1} style={styles.optionSheet}>
+        <View style={styles.optionSheetHandle} />
+        <Text style={styles.optionSheetTitle}>{title}</Text>
+        <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
+          {options.map((opt) => (
+            <TouchableOpacity
+              key={opt}
+              style={[styles.optionItem, selected === opt && styles.optionItemSelected]}
+              onPress={() => { onSelect(opt); onClose(); }}
+              activeOpacity={0.7}>
+              <Text style={[styles.optionItemText, selected === opt && styles.optionItemTextSelected]}>
+                {opt}
+              </Text>
+              {selected === opt && (
+                <Ionicons name="checkmark" size={18} color={AppColors.primary} />
+              )}
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </TouchableOpacity>
+    </TouchableOpacity>
+  </Modal>
+));
+
+// ── Tappable field button ─────────────────────────────────────────────────────
+interface FieldPickerBtnProps {
+  label: string;
+  value: string;
+  placeholder: string;
+  required?: boolean;
+  onPress: () => void;
+}
+
+const FieldPickerBtn = memo(({ label, value, placeholder, required, onPress }: FieldPickerBtnProps) => (
+  <>
+    <Text style={styles.rxFieldLabel}>
+      {label}{required && <Text style={{ color: AppColors.error }}> *</Text>}
+    </Text>
+    <TouchableOpacity style={styles.fieldPickerBtn} onPress={onPress} activeOpacity={0.7}>
+      <Text style={[styles.fieldPickerText, !value && styles.fieldPickerPlaceholder]}>
+        {value || placeholder}
+      </Text>
+      <Ionicons name="chevron-down" size={16} color={AppColors.textSecondary} />
+    </TouchableOpacity>
+  </>
+));
+
+interface MedicineItemProps {
+  item: Medicine;
+  onSelect: (med: Medicine) => void;
+}
+
+const MedicineItem = memo(({ item, onSelect }: MedicineItemProps) => (
+  <TouchableOpacity
+    style={styles.medicineItem}
+    onPress={() => onSelect(item)}
+    activeOpacity={0.7}>
+    <View style={styles.medicineItemIcon}>
+      <Ionicons name="medkit" size={18} color={AppColors.primary} />
+    </View>
+    <View style={{ flex: 1 }}>
+      <Text style={styles.medicineItemGeneric}>
+        {item.generic_name}{item.strength ? ` ${item.strength}` : ''}
+      </Text>
+      {item.brand_name && (
+        <Text style={styles.medicineItemBrand}>
+          {item.brand_name}
+          {item.dosage_form ? ` · ${item.dosage_form}` : ''}
+        </Text>
+      )}
+    </View>
+    {item.retail_price != null && (
+      <Text style={styles.medicineItemPrice}>
+        RM {item.retail_price.toFixed(2)}
+      </Text>
+    )}
+    <Ionicons name="chevron-forward" size={16} color={AppColors.textLight} />
+  </TouchableOpacity>
+));
 
 function formatDisplayDate(dateStr: string): string {
   try {
@@ -69,11 +198,15 @@ export default function DoctorConsultation() {
     instructions: '',
   });
 
+  // Option picker state
+  const [activePicker, setActivePicker] = useState<'dosage' | 'frequency' | 'duration' | 'instructions' | null>(null);
+
   // Medicine picker state
   const [showMedicinePicker, setShowMedicinePicker] = useState(false);
   const [medicineSearch, setMedicineSearch] = useState('');
   const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [medicineLoading, setMedicineLoading] = useState(false);
+  const [medicineError, setMedicineError] = useState<string | null>(null);
   const [selectedMedicine, setSelectedMedicine] = useState<Medicine | null>(null);
 
   // Step: 1 = consultation form, 2 = review & submit
@@ -104,13 +237,20 @@ export default function DoctorConsultation() {
   };
 
   // ── Medicine search ──────────────────────────────────────────────────────────
+  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const searchMedicines = useCallback(async (query: string) => {
     setMedicineLoading(true);
+    setMedicineError(null);
     try {
       const results = await api.getMedicines(query);
       setMedicines(results);
-    } catch {
+      if (results.length === 0 && query) {
+        setMedicineError(`No results for "${query}"`);
+      }
+    } catch (err: any) {
       setMedicines([]);
+      setMedicineError(`API error: ${err.message}`);
     } finally {
       setMedicineLoading(false);
     }
@@ -119,19 +259,47 @@ export default function DoctorConsultation() {
   const openMedicinePicker = () => {
     setMedicineSearch('');
     setMedicines([]);
+    setMedicineError(null);
     setShowMedicinePicker(true);
-    searchMedicines('');
+    // Don't load all medicines upfront — wait for user to type
   };
 
   const onMedicineSearchChange = (text: string) => {
     setMedicineSearch(text);
-    searchMedicines(text);
+    setMedicineError(null);
+    if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
+    if (!text.trim()) {
+      // Empty search — clear results but don't hit the API
+      setMedicines([]);
+      return;
+    }
+    searchDebounceRef.current = setTimeout(() => {
+      searchMedicines(text);
+    }, 300);
   };
 
-  const selectMedicine = (med: Medicine) => {
+  useEffect(() => {
+    return () => {
+      if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
+    };
+  }, []);
+
+  const selectMedicine = useCallback((med: Medicine) => {
     setSelectedMedicine(med);
     setShowMedicinePicker(false);
-  };
+  }, []);
+
+  const renderMedicineItem = useCallback(
+    ({ item }: { item: Medicine }) => (
+      <MedicineItem item={item} onSelect={selectMedicine} />
+    ),
+    [selectMedicine]
+  );
+
+  const keyExtractor = useCallback(
+    (item: Medicine) => item.medicine_id.toString(),
+    []
+  );
 
   // ── Submit consultation ──────────────────────────────────────────────────────
   const handleSubmit = async () => {
@@ -522,46 +690,34 @@ export default function DoctorConsultation() {
                 )}
               </TouchableOpacity>
 
-              <View style={styles.rxInputRow}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.rxFieldLabel}>Dosage *</Text>
-                  <TextInput
-                    style={styles.rxInput}
-                    placeholder="e.g., 1 tablet"
-                    placeholderTextColor={AppColors.textLight}
-                    value={rxForm.dosage}
-                    onChangeText={(v) => setRxForm((f) => ({ ...f, dosage: v }))}
-                  />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.rxFieldLabel}>Frequency *</Text>
-                  <TextInput
-                    style={styles.rxInput}
-                    placeholder="e.g., 3x daily"
-                    placeholderTextColor={AppColors.textLight}
-                    value={rxForm.frequency}
-                    onChangeText={(v) => setRxForm((f) => ({ ...f, frequency: v }))}
-                  />
-                </View>
-              </View>
-
-              <Text style={styles.rxFieldLabel}>Duration</Text>
-              <TextInput
-                style={styles.rxInput}
-                placeholder="e.g., 5 days"
-                placeholderTextColor={AppColors.textLight}
-                value={rxForm.duration}
-                onChangeText={(v) => setRxForm((f) => ({ ...f, duration: v }))}
+              <FieldPickerBtn
+                label="Dosage"
+                required
+                value={rxForm.dosage}
+                placeholder="Select dosage..."
+                onPress={() => setActivePicker('dosage')}
               />
 
-              <Text style={styles.rxFieldLabel}>Instructions</Text>
-              <TextInput
-                style={[styles.rxInput, { minHeight: 60 }]}
-                placeholder="e.g., Take after meals"
-                placeholderTextColor={AppColors.textLight}
+              <FieldPickerBtn
+                label="Frequency"
+                required
+                value={rxForm.frequency}
+                placeholder="Select frequency..."
+                onPress={() => setActivePicker('frequency')}
+              />
+
+              <FieldPickerBtn
+                label="Duration"
+                value={rxForm.duration}
+                placeholder="Select duration..."
+                onPress={() => setActivePicker('duration')}
+              />
+
+              <FieldPickerBtn
+                label="Instructions"
                 value={rxForm.instructions}
-                onChangeText={(v) => setRxForm((f) => ({ ...f, instructions: v }))}
-                multiline
+                placeholder="Select instructions..."
+                onPress={() => setActivePicker('instructions')}
               />
 
               <TouchableOpacity style={styles.rxSaveBtn} onPress={addPrescription}>
@@ -572,6 +728,40 @@ export default function DoctorConsultation() {
           </View>
         </View>
       </Modal>
+
+      {/* ── Option Picker Sheets ── */}
+      <OptionPickerSheet
+        visible={activePicker === 'dosage'}
+        title="Select Dosage"
+        options={DOSAGE_OPTIONS}
+        selected={rxForm.dosage}
+        onSelect={(v) => setRxForm((f) => ({ ...f, dosage: v }))}
+        onClose={() => setActivePicker(null)}
+      />
+      <OptionPickerSheet
+        visible={activePicker === 'frequency'}
+        title="Select Frequency"
+        options={FREQUENCY_OPTIONS}
+        selected={rxForm.frequency}
+        onSelect={(v) => setRxForm((f) => ({ ...f, frequency: v }))}
+        onClose={() => setActivePicker(null)}
+      />
+      <OptionPickerSheet
+        visible={activePicker === 'duration'}
+        title="Select Duration"
+        options={DURATION_OPTIONS}
+        selected={rxForm.duration}
+        onSelect={(v) => setRxForm((f) => ({ ...f, duration: v }))}
+        onClose={() => setActivePicker(null)}
+      />
+      <OptionPickerSheet
+        visible={activePicker === 'instructions'}
+        title="Select Instructions"
+        options={INSTRUCTION_OPTIONS}
+        selected={rxForm.instructions}
+        onSelect={(v) => setRxForm((f) => ({ ...f, instructions: v }))}
+        onClose={() => setActivePicker(null)}
+      />
 
       {/* ── Medicine Picker Modal ── */}
       <Modal visible={showMedicinePicker} animationType="slide" presentationStyle="pageSheet">
@@ -600,46 +790,35 @@ export default function DoctorConsultation() {
 
           <FlatList
             data={medicines}
-            keyExtractor={(item) => item.medicine_id.toString()}
+            keyExtractor={keyExtractor}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 20 }}
+            initialNumToRender={15}
+            maxToRenderPerBatch={15}
+            windowSize={5}
+            removeClippedSubviews
             ListEmptyComponent={
               !medicineLoading ? (
                 <View style={styles.pickerEmpty}>
-                  <Ionicons name="medkit-outline" size={40} color={AppColors.textLight} />
-                  <Text style={styles.pickerEmptyText}>
-                    {medicineSearch ? 'No medicines found.' : 'Start typing to search...'}
+                  <Ionicons
+                    name={medicineError ? 'alert-circle-outline' : 'medkit-outline'}
+                    size={40}
+                    color={medicineError ? AppColors.error : AppColors.textLight}
+                  />
+                  <Text style={[styles.pickerEmptyText, medicineError ? { color: AppColors.error } : null]}>
+                    {medicineError ?? (medicineSearch ? `No results for "${medicineSearch}"` : 'Type a medicine name to search...')}
                   </Text>
+                  {medicineError && (
+                    <TouchableOpacity
+                      style={styles.retryBtn}
+                      onPress={() => searchMedicines(medicineSearch)}>
+                      <Text style={styles.retryBtnText}>Tap to retry</Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
               ) : null
             }
-            renderItem={({ item }) => (
-              <TouchableOpacity
-                style={styles.medicineItem}
-                onPress={() => selectMedicine(item)}
-                activeOpacity={0.7}>
-                <View style={styles.medicineItemIcon}>
-                  <Ionicons name="medkit" size={18} color={AppColors.primary} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.medicineItemGeneric}>
-                    {item.generic_name}{item.strength ? ` ${item.strength}` : ''}
-                  </Text>
-                  {item.brand_name && (
-                    <Text style={styles.medicineItemBrand}>
-                      {item.brand_name}
-                      {item.dosage_form ? ` · ${item.dosage_form}` : ''}
-                    </Text>
-                  )}
-                </View>
-                {item.retail_price != null && (
-                  <Text style={styles.medicineItemPrice}>
-                    RM {item.retail_price.toFixed(2)}
-                  </Text>
-                )}
-                <Ionicons name="chevron-forward" size={16} color={AppColors.textLight} />
-              </TouchableOpacity>
-            )}
+            renderItem={renderMedicineItem}
             ItemSeparatorComponent={() => <View style={styles.separator} />}
           />
         </View>
@@ -778,6 +957,34 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: AppColors.border,
   },
   rxInputRow: { flexDirection: 'row', gap: 10 },
+
+  // Field picker button (replaces TextInput for predefined options)
+  fieldPickerBtn: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+    backgroundColor: AppColors.surface, borderRadius: 12, borderWidth: 1,
+    borderColor: AppColors.border, paddingHorizontal: 14, paddingVertical: 14,
+  },
+  fieldPickerText: { fontSize: 15, color: AppColors.text, flex: 1 },
+  fieldPickerPlaceholder: { color: AppColors.textLight },
+
+  // Option picker bottom sheet
+  optionOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
+  optionSheet: {
+    backgroundColor: AppColors.white, borderTopLeftRadius: 24, borderTopRightRadius: 24,
+    paddingHorizontal: 20, paddingTop: 12, paddingBottom: 32, maxHeight: '60%',
+  },
+  optionSheetHandle: {
+    width: 36, height: 4, borderRadius: 2, backgroundColor: AppColors.border,
+    alignSelf: 'center', marginBottom: 14,
+  },
+  optionSheetTitle: { fontSize: 16, fontWeight: '700', color: AppColors.text, marginBottom: 12 },
+  optionItem: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+    paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: AppColors.border,
+  },
+  optionItemSelected: { backgroundColor: `${AppColors.primary}10`, marginHorizontal: -20, paddingHorizontal: 20 },
+  optionItemText: { fontSize: 15, color: AppColors.text, flex: 1 },
+  optionItemTextSelected: { color: AppColors.primary, fontWeight: '600' },
   rxSaveBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
     backgroundColor: AppColors.primary, paddingVertical: 14, borderRadius: 14, marginTop: 20,
@@ -807,7 +1014,12 @@ const styles = StyleSheet.create({
   },
   pickerSearchInput: { flex: 1, fontSize: 15, color: AppColors.text },
   pickerEmpty: { alignItems: 'center', paddingVertical: 60, gap: 10 },
-  pickerEmptyText: { fontSize: 14, color: AppColors.textSecondary },
+  pickerEmptyText: { fontSize: 14, color: AppColors.textSecondary, textAlign: 'center', paddingHorizontal: 20 },
+  retryBtn: {
+    marginTop: 8, paddingHorizontal: 20, paddingVertical: 10,
+    borderRadius: 10, borderWidth: 1, borderColor: AppColors.error,
+  },
+  retryBtnText: { fontSize: 13, color: AppColors.error, fontWeight: '600' },
 
   medicineItem: {
     flexDirection: 'row', alignItems: 'center', gap: 12,

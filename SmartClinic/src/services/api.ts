@@ -226,8 +226,15 @@ export async function createMedicalRecord(data: {
 // Medicines
 export async function getMedicines(search?: string): Promise<Medicine[]> {
   const params = search ? `?search=${encodeURIComponent(search)}` : '';
-  const res = await authFetch(`${API_ENDPOINTS.medicines}/${params}`);
-  return handleResponse<Medicine[]>(res);
+  try {
+    const res = await authFetch(`${API_ENDPOINTS.medicines}/${params}`);
+    return handleResponse<Medicine[]>(res);
+  } catch (err: any) {
+    if (err.message === 'Network request failed') {
+      throw new Error('Cannot reach server. Make sure Flask is running and the IP is correct.');
+    }
+    throw err;
+  }
 }
 
 // Prescriptions
