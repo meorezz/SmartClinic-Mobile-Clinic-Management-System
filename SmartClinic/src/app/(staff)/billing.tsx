@@ -19,7 +19,7 @@ import { StatusBadge } from '@/components/StatusBadge';
 import * as api from '@/services/api';
 import type { Billing, Appointment } from '@/types';
 
-const PAYMENT_METHODS = ['Cash', 'Card', 'Online Transfer', 'Insurance'];
+const PAYMENT_METHODS = ['Cash', 'Card', 'DuitNow QR', 'Touch N Go'];
 
 export default function StaffBilling() {
   const insets = useSafeAreaInsets();
@@ -29,8 +29,11 @@ export default function StaffBilling() {
   const [filter, setFilter] = useState<string>('All');
   const [showCreate, setShowCreate] = useState(false);
   const [showPay, setShowPay] = useState(false);
+  const [showSetAmount, setShowSetAmount] = useState(false);
   const [loading, setLoading] = useState(false);
   const [payLoading, setPayLoading] = useState(false);
+  const [setAmountLoading, setSetAmountLoading] = useState(false);
+  const [consultationFee, setConsultationFee] = useState('');
 
   // Create form
   const [selectedApptId, setSelectedApptId] = useState<number | null>(null);
@@ -118,6 +121,40 @@ export default function StaffBilling() {
     setSelectedBill(bill);
     setPaymentMethod('');
     setShowPay(true);
+  };
+
+  const openSetAmountModal = (bill: Billing) => {
+    setSelectedBill(bill);
+    setConsultationFee('');
+    setShowSetAmount(true);
+  };
+
+  const handleSetAmount = async () => {
+    if (!selectedBill) return;
+    const fee = parseFloat(consultationFee);
+    if (isNaN(fee) || fee < 0) {
+      Alert.alert('Error', 'Please enter a valid consultation fee.');
+      return;
+    }
+    const medTotal = Number(selectedBill.total_amount);
+    setSetAmountLoading(true);
+    try {
+      await api.updateBillingAmount(
+        selectedBill.billing_id,
+        fee,
+        medTotal,
+        selectedBill.description ?? undefined
+      );
+      Alert.alert('Success', 'Bill finalised and patient has been notified.');
+      setShowSetAmount(false);
+      setSelectedBill(null);
+      setConsultationFee('');
+      loadData();
+    } catch (err: any) {
+      Alert.alert('Error', err.message);
+    } finally {
+      setSetAmountLoading(false);
+    }
   };
 
   const resetCreateForm = () => {
@@ -222,15 +259,29 @@ export default function StaffBilling() {
                 )}
               </View>
 
-              {/* Mark as Paid button for unpaid bills */}
+              {/* Action buttons for unpaid bills */}
               {bill.payment_status === 'Unpaid' && (
-                <TouchableOpacity
-                  style={styles.payBtn}
-                  onPress={() => openPayModal(bill)}
-                  activeOpacity={0.7}>
-                  <Ionicons name="cash-outline" size={16} color={AppColors.success} />
-                  <Text style={styles.payBtnText}>Mark as Paid</Text>
-                </TouchableOpacity>
+                <View style={styles.cardActions}>
+                  {bill.description?.includes('--- Fee Breakdown ---') ? (
+                    // Consultation fee already set — ready for payment
+                    <TouchableOpacity
+                      style={styles.payBtn}
+                      onPress={() => openPayModal(bill)}
+                      activeOpacity={0.7}>
+                      <Ionicons name="cash-outline" size={16} color={AppColors.success} />
+                      <Text style={styles.payBtnText}>Mark as Paid</Text>
+                    </TouchableOpacity>
+                  ) : (
+                    // Need to add consultation fee before collecting payment
+                    <TouchableOpacity
+                      style={styles.setAmountBtn}
+                      onPress={() => openSetAmountModal(bill)}
+                      activeOpacity={0.7}>
+                      <Ionicons name="create-outline" size={16} color={AppColors.primary} />
+                      <Text style={styles.setAmountBtnText}>Set Consult Fee</Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
               )}
             </View>
           ))
@@ -313,6 +364,80 @@ export default function StaffBilling() {
         </ScrollView>
       </Modal>
 
+      {/* Set Consultation Fee Modal */}
+      <Modal visible={showSetAmount} animationType="slide" transparent>
+        <View style={styles.payModalOverlay}>
+          <View style={[styles.payModalContent, { paddingBottom: insets.bottom + 20 }]}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Set Consultation Fee</Text>
+              <TouchableOpacity onPress={() => { setShowSetAmount(false); setSelectedBill(null); }}>
+                <Ionicons name="close" size={24} color={AppColors.text} />
+              </TouchableOpacity>
+            </View>
+
+            {selectedBill && (() => {
+              const medTotal = Number(selectedBill.total_amount);
+              const fee = parseFloat(consultationFee) || 0;
+              const subtotal = fee + medTotal;
+              const sst = subtotal * 0.06;
+              const total = subtotal + sst;
+              return (
+                <>
+                  <View style={styles.payBillInfo}>
+                    <Text style={styles.payBillPatient}>
+                      {selectedBill.patient?.full_name || selectedBill.patient_name || 'Patient'}
+                    </Text>
+                  </View>
+
+                  <Text style={styles.fieldLabel}>Consultation Fee (RM)</Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="e.g., 30.00"
+                    placeholderTextColor={AppColors.textLight}
+                    value={consultationFee}
+                    onChangeText={setConsultationFee}
+                    keyboardType="decimal-pad"
+                    autoFocus
+                  />
+
+                  {/* Fee Breakdown */}
+                  <View style={styles.breakdownCard}>
+                    <Text style={styles.breakdownTitle}>Bill Breakdown</Text>
+                    <View style={styles.breakdownRow}>
+                      <Text style={styles.breakdownLabel}>Consultation Fee</Text>
+                      <Text style={styles.breakdownValue}>RM {fee.toFixed(2)}</Text>
+                    </View>
+                    <View style={styles.breakdownRow}>
+                      <Text style={styles.breakdownLabel}>Medicine Total</Text>
+                      <Text style={styles.breakdownValue}>RM {medTotal.toFixed(2)}</Text>
+                    </View>
+                    <View style={[styles.breakdownRow, styles.breakdownSST]}>
+                      <Text style={styles.breakdownLabel}>SST (6%)</Text>
+                      <Text style={styles.breakdownValue}>RM {sst.toFixed(2)}</Text>
+                    </View>
+                    <View style={[styles.breakdownRow, styles.breakdownTotal]}>
+                      <Text style={styles.breakdownTotalLabel}>Total</Text>
+                      <Text style={styles.breakdownTotalValue}>RM {total.toFixed(2)}</Text>
+                    </View>
+                  </View>
+
+                  <TouchableOpacity
+                    style={[styles.submitBtn, setAmountLoading && { opacity: 0.7 }]}
+                    onPress={handleSetAmount}
+                    disabled={setAmountLoading}>
+                    {setAmountLoading ? (
+                      <ActivityIndicator color={AppColors.white} />
+                    ) : (
+                      <Text style={styles.submitBtnText}>Confirm & Notify Patient</Text>
+                    )}
+                  </TouchableOpacity>
+                </>
+              );
+            })()}
+          </View>
+        </View>
+      </Modal>
+
       {/* Pay Bill Modal */}
       <Modal visible={showPay} animationType="slide" transparent>
         <View style={styles.payModalOverlay}>
@@ -352,8 +477,8 @@ export default function StaffBilling() {
                     name={
                       method === 'Cash' ? 'cash-outline' :
                       method === 'Card' ? 'card-outline' :
-                      method === 'Online Transfer' ? 'phone-portrait-outline' :
-                      'shield-checkmark-outline'
+                      method === 'DuitNow QR' ? 'qr-code-outline' :
+                      'phone-portrait-outline'
                     }
                     size={18}
                     color={paymentMethod === method ? AppColors.white : AppColors.primary}
@@ -472,17 +597,18 @@ const styles = StyleSheet.create({
     borderTopColor: AppColors.border,
   },
   cardDate: { fontSize: 12, color: AppColors.textLight },
+  cardActions: { flexDirection: 'row', gap: 8, marginTop: 10 },
   payBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    marginTop: 10,
-    paddingVertical: 10,
-    borderRadius: 10,
-    backgroundColor: '#D1FAE5',
+    flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 6, paddingVertical: 10, borderRadius: 10, backgroundColor: '#D1FAE5',
   },
   payBtnText: { fontSize: 14, fontWeight: '600', color: AppColors.success },
+  setAmountBtn: {
+    flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 6, paddingVertical: 10, borderRadius: 10,
+    backgroundColor: AppColors.surface, borderWidth: 1.5, borderColor: AppColors.primary,
+  },
+  setAmountBtnText: { fontSize: 14, fontWeight: '600', color: AppColors.primary },
 
   // Modals
   modalContainer: { flex: 1, backgroundColor: AppColors.white, paddingHorizontal: 20 },
@@ -573,4 +699,43 @@ const styles = StyleSheet.create({
   payMethodChipActive: { backgroundColor: AppColors.primary, borderColor: AppColors.primary },
   payMethodText: { fontSize: 14, fontWeight: '600', color: AppColors.text },
   payMethodTextActive: { color: AppColors.white },
+
+  // Fee Breakdown
+  breakdownCard: {
+    marginTop: 16,
+    backgroundColor: AppColors.surface,
+    borderRadius: 14,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+    gap: 10,
+  },
+  breakdownTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: AppColors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 4,
+  },
+  breakdownRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  breakdownSST: {
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: AppColors.border,
+  },
+  breakdownLabel: { fontSize: 14, color: AppColors.textSecondary },
+  breakdownValue: { fontSize: 14, fontWeight: '600', color: AppColors.text },
+  breakdownTotal: {
+    paddingTop: 10,
+    borderTopWidth: 1.5,
+    borderTopColor: AppColors.primary,
+    marginTop: 2,
+  },
+  breakdownTotalLabel: { fontSize: 16, fontWeight: '700', color: AppColors.text },
+  breakdownTotalValue: { fontSize: 18, fontWeight: '800', color: AppColors.primary },
 });

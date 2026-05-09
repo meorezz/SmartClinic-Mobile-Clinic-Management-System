@@ -108,7 +108,7 @@ def login():
     return jsonify({
         "message": "Login successful",
         "access_token": access_token,
-        "user": user.to_dict(),
+        "user": _build_profile_response(user, user.role),
     }), 200
 
 

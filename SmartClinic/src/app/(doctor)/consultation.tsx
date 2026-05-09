@@ -25,6 +25,7 @@ interface PrescriptionEntry {
   medicine_id: number;
   display_name: string;
   dosage_form?: string;
+  retail_price: number | null;
   dosage: string;
   frequency: string;
   duration: string;
@@ -337,9 +338,31 @@ export default function DoctorConsultation() {
         // If doctor can't update status, staff will handle it
       }
 
+      // Auto-generate bill with medicine costs for clinic staff
+      try {
+        const medicineTotal = prescriptions.reduce(
+          (sum, rx) => sum + (rx.retail_price ?? 0), 0
+        );
+        const lines = prescriptions.map(
+          (rx) => `${rx.display_name}: RM ${(rx.retail_price ?? 0).toFixed(2)}`
+        );
+        const descriptionLines = [
+          `Diagnosis: ${diagnosis.trim().slice(0, 100)}`,
+          ...(lines.length > 0 ? ['--- Prescriptions ---', ...lines] : []),
+          `Medicine Total: RM ${medicineTotal.toFixed(2)}`,
+        ];
+        await api.createBilling({
+          appointment_id: selectedApt.appointment_id,
+          total_amount: medicineTotal,
+          description: descriptionLines.join('\n'),
+        });
+      } catch {
+        // Billing creation failure should not block the consultation
+      }
+
       Alert.alert(
         'Consultation Complete',
-        `Medical record saved${prescriptions.length > 0 ? ` with ${prescriptions.length} prescription(s)` : ''}.`
+        `Medical record saved${prescriptions.length > 0 ? ` with ${prescriptions.length} prescription(s)` : ''}. A bill has been sent to clinic staff.`
       );
       setSelectedApt(null);
       resetForm();
@@ -383,6 +406,7 @@ export default function DoctorConsultation() {
         medicine_id: selectedMedicine.medicine_id,
         display_name: buildDisplayName(selectedMedicine),
         dosage_form: selectedMedicine.dosage_form ?? undefined,
+        retail_price: selectedMedicine.retail_price ?? null,
         ...rxForm,
       },
     ]);

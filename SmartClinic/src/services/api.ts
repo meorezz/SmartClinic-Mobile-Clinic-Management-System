@@ -292,6 +292,19 @@ export async function createBilling(data: {
   return handleResponse<Billing>(res);
 }
 
+export async function updateBillingAmount(
+  id: number,
+  consultationFee: number,
+  medicineTotal: number,
+  description?: string
+): Promise<Billing> {
+  const res = await authFetch(`${API_ENDPOINTS.billing}/${id}/update`, {
+    method: 'PUT',
+    body: JSON.stringify({ consultation_fee: consultationFee, medicine_total: medicineTotal, description }),
+  });
+  return handleResponse<Billing>(res);
+}
+
 export async function payBilling(
   id: number,
   paymentMethod: string
