@@ -43,7 +43,7 @@ export default function StaffLayout() {
             tabBarIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="patients" options={{ title: 'Patients',
             tabBarIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} /> }} />
-          <Tabs.Screen name="chat" options={{ title: 'StaffAssist',
+          <Tabs.Screen name="chat" options={{ title: 'Balmond',
             tabBarIcon: ({ color, size }) => <Ionicons name="briefcase" size={size} color={color} /> }} />
           <Tabs.Screen name="billing" options={{ title: 'Billing',
             tabBarIcon: ({ color, size }) => <Ionicons name="card-outline" size={size} color={color} /> }} />

@@ -24,7 +24,7 @@ function makeGreeting(staffName: string): ChatMessage {
   return {
     id: GREETING_ID,
     role: 'assistant',
-    content: `Hello, ${staffName}! 🏥 I'm StaffAssist, your clinic operations AI.\n\nI can help you with:\n• Managing patient appointments\n• Patient list & records\n• Billing & invoices\n• Generating clinic reports\n\nWhat would you like to do today?`,
+    content: `Hello, ${staffName}! 🏥 I'm Balmond, your clinic operations AI.\n\nI can help you with:\n• Managing patient appointments\n• Patient list & records\n• Billing & invoices\n• Generating clinic reports\n\nWhat would you like to do today?`,
     timestamp: new Date(),
   };
 }
