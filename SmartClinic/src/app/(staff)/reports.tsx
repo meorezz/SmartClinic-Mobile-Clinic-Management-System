@@ -210,7 +210,7 @@ export default function StaffReports() {
             </View>
 
             <Text style={styles.reportSubTitle}>Patient Visit Counts</Text>
-            {visitsReport.patients.map((p) => (
+            {(visitsReport.patients ?? []).map((p) => (
               <View key={p.patient_id} style={styles.reportRow}>
                 <Text style={styles.reportRowLabel}>{p.full_name}</Text>
                 <Text style={styles.reportRowValue}>{p.visit_count} visits</Text>
