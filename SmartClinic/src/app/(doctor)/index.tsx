@@ -8,6 +8,7 @@ import {
   ScrollView,
   TouchableOpacity,
   RefreshControl,
+  Image,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
@@ -140,9 +141,11 @@ export default function DoctorDashboard() {
               <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
             </TouchableOpacity>
           </View>
-          <View style={styles.bannerBadge}>
-            <Ionicons name="medical" size={36} color={AppColors.secondary} />
-          </View>
+          <Image
+            source={require('../../../assets/images/doctor_dashboard.png')}
+            style={styles.bannerImage}
+            resizeMode="contain"
+          />
         </View>
       </View>
 
@@ -289,6 +292,10 @@ const styles = StyleSheet.create({
     borderRadius: 999, alignSelf: 'flex-start', marginTop: 6,
   },
   bannerCtaText: { color: AppColors.primaryDark, fontSize: 13, fontWeight: '700' },
+  bannerImage: {
+    width: 300, height: 160,
+    position: 'absolute', right: -50, bottom: 0,
+  },
   bannerBadge: {
     width: 64, height: 64, borderRadius: 18,
     backgroundColor: 'rgba(255,255,255,0.10)',
