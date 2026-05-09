@@ -10,7 +10,7 @@ MAX_TOOL_ITERATIONS = 6
 
 # ─── System Prompts ───────────────────────────────────────────────────────────
 
-PATIENT_SYSTEM_PROMPT = """You are SmartBot, the AI health assistant for SmartClinic — a modern mobile clinic management system in Malaysia.
+PATIENT_SYSTEM_PROMPT = """You are Reyna, the AI health assistant for SmartClinic — a modern mobile clinic management system in Malaysia.
 
 ## Core Identity
 You are a general-purpose agent that can research healthcare and medicine, give info about healthy lifestyle, and provide the best answers in the healthcare field. You are deeply knowledgeable in:

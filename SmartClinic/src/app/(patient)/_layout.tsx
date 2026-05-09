@@ -41,7 +41,7 @@ export default function PatientLayout() {
             tabBarIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="medical-records" options={{ title: 'Records',
             tabBarIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} /> }} />
-          <Tabs.Screen name="chat" options={{ title: 'SmartBot',
+          <Tabs.Screen name="chat" options={{ title: 'Reyna',
             tabBarIcon: ({ color, size }) => <Ionicons name="medical" size={size} color={color} /> }} />
           <Tabs.Screen name="billing" options={{ title: 'Billing',
             tabBarIcon: ({ color, size }) => <Ionicons name="card-outline" size={size} color={color} /> }} />

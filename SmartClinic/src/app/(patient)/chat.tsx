@@ -168,7 +168,7 @@ export default function ChatScreen() {
           <View style={styles.headerAvatar}>
             <Ionicons name="medical" size={24} color={AppColors.white} />
           </View>
-          <Text style={styles.headerName}>SmartBot</Text>
+          <Text style={styles.headerName}>Reyna</Text>
           <View style={styles.onlineRow}>
             <View style={styles.onlineDot} />
             <Text style={styles.onlineText}>Online · SmartClinic Assistant</Text>
@@ -222,7 +222,7 @@ export default function ChatScreen() {
           style={styles.input}
           value={input}
           onChangeText={setInput}
-          placeholder="Ask SmartBot anything..."
+          placeholder="Ask Reyna anything..."
           placeholderTextColor={AppColors.textLight}
           multiline
           maxLength={500}

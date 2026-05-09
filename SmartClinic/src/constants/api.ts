@@ -51,7 +51,7 @@ export const API_ENDPOINTS = {
   // Billing
   billing: `${API_BASE_URL}/billing`,
 
-  // Chat / SmartBot
+  // Chat / Reyna
   chat: `${API_BASE_URL}/chat`,
 
   // Reports

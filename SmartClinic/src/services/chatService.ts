@@ -28,7 +28,7 @@ export async function sendChatMessage(messages: ChatMessage[]): Promise<string> 
   const data = await res.json();
 
   if (!res.ok) {
-    throw new Error(data.error || 'SmartBot is unavailable. Please try again.');
+    throw new Error(data.error || 'Reyna is unavailable. Please try again.');
   }
 
   return data.message as string;

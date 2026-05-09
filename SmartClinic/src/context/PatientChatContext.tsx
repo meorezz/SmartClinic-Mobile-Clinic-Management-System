@@ -24,7 +24,7 @@ function makeGreeting(patientName: string): ChatMessage {
   return {
     id: GREETING_ID,
     role: 'assistant',
-    content: `Hi ${patientName}! 👋 I'm SmartBot, your personal clinic assistant.\n\nI can help you with appointments, medical records, prescriptions, billing, and general health questions.\n\nHow can I help you today?`,
+    content: `Hi ${patientName}! 👋 I'm Reyna, your personal clinic assistant.\n\nI can help you with appointments, medical records, prescriptions, billing, and general health questions.\n\nHow can I help you today?`,
     timestamp: new Date(),
   };
 }
