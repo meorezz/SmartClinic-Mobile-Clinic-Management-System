@@ -61,7 +61,9 @@ export default function DoctorDashboard() {
   };
 
   const todayStr = new Date().toISOString().split('T')[0];
-  const todayAppointments = appointments.filter((a) => a.appointment_date === todayStr);
+  const todayAppointments = appointments.filter(
+    (a) => a.appointment_date === todayStr && (a.status === 'Pending' || a.status === 'Confirmed')
+  );
   const pendingCount = appointments.filter((a) => a.status === 'Pending').length;
   const confirmedCount = appointments.filter((a) => a.status === 'Confirmed').length;
   const completedCount = appointments.filter((a) => a.status === 'Completed').length;

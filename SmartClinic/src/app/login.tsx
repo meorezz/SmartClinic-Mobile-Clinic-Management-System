@@ -34,7 +34,7 @@ export default function LoginScreen() {
     }
     setLoading(true);
     try {
-      await signIn(username.trim(), password);
+      await signIn(username.trim(), password, selectedRole ?? undefined);
       if (selectedRole === 'Patient') router.replace('/(patient)');
       else if (selectedRole === 'Doctor') router.replace('/(doctor)');
       else if (selectedRole === 'Staff') router.replace('/(staff)');

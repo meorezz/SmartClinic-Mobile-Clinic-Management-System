@@ -10,7 +10,7 @@ interface AuthState {
 }
 
 interface AuthContextType extends AuthState {
-  signIn: (username: string, password: string) => Promise<void>;
+  signIn: (username: string, password: string, expectedRole?: string) => Promise<void>;
   signUp: (data: Record<string, string>) => Promise<void>;
   signOut: () => Promise<void>;
   selectedRole: UserRole | null;
@@ -49,8 +49,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const signIn = useCallback(async (username: string, password: string) => {
+  const signIn = useCallback(async (username: string, password: string, expectedRole?: string) => {
     const response = await api.login(username, password);
+    if (expectedRole && response.user.role !== expectedRole) {
+      const label = expectedRole === 'Staff' ? 'Clinic Staff' : expectedRole;
+      throw new Error(`This account is not registered as a ${label}. Please select the correct role and try again.`);
+    }
     await api.setToken(response.access_token);
     setState({
       user: response.user,
