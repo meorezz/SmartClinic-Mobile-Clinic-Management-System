@@ -21,6 +21,95 @@ import type { Billing, Appointment } from '@/types';
 
 const PAYMENT_METHODS = ['Cash', 'Card', 'DuitNow QR', 'Touch N Go'];
 
+function parseBillDescription(description: string) {
+  const diagMatch = description.match(/Diagnosis:\s*(.+)/);
+  const diagnosis = diagMatch ? diagMatch[1].trim() : null;
+
+  const prescBlock = description.match(/Prescriptions\s*[-—]+\n?([\s\S]*?)(?=[-—]+\s*Fee Breakdown|$)/i);
+  const prescriptions = prescBlock
+    ? prescBlock[1]
+        .split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l && !l.toLowerCase().startsWith('medicine total'))
+    : [];
+
+  const feeBlock = description.split(/[-—]+\s*Fee Breakdown\s*[-—]+/i)[1] ?? '';
+  const get = (label: string) => {
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = feeBlock.match(new RegExp(`^\\s*${escaped}\\s*:\\s*(RM [\\d.]+)`, 'm'));
+    return m ? m[1] : null;
+  };
+  const breakdown = feeBlock
+    ? {
+        consultationFee: get('Consultation Fee'),
+        medicineTotal: get('Medicine Total'),
+        sst: get('SST (6%)'),
+        total: get('Total'),
+      }
+    : null;
+
+  return { diagnosis, prescriptions, breakdown };
+}
+
+function BillDetails({ description }: { description: string }) {
+  const { diagnosis, prescriptions, breakdown } = parseBillDescription(description);
+  const hasContent = diagnosis || prescriptions.length > 0 || breakdown?.total;
+  if (!hasContent) return <Text style={styles.cardDesc}>{description}</Text>;
+
+  return (
+    <View style={styles.billDetails}>
+      {diagnosis && (
+        <View style={styles.detailSection}>
+          <Text style={styles.detailSectionLabel}>Diagnosis</Text>
+          <Text style={styles.detailText}>{diagnosis}</Text>
+        </View>
+      )}
+      {prescriptions.length > 0 && (
+        <View style={styles.detailSection}>
+          <Text style={styles.detailSectionLabel}>Prescriptions</Text>
+          {prescriptions.map((p, i) => (
+            <View key={i} style={styles.prescriptionRow}>
+              <View style={styles.prescriptionDot} />
+              <Text style={styles.detailText}>{p}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+      {breakdown?.total && (
+        <View style={styles.detailBreakdown}>
+          <Text style={styles.detailSectionLabel}>Fee Breakdown</Text>
+          <View style={styles.breakdownInner}>
+            {breakdown.consultationFee && (
+              <View style={styles.feeRow}>
+                <Text style={styles.feeLabel}>Consultation Fee</Text>
+                <Text style={styles.feeValue}>{breakdown.consultationFee}</Text>
+              </View>
+            )}
+            {breakdown.medicineTotal && (
+              <View style={styles.feeRow}>
+                <Text style={styles.feeLabel}>Medicine</Text>
+                <Text style={styles.feeValue}>{breakdown.medicineTotal}</Text>
+              </View>
+            )}
+            {breakdown.sst && (
+              <View style={[styles.feeRow, styles.feeRowDivider]}>
+                <Text style={styles.feeLabel}>SST (6%)</Text>
+                <Text style={styles.feeValue}>{breakdown.sst}</Text>
+              </View>
+            )}
+            {breakdown.total && (
+              <View style={[styles.feeRow, styles.feeRowTotal]}>
+                <Text style={styles.feeTotalLabel}>Total</Text>
+                <Text style={styles.feeTotalValue}>{breakdown.total}</Text>
+              </View>
+            )}
+          </View>
+        </View>
+      )}
+    </View>
+  );
+}
+
 export default function StaffBilling() {
   const insets = useSafeAreaInsets();
   const [billings, setBillings] = useState<Billing[]>([]);
@@ -246,12 +335,11 @@ export default function StaffBilling() {
                   <Text style={styles.cardAmount}>
                     RM {Number(bill.total_amount).toFixed(2)}
                   </Text>
-                  {bill.description && (
-                    <Text style={styles.cardDesc}>{bill.description}</Text>
-                  )}
                 </View>
                 <StatusBadge status={bill.payment_status} />
               </View>
+              {bill.description && <BillDetails description={bill.description} />}
+
               <View style={styles.cardFooter}>
                 <Text style={styles.cardDate}>Bill #{bill.billing_id}</Text>
                 {bill.payment_method && (
@@ -588,6 +676,48 @@ const styles = StyleSheet.create({
   cardPatient: { fontSize: 14, fontWeight: '600', color: AppColors.text },
   cardAmount: { fontSize: 16, fontWeight: '700', color: AppColors.primary, marginTop: 2 },
   cardDesc: { fontSize: 12, color: AppColors.textSecondary, marginTop: 2 },
+  billDetails: { marginTop: 12, gap: 10 },
+  detailSection: { gap: 4 },
+  detailSectionLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: AppColors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 2,
+  },
+  detailText: { fontSize: 13, color: AppColors.text, lineHeight: 18 },
+  prescriptionRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingLeft: 4 },
+  prescriptionDot: {
+    width: 5, height: 5, borderRadius: 3,
+    backgroundColor: AppColors.primary, marginTop: 7,
+  },
+  detailBreakdown: { gap: 6 },
+  breakdownInner: {
+    backgroundColor: AppColors.surface,
+    borderRadius: 10,
+    padding: 12,
+    gap: 6,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+  },
+  feeRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  feeRowDivider: {
+    borderTopWidth: 1,
+    borderTopColor: AppColors.border,
+    paddingTop: 6,
+    marginTop: 2,
+  },
+  feeRowTotal: {
+    borderTopWidth: 1.5,
+    borderTopColor: AppColors.primary,
+    paddingTop: 8,
+    marginTop: 2,
+  },
+  feeLabel: { fontSize: 13, color: AppColors.textSecondary },
+  feeValue: { fontSize: 13, fontWeight: '600', color: AppColors.text },
+  feeTotalLabel: { fontSize: 14, fontWeight: '700', color: AppColors.text },
+  feeTotalValue: { fontSize: 15, fontWeight: '800', color: AppColors.primary },
   cardFooter: {
     flexDirection: 'row',
     justifyContent: 'space-between',
