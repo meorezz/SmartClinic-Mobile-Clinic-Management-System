@@ -11,7 +11,9 @@
       "Bash(npm install:*)",
       "Bash(npx tsc:*)",
       "Bash(npx expo:*)",
-      "Bash(npm uninstall:*)"
+      "Bash(npm uninstall:*)",
+      "Bash(dir /s \"C:\\\\Users\\\\USER\\\\Documents\\\\GitHub\\\\SmartClinic-Mobile-Clinic-Management-System\")",
+      "Bash(findstr /i \"chat\\\\|bot\\\\|api\")"
     ]
   }
 }
