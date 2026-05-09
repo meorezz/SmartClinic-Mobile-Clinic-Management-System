@@ -171,7 +171,7 @@ export default function DoctorChatScreen() {
           <View style={styles.headerAvatar}>
             <Ionicons name="pulse" size={24} color={AppColors.white} />
           </View>
-          <Text style={styles.headerName}>SmartAssist</Text>
+          <Text style={styles.headerName}>Violet</Text>
           <View style={styles.onlineRow}>
             <View style={styles.onlineDot} />
             <Text style={styles.onlineText}>Clinical AI · {specialization}</Text>
@@ -233,7 +233,7 @@ export default function DoctorChatScreen() {
           style={styles.input}
           value={input}
           onChangeText={setInput}
-          placeholder="Ask SmartAssist..."
+          placeholder="Ask Violet..."
           placeholderTextColor={AppColors.textLight}
           multiline
           maxLength={800}

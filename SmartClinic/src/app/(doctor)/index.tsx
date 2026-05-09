@@ -93,7 +93,7 @@ export default function DoctorDashboard() {
     { icon: 'calendar-outline',  label: 'My\nAppointments',   route: '/(doctor)/appointments', bg: '#E6E3FA', color: '#1E0E62' },
     { icon: 'clipboard-outline', label: 'Start\nConsultation',route: '/(doctor)/consultation', bg: '#FFF4DC', color: '#C7891A' },
     { icon: 'people-outline',    label: 'Patient\nRecords',   route: '/(doctor)/patients',     bg: '#DFF6E8', color: '#06A357' },
-    { icon: 'chatbubble-outline',label: 'SmartAssist',        route: '/(doctor)/chat',         bg: '#E0F0FF', color: '#1E6FFF' },
+    { icon: 'chatbubble-outline',label: 'Violet',        route: '/(doctor)/chat',         bg: '#E0F0FF', color: '#1E6FFF' },
   ];
 
   return (

@@ -76,7 +76,7 @@ Current date: {current_date}
 Staff member: {user_name}
 """
 
-DOCTOR_SYSTEM_PROMPT = """You are SmartAssist, an AI clinical assistant for SmartClinic — a modern mobile clinic management system in Malaysia.
+DOCTOR_SYSTEM_PROMPT = """You are Violet, an AI clinical assistant for SmartClinic — a modern mobile clinic management system in Malaysia.
 
 ## Core Identity
 You are an expert-level medical AI with deep knowledge in:
