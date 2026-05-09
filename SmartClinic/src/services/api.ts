@@ -1,4 +1,3 @@
-import * as SecureStore from 'expo-secure-store';
 import { API_ENDPOINTS } from '@/constants/api';
 import type {
   LoginResponse,
@@ -16,26 +15,20 @@ import type {
   Notification,
 } from '@/types';
 
-const TOKEN_KEY = 'auth_token';
-
-// In-memory cache — avoids a SecureStore read on every API call
 let _tokenCache: string | null = null;
 
 export async function getToken(): Promise<string | null> {
-  if (_tokenCache !== null) return _tokenCache;
-  _tokenCache = await SecureStore.getItemAsync(TOKEN_KEY);
   return _tokenCache;
 }
 
 export async function setToken(token: string): Promise<void> {
   _tokenCache = token;
-  await SecureStore.setItemAsync(TOKEN_KEY, token);
 }
 
 export async function removeToken(): Promise<void> {
   _tokenCache = null;
-  await SecureStore.deleteItemAsync(TOKEN_KEY);
 }
+
 
 async function authFetch(url: string, options: RequestInit = {}): Promise<Response> {
   const token = await getToken();
