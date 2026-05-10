@@ -61,14 +61,6 @@ export default function LoginScreen() {
           </TouchableOpacity>
         </View>
 
-        <View style={styles.hero}>
-          <View style={styles.heroCircleLg} />
-          <View style={styles.heroCircleSm} />
-          <View style={styles.heroIconWrap}>
-            <Ionicons name="medkit" size={48} color={AppColors.primary} />
-          </View>
-        </View>
-
         <View style={styles.header}>
           <View style={styles.roleChip}>
             <View style={styles.roleChipDot} />
@@ -165,43 +157,6 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     backgroundColor: AppColors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: AppColors.border,
-  },
-  hero: {
-    height: 160,
-    marginTop: 18,
-    borderRadius: 24,
-    backgroundColor: AppColors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  heroCircleLg: {
-    position: 'absolute',
-    left: -30,
-    top: -30,
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: 'rgba(30,14,98,0.08)',
-  },
-  heroCircleSm: {
-    position: 'absolute',
-    right: -20,
-    bottom: -20,
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: 'rgba(255,203,69,0.18)',
-  },
-  heroIconWrap: {
-    width: 88,
-    height: 88,
-    borderRadius: 28,
-    backgroundColor: AppColors.white,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
