@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { AppColors } from '@/constants/colors';
@@ -36,19 +36,19 @@ export default function PatientLayout() {
             tabBarItemStyle: { paddingVertical: 4 },
           }}>
           <Tabs.Screen name="index" options={{ title: 'Home',
-            tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="home-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="appointments" options={{ title: 'Appointments',
-            tabBarIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="calendar-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="medical-records" options={{ title: 'Records',
-            tabBarIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="file-document-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="chat" options={{ title: 'Reyna',
-            tabBarIcon: ({ color, size }) => <Ionicons name="medical" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="medical-bag" size={size} color={color} /> }} />
           <Tabs.Screen name="billing" options={{ title: 'Billing',
-            tabBarIcon: ({ color, size }) => <Ionicons name="card-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="credit-card-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="prescriptions" options={{ title: 'Prescriptions',
-            tabBarIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="medical-bag" size={size} color={color} /> }} />
           <Tabs.Screen name="profile" options={{ title: 'Profile',
-            tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="account-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="notifications" options={{ href: null, headerShown: false }} />
         </Tabs>
       </ChatProvider>

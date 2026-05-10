@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState, memo, useRef, useEffect } from 'react';
 import {
   View,
@@ -97,7 +97,7 @@ const OptionPickerSheet = memo(({
                 {opt}
               </Text>
               {selected === opt && (
-                <Ionicons name="checkmark" size={18} color={AppColors.primary} />
+                <MaterialCommunityIcons name="check" size={18} color={AppColors.primary} />
               )}
             </TouchableOpacity>
           ))}
@@ -125,7 +125,7 @@ const FieldPickerBtn = memo(({ label, value, placeholder, required, onPress }: F
       <Text style={[styles.fieldPickerText, !value && styles.fieldPickerPlaceholder]}>
         {value || placeholder}
       </Text>
-      <Ionicons name="chevron-down" size={16} color={AppColors.textSecondary} />
+      <MaterialCommunityIcons name="chevron-down" size={16} color={AppColors.textSecondary} />
     </TouchableOpacity>
   </>
 ));
@@ -141,7 +141,7 @@ const MedicineItem = memo(({ item, onSelect }: MedicineItemProps) => (
     onPress={() => onSelect(item)}
     activeOpacity={0.7}>
     <View style={styles.medicineItemIcon}>
-      <Ionicons name="medkit" size={18} color={AppColors.primary} />
+      <MaterialCommunityIcons name="medical-bag" size={18} color={AppColors.primary} />
     </View>
     <View style={{ flex: 1 }}>
       <Text style={styles.medicineItemGeneric}>
@@ -159,7 +159,7 @@ const MedicineItem = memo(({ item, onSelect }: MedicineItemProps) => (
         RM {item.retail_price.toFixed(2)}
       </Text>
     )}
-    <Ionicons name="chevron-forward" size={16} color={AppColors.textLight} />
+    <MaterialCommunityIcons name="chevron-right" size={16} color={AppColors.textLight} />
   </TouchableOpacity>
 ));
 
@@ -433,7 +433,7 @@ export default function DoctorConsultation() {
         {appointments.length === 0 ? (
           <View style={styles.emptyState}>
             <View style={styles.emptyIconBg}>
-              <Ionicons name="clipboard-outline" size={48} color={AppColors.textLight} />
+              <MaterialCommunityIcons name="clipboard-outline" size={48} color={AppColors.textLight} />
             </View>
             <Text style={styles.emptyTitle}>No Pending Consultations</Text>
             <Text style={styles.emptySubtext}>
@@ -449,7 +449,7 @@ export default function DoctorConsultation() {
               activeOpacity={0.7}>
               <View style={styles.cardRow}>
                 <View style={styles.cardIcon}>
-                  <Ionicons name="person" size={20} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="account" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardPatient}>
@@ -465,9 +465,9 @@ export default function DoctorConsultation() {
                 <StatusBadge status={apt.status} />
               </View>
               <View style={styles.startConsultation}>
-                <Ionicons name="clipboard" size={16} color={AppColors.primary} />
+                <MaterialCommunityIcons name="clipboard-text" size={16} color={AppColors.primary} />
                 <Text style={styles.startConsultationText}>Start Consultation</Text>
-                <Ionicons name="arrow-forward" size={16} color={AppColors.primary} />
+                <MaterialCommunityIcons name="arrow-right" size={16} color={AppColors.primary} />
               </View>
             </TouchableOpacity>
           ))
@@ -483,7 +483,7 @@ export default function DoctorConsultation() {
                 if (step > 1) setStep(step - 1);
                 else { setSelectedApt(null); resetForm(); }
               }}>
-              <Ionicons name={step > 1 ? 'arrow-back' : 'close'} size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name={step > 1 ? 'arrow-left' : 'close'} size={24} color={AppColors.text} />
             </TouchableOpacity>
             <Text style={styles.modalTitle}>
               {step === 1 ? 'Record Consultation' : 'Review & Submit'}
@@ -498,7 +498,7 @@ export default function DoctorConsultation() {
             {selectedApt && (
               <View style={styles.patientInfo}>
                 <View style={styles.patientInfoIcon}>
-                  <Ionicons name="person" size={20} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="account" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.patientInfoName}>
@@ -514,7 +514,7 @@ export default function DoctorConsultation() {
 
             {selectedApt?.reason && (
               <View style={styles.reasonBanner}>
-                <Ionicons name="chatbubble-outline" size={14} color={AppColors.textSecondary} />
+                <MaterialCommunityIcons name="chat-outline" size={14} color={AppColors.textSecondary} />
                 <Text style={styles.reasonBannerText}>Patient's reason: {selectedApt.reason}</Text>
               </View>
             )}
@@ -560,14 +560,14 @@ export default function DoctorConsultation() {
                 <View style={styles.rxSectionHeader}>
                   <Text style={styles.fieldLabel}>Prescriptions</Text>
                   <TouchableOpacity style={styles.addRxBtn} onPress={() => setShowAddRx(true)}>
-                    <Ionicons name="add" size={16} color={AppColors.white} />
+                    <MaterialCommunityIcons name="plus" size={16} color={AppColors.white} />
                     <Text style={styles.addRxBtnText}>Add Medication</Text>
                   </TouchableOpacity>
                 </View>
 
                 {prescriptions.length === 0 ? (
                   <View style={styles.noRxMsg}>
-                    <Ionicons name="medkit-outline" size={18} color={AppColors.textLight} />
+                    <MaterialCommunityIcons name="medical-bag" size={18} color={AppColors.textLight} />
                     <Text style={styles.noRxMsgText}>
                       No medications added yet. Tap "Add Medication" to prescribe.
                     </Text>
@@ -576,10 +576,10 @@ export default function DoctorConsultation() {
                   prescriptions.map((rx) => (
                     <View key={rx.id} style={styles.rxPreviewCard}>
                       <View style={styles.rxPreviewRow}>
-                        <Ionicons name="medkit" size={16} color={AppColors.primary} />
+                        <MaterialCommunityIcons name="medical-bag" size={16} color={AppColors.primary} />
                         <Text style={styles.rxPreviewName}>{rx.display_name}</Text>
                         <TouchableOpacity onPress={() => removePrescription(rx.id)}>
-                          <Ionicons name="trash-outline" size={18} color={AppColors.error} />
+                          <MaterialCommunityIcons name="trash-can-outline" size={18} color={AppColors.error} />
                         </TouchableOpacity>
                       </View>
                       {rx.dosage_form && (
@@ -603,7 +603,7 @@ export default function DoctorConsultation() {
                   }}
                   disabled={!diagnosis.trim()}>
                   <Text style={styles.nextBtnText}>Review & Submit</Text>
-                  <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                  <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
                 </TouchableOpacity>
               </>
             )}
@@ -651,7 +651,7 @@ export default function DoctorConsultation() {
                 </View>
 
                 <View style={styles.infoBar}>
-                  <Ionicons name="information-circle" size={18} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="information" size={18} color={AppColors.primary} />
                   <Text style={styles.infoBarText}>
                     This will save the medical record{prescriptions.length > 0 ? ' and prescriptions' : ''} and mark the appointment as completed.
                   </Text>
@@ -665,7 +665,7 @@ export default function DoctorConsultation() {
                     <ActivityIndicator color={AppColors.white} />
                   ) : (
                     <>
-                      <Ionicons name="checkmark-circle" size={20} color={AppColors.white} />
+                      <MaterialCommunityIcons name="check-circle" size={20} color={AppColors.white} />
                       <Text style={styles.submitBtnText}>Submit Consultation</Text>
                     </>
                   )}
@@ -683,7 +683,7 @@ export default function DoctorConsultation() {
             <View style={styles.rxModalHeader}>
               <Text style={styles.rxModalTitle}>Add Medication</Text>
               <TouchableOpacity onPress={() => { setShowAddRx(false); resetRxForm(); }}>
-                <Ionicons name="close" size={24} color={AppColors.text} />
+                <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
               </TouchableOpacity>
             </View>
 
@@ -703,13 +703,13 @@ export default function DoctorConsultation() {
                         </Text>
                       )}
                     </View>
-                    <Ionicons name="chevron-forward" size={18} color={AppColors.textSecondary} />
+                    <MaterialCommunityIcons name="chevron-right" size={18} color={AppColors.textSecondary} />
                   </View>
                 ) : (
                   <View style={styles.medicinePickerPlaceholder}>
-                    <Ionicons name="search" size={18} color={AppColors.textLight} />
+                    <MaterialCommunityIcons name="magnify" size={18} color={AppColors.textLight} />
                     <Text style={styles.medicinePickerPlaceholderText}>Search and select a medicine...</Text>
-                    <Ionicons name="chevron-forward" size={18} color={AppColors.textLight} />
+                    <MaterialCommunityIcons name="chevron-right" size={18} color={AppColors.textLight} />
                   </View>
                 )}
               </TouchableOpacity>
@@ -745,7 +745,7 @@ export default function DoctorConsultation() {
               />
 
               <TouchableOpacity style={styles.rxSaveBtn} onPress={addPrescription}>
-                <Ionicons name="add-circle" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="plus-circle" size={18} color={AppColors.white} />
                 <Text style={styles.rxSaveBtnText}>Add to Prescriptions</Text>
               </TouchableOpacity>
             </ScrollView>
@@ -792,14 +792,14 @@ export default function DoctorConsultation() {
         <View style={[styles.pickerContainer, { paddingTop: insets.top + 10 }]}>
           <View style={styles.pickerHeader}>
             <TouchableOpacity onPress={() => setShowMedicinePicker(false)}>
-              <Ionicons name="arrow-back" size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name="arrow-left" size={24} color={AppColors.text} />
             </TouchableOpacity>
             <Text style={styles.pickerTitle}>Select Medicine</Text>
             <View style={{ width: 24 }} />
           </View>
 
           <View style={styles.pickerSearchBar}>
-            <Ionicons name="search" size={18} color={AppColors.textSecondary} />
+            <MaterialCommunityIcons name="magnify" size={18} color={AppColors.textSecondary} />
             <TextInput
               style={styles.pickerSearchInput}
               placeholder="Search by name or brand..."
@@ -824,8 +824,8 @@ export default function DoctorConsultation() {
             ListEmptyComponent={
               !medicineLoading ? (
                 <View style={styles.pickerEmpty}>
-                  <Ionicons
-                    name={medicineError ? 'alert-circle-outline' : 'medkit-outline'}
+                  <MaterialCommunityIcons
+                    name={medicineError ? 'alert-circle-outline' : 'medical-bag'}
                     size={40}
                     color={medicineError ? AppColors.error : AppColors.textLight}
                   />

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { CalendarPicker } from '@/components/CalendarPicker';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -81,7 +81,7 @@ export default function RegisterScreen() {
         keyboardShouldPersistTaps="handled">
         <View style={styles.topBar}>
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()} activeOpacity={0.7}>
-            <Ionicons name="chevron-back" size={22} color={AppColors.primary} />
+            <MaterialCommunityIcons name="chevron-left" size={22} color={AppColors.primary} />
           </TouchableOpacity>
         </View>
 
@@ -95,14 +95,14 @@ export default function RegisterScreen() {
         </View>
 
         <View style={styles.form}>
-          <InputField label="Full Name *" icon="person-outline" placeholder="Enter your full name"
+          <InputField label="Full Name *" icon="account-outline" placeholder="Enter your full name"
             value={form.full_name} onChangeText={(v) => updateField('full_name', v)} />
-          <InputField label="Username *" icon="at-outline" placeholder="Choose a username"
+          <InputField label="Username *" icon="at" placeholder="Choose a username"
             value={form.username} onChangeText={(v) => updateField('username', v)} autoCapitalize="none" />
-          <InputField label="Email *" icon="mail-outline" placeholder="Enter your email"
+          <InputField label="Email *" icon="email-outline" placeholder="Enter your email"
             value={form.email} onChangeText={(v) => updateField('email', v)}
             keyboardType="email-address" autoCapitalize="none" />
-          <InputField label="Phone Number *" icon="call-outline" placeholder="e.g., 0123456789"
+          <InputField label="Phone Number *" icon="phone-outline" placeholder="e.g., 0123456789"
             value={form.phone_number} onChangeText={(v) => updateField('phone_number', v)}
             keyboardType="phone-pad" />
           <View style={styles.inputGroup}>
@@ -131,18 +131,18 @@ export default function RegisterScreen() {
             </View>
           </View>
 
-          <InputField label="Address" icon="location-outline" placeholder="Enter your address"
+          <InputField label="Address" icon="map-marker-outline" placeholder="Enter your address"
             value={form.address} onChangeText={(v) => updateField('address', v)} />
 
-          <InputField label="Password *" icon="lock-closed-outline" placeholder="Min 6 characters"
+          <InputField label="Password *" icon="lock-outline" placeholder="Min 6 characters"
             value={form.password} onChangeText={(v) => updateField('password', v)}
             secureTextEntry={!showPassword}
             rightIcon={
               <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color={AppColors.textSecondary} />
+                <MaterialCommunityIcons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color={AppColors.textSecondary} />
               </TouchableOpacity>
             } />
-          <InputField label="Confirm Password *" icon="lock-closed-outline" placeholder="Re-enter password"
+          <InputField label="Confirm Password *" icon="lock-outline" placeholder="Re-enter password"
             value={form.confirmPassword} onChangeText={(v) => updateField('confirmPassword', v)} secureTextEntry />
 
           <TouchableOpacity
@@ -155,7 +155,7 @@ export default function RegisterScreen() {
             ) : (
               <>
                 <Text style={styles.registerBtnText}>Create Account</Text>
-                <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
               </>
             )}
           </TouchableOpacity>
@@ -176,7 +176,7 @@ function InputField({
   label, icon, placeholder, value, onChangeText, secureTextEntry, keyboardType, autoCapitalize, rightIcon,
 }: {
   label: string;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
   placeholder: string;
   value: string;
   onChangeText: (v: string) => void;
@@ -189,7 +189,7 @@ function InputField({
     <View style={styles.inputGroup}>
       <Text style={styles.label}>{label}</Text>
       <View style={styles.inputContainer}>
-        <Ionicons name={icon} size={20} color={AppColors.primary} />
+        <MaterialCommunityIcons name={icon} size={20} color={AppColors.primary} />
         <TextInput
           style={styles.input}
           placeholder={placeholder}

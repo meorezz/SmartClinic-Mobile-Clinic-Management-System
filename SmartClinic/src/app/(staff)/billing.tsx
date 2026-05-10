@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -269,7 +269,7 @@ export default function StaffBilling() {
         <TouchableOpacity
           style={styles.createBtn}
           onPress={() => setShowCreate(true)}>
-          <Ionicons name="add" size={20} color={AppColors.white} />
+          <MaterialCommunityIcons name="plus" size={20} color={AppColors.white} />
           <Text style={styles.createBtnText}>Generate</Text>
         </TouchableOpacity>
       </View>
@@ -312,7 +312,7 @@ export default function StaffBilling() {
         }>
         {filteredBillings.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="receipt-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="receipt-outline" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyText}>
               No {filter !== 'All' ? filter.toLowerCase() : ''} bills
             </Text>
@@ -322,8 +322,8 @@ export default function StaffBilling() {
             <View key={bill.billing_id} style={styles.card}>
               <View style={styles.cardRow}>
                 <View style={styles.cardIcon}>
-                  <Ionicons
-                    name={bill.payment_status === 'Paid' ? 'checkmark-circle' : 'receipt-outline'}
+                  <MaterialCommunityIcons
+                    name={bill.payment_status === 'Paid' ? 'check-circle' : 'receipt-outline'}
                     size={20}
                     color={bill.payment_status === 'Paid' ? AppColors.success : AppColors.error}
                   />
@@ -356,7 +356,7 @@ export default function StaffBilling() {
                       style={styles.payBtn}
                       onPress={() => openPayModal(bill)}
                       activeOpacity={0.7}>
-                      <Ionicons name="cash-outline" size={16} color={AppColors.success} />
+                      <MaterialCommunityIcons name="cash" size={16} color={AppColors.success} />
                       <Text style={styles.payBtnText}>Mark as Paid</Text>
                     </TouchableOpacity>
                   ) : (
@@ -365,7 +365,7 @@ export default function StaffBilling() {
                       style={styles.setAmountBtn}
                       onPress={() => openSetAmountModal(bill)}
                       activeOpacity={0.7}>
-                      <Ionicons name="create-outline" size={16} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="pencil-outline" size={16} color={AppColors.primary} />
                       <Text style={styles.setAmountBtnText}>Set Consult Fee</Text>
                     </TouchableOpacity>
                   )}
@@ -385,7 +385,7 @@ export default function StaffBilling() {
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>Generate Bill</Text>
             <TouchableOpacity onPress={() => { setShowCreate(false); resetCreateForm(); }}>
-              <Ionicons name="close" size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
             </TouchableOpacity>
           </View>
 
@@ -459,7 +459,7 @@ export default function StaffBilling() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Set Consultation Fee</Text>
               <TouchableOpacity onPress={() => { setShowSetAmount(false); setSelectedBill(null); }}>
-                <Ionicons name="close" size={24} color={AppColors.text} />
+                <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
               </TouchableOpacity>
             </View>
 
@@ -533,7 +533,7 @@ export default function StaffBilling() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Record Payment</Text>
               <TouchableOpacity onPress={() => { setShowPay(false); setSelectedBill(null); }}>
-                <Ionicons name="close" size={24} color={AppColors.text} />
+                <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
               </TouchableOpacity>
             </View>
 
@@ -561,12 +561,12 @@ export default function StaffBilling() {
                     paymentMethod === method && styles.payMethodChipActive,
                   ]}
                   onPress={() => setPaymentMethod(method)}>
-                  <Ionicons
+                  <MaterialCommunityIcons
                     name={
-                      method === 'Cash' ? 'cash-outline' :
-                      method === 'Card' ? 'card-outline' :
-                      method === 'DuitNow QR' ? 'qr-code-outline' :
-                      'phone-portrait-outline'
+                      method === 'Cash' ? 'cash' :
+                      method === 'Card' ? 'credit-card-outline' :
+                      method === 'DuitNow QR' ? 'qrcode' :
+                      'cellphone'
                     }
                     size={18}
                     color={paymentMethod === method ? AppColors.white : AppColors.primary}

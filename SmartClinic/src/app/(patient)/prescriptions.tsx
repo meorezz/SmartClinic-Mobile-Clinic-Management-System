@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -50,7 +50,7 @@ export default function PatientPrescriptions() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />}>
         {prescriptions.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="medkit-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="medical-bag" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyTitle}>No Prescriptions Yet</Text>
             <Text style={styles.emptySubtext}>
               Your prescriptions will appear here after consultations.
@@ -61,7 +61,7 @@ export default function PatientPrescriptions() {
             <View key={rx.prescription_id} style={styles.card}>
               <View style={styles.cardHeader}>
                 <View style={styles.pillIcon}>
-                  <Ionicons name="medical-outline" size={20} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="medical-bag" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.medName}>{rx.medication_name}</Text>
@@ -88,7 +88,7 @@ export default function PatientPrescriptions() {
 
               {rx.instructions && (
                 <View style={styles.instructionBox}>
-                  <Ionicons name="information-circle-outline" size={16} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="information-outline" size={16} color={AppColors.primary} />
                   <Text style={styles.instructionText}>{rx.instructions}</Text>
                 </View>
               )}

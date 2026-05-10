@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -119,7 +119,7 @@ export default function StaffAppointments() {
       {/* Search Bar */}
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
-          <Ionicons name="search-outline" size={18} color={AppColors.textLight} />
+          <MaterialCommunityIcons name="magnify" size={18} color={AppColors.textLight} />
           <TextInput
             style={styles.searchInput}
             placeholder="Search patient or doctor..."
@@ -131,7 +131,7 @@ export default function StaffAppointments() {
           />
           {search.length > 0 && (
             <TouchableOpacity onPress={() => setSearch('')}>
-              <Ionicons name="close-circle" size={18} color={AppColors.textLight} />
+              <MaterialCommunityIcons name="close-circle" size={18} color={AppColors.textLight} />
             </TouchableOpacity>
           )}
         </View>
@@ -172,7 +172,7 @@ export default function StaffAppointments() {
         }>
         {filtered.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="calendar-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="calendar-outline" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyText}>
               {search
                 ? 'No appointments match your search'
@@ -199,11 +199,11 @@ export default function StaffAppointments() {
 
                 <View style={styles.cardDetails}>
                   <View style={styles.detailItem}>
-                    <Ionicons name="calendar-outline" size={14} color={AppColors.textSecondary} />
+                    <MaterialCommunityIcons name="calendar-outline" size={14} color={AppColors.textSecondary} />
                     <Text style={styles.detailText}>{formatDisplayDate(apt.appointment_date)}</Text>
                   </View>
                   <View style={styles.detailItem}>
-                    <Ionicons name="time-outline" size={14} color={AppColors.textSecondary} />
+                    <MaterialCommunityIcons name="clock-outline" size={14} color={AppColors.textSecondary} />
                     <Text style={styles.detailText}>{apt.appointment_time}</Text>
                   </View>
                 </View>
@@ -226,7 +226,7 @@ export default function StaffAppointments() {
                         <TouchableOpacity
                           style={[styles.actionBtn, { backgroundColor: '#D1FAE5' }]}
                           onPress={() => handleUpdateStatus(apt, 'Confirmed')}>
-                          <Ionicons name="checkmark" size={16} color={AppColors.success} />
+                          <MaterialCommunityIcons name="check" size={16} color={AppColors.success} />
                           <Text style={[styles.actionBtnText, { color: AppColors.success }]}>
                             Confirm
                           </Text>
@@ -234,7 +234,7 @@ export default function StaffAppointments() {
                         <TouchableOpacity
                           style={[styles.actionBtn, { backgroundColor: '#FEE2E2' }]}
                           onPress={() => handleUpdateStatus(apt, 'Cancelled')}>
-                          <Ionicons name="close" size={16} color={AppColors.error} />
+                          <MaterialCommunityIcons name="close" size={16} color={AppColors.error} />
                           <Text style={[styles.actionBtnText, { color: AppColors.error }]}>
                             Cancel
                           </Text>
@@ -256,7 +256,7 @@ export default function StaffAppointments() {
                         <TouchableOpacity
                           style={[styles.actionBtn, { backgroundColor: '#E0F2FE' }]}
                           onPress={() => handleUpdateStatus(apt, 'Completed')}>
-                          <Ionicons name="checkmark-done" size={16} color={AppColors.primary} />
+                          <MaterialCommunityIcons name="check-all" size={16} color={AppColors.primary} />
                           <Text style={[styles.actionBtnText, { color: AppColors.primary }]}>
                             Complete
                           </Text>
@@ -264,7 +264,7 @@ export default function StaffAppointments() {
                         <TouchableOpacity
                           style={[styles.actionBtn, { backgroundColor: '#FEE2E2' }]}
                           onPress={() => handleUpdateStatus(apt, 'Cancelled')}>
-                          <Ionicons name="close" size={16} color={AppColors.error} />
+                          <MaterialCommunityIcons name="close" size={16} color={AppColors.error} />
                           <Text style={[styles.actionBtnText, { color: AppColors.error }]}>
                             Cancel
                           </Text>

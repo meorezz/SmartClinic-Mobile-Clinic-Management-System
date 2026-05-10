@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import {
@@ -19,7 +19,7 @@ import { useNotifications } from '@/context/NotificationContext';
 import * as api from '@/services/api';
 import type { Appointment } from '@/types';
 
-type IconName = keyof typeof Ionicons.glyphMap;
+type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
 function formatDisplayDate(dateStr: string): string {
   try {
@@ -84,17 +84,17 @@ export default function DoctorDashboard() {
   const uniquePatients = new Set(appointments.map((a) => a.patient_id)).size;
 
   const stats: { label: string; value: number | string; icon: IconName; bg: string; color: string }[] = [
-    { label: 'Today',     value: todayAppointments.length, icon: 'today',           bg: '#E6E3FA', color: '#1E0E62' },
-    { label: 'Pending',   value: pendingCount,             icon: 'time',            bg: '#FFF4DC', color: '#C7891A' },
-    { label: 'Confirmed', value: confirmedCount,           icon: 'checkmark-circle',bg: '#DFF6E8', color: '#06A357' },
-    { label: 'Done',      value: completedCount,           icon: 'checkmark-done',  bg: '#E0F0FF', color: '#1E6FFF' },
+    { label: 'Today',     value: todayAppointments.length, icon: 'calendar-today',  bg: '#E6E3FA', color: '#1E0E62' },
+    { label: 'Pending',   value: pendingCount,             icon: 'clock-time-four', bg: '#FFF4DC', color: '#C7891A' },
+    { label: 'Confirmed', value: confirmedCount,           icon: 'check-circle',    bg: '#DFF6E8', color: '#06A357' },
+    { label: 'Done',      value: completedCount,           icon: 'check-all',       bg: '#E0F0FF', color: '#1E6FFF' },
   ];
 
   const quickActions: { icon: IconName; label: string; route: string; bg: string; color: string }[] = [
-    { icon: 'calendar-outline',  label: 'My\nAppointments',   route: '/(doctor)/appointments', bg: '#E6E3FA', color: '#1E0E62' },
-    { icon: 'clipboard-outline', label: 'Start\nConsultation',route: '/(doctor)/consultation', bg: '#FFF4DC', color: '#C7891A' },
-    { icon: 'people-outline',    label: 'Patient\nRecords',   route: '/(doctor)/patients',     bg: '#DFF6E8', color: '#06A357' },
-    { icon: 'chatbubble-outline',label: 'Violet',        route: '/(doctor)/chat',         bg: '#E0F0FF', color: '#1E6FFF' },
+    { icon: 'calendar-outline',      label: 'My\nAppointments',   route: '/(doctor)/appointments', bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'clipboard-outline',     label: 'Start\nConsultation',route: '/(doctor)/consultation', bg: '#FFF4DC', color: '#C7891A' },
+    { icon: 'account-group-outline', label: 'Patient\nRecords',   route: '/(doctor)/patients',     bg: '#DFF6E8', color: '#06A357' },
+    { icon: 'chat-outline',          label: 'Violet',             route: '/(doctor)/chat',         bg: '#E0F0FF', color: '#1E6FFF' },
   ];
 
   return (
@@ -114,7 +114,7 @@ export default function DoctorDashboard() {
           style={styles.bellBtn}
           activeOpacity={0.7}
           onPress={() => router.push('/(doctor)/notifications')}>
-          <Ionicons name="notifications-outline" size={22} color={AppColors.primary} />
+          <MaterialCommunityIcons name="bell-outline" size={22} color={AppColors.primary} />
           {unreadCount > 0 && (
             <View style={styles.bellBadge}>
               <Text style={styles.bellBadgeText}>{unreadCount > 9 ? '9+' : unreadCount}</Text>
@@ -138,7 +138,7 @@ export default function DoctorDashboard() {
               onPress={() => router.push('/(doctor)/appointments')}
               activeOpacity={0.85}>
               <Text style={styles.bannerCtaText}>View Queue</Text>
-              <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
+              <MaterialCommunityIcons name="arrow-right" size={14} color={AppColors.primaryDark} />
             </TouchableOpacity>
           </View>
           <Image
@@ -154,7 +154,7 @@ export default function DoctorDashboard() {
         {stats.map((s) => (
           <View key={s.label} style={styles.statCard}>
             <View style={[styles.statIcon, { backgroundColor: s.bg }]}>
-              <Ionicons name={s.icon} size={18} color={s.color} />
+              <MaterialCommunityIcons name={s.icon} size={18} color={s.color} />
             </View>
             <Text style={styles.statNumber}>{s.value}</Text>
             <Text style={styles.statLabel}>{s.label}</Text>
@@ -172,7 +172,7 @@ export default function DoctorDashboard() {
               onPress={() => router.push(action.route as any)}
               activeOpacity={0.7}>
               <View style={[styles.actionIconBg, { backgroundColor: action.bg }]}>
-                <Ionicons name={action.icon} size={24} color={action.color} />
+                <MaterialCommunityIcons name={action.icon} size={24} color={action.color} />
               </View>
               <Text style={styles.actionLabel}>{action.label}</Text>
             </TouchableOpacity>
@@ -183,19 +183,19 @@ export default function DoctorDashboard() {
       <View style={styles.section}>
         <View style={styles.overviewBar}>
           <View style={styles.overviewItem}>
-            <Ionicons name="people" size={18} color="#1E6FFF" />
+            <MaterialCommunityIcons name="account-group" size={18} color="#1E6FFF" />
             <Text style={styles.overviewValue}>{uniquePatients}</Text>
             <Text style={styles.overviewLabel}>Total Patients</Text>
           </View>
           <View style={styles.overviewDivider} />
           <View style={styles.overviewItem}>
-            <Ionicons name="checkmark-done" size={18} color="#06A357" />
+            <MaterialCommunityIcons name="check-all" size={18} color="#06A357" />
             <Text style={styles.overviewValue}>{completedCount}</Text>
             <Text style={styles.overviewLabel}>Consultations</Text>
           </View>
           <View style={styles.overviewDivider} />
           <View style={styles.overviewItem}>
-            <Ionicons name="today" size={18} color="#C7891A" />
+            <MaterialCommunityIcons name="calendar-today" size={18} color="#C7891A" />
             <Text style={styles.overviewValue}>{todayAppointments.length}</Text>
             <Text style={styles.overviewLabel}>Today's Queue</Text>
           </View>
@@ -212,7 +212,7 @@ export default function DoctorDashboard() {
         {upcomingAppointments.length === 0 ? (
           <View style={styles.emptyCard}>
             <View style={styles.emptyIconBg}>
-              <Ionicons name="calendar-outline" size={28} color={AppColors.primary} />
+              <MaterialCommunityIcons name="calendar-outline" size={28} color={AppColors.primary} />
             </View>
             <Text style={styles.emptyText}>No upcoming appointments</Text>
           </View>
@@ -221,14 +221,14 @@ export default function DoctorDashboard() {
             <View key={apt.appointment_id} style={styles.aptCard}>
               <View style={styles.aptRow}>
                 <View style={styles.aptIcon}>
-                  <Ionicons name="person" size={20} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="account" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.aptPatient} numberOfLines={1}>
                     {apt.patient?.full_name || apt.patient_name || 'Patient'}
                   </Text>
                   <View style={styles.aptMetaRow}>
-                    <Ionicons name="calendar-outline" size={12} color={AppColors.textSecondary} />
+                    <MaterialCommunityIcons name="calendar-outline" size={12} color={AppColors.textSecondary} />
                     <Text style={styles.aptTime}>
                       {formatDisplayDate(apt.appointment_date)} · {apt.appointment_time}
                     </Text>

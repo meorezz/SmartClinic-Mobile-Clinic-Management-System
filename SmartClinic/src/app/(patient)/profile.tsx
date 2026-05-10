@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -10,7 +10,7 @@ import { AppColors } from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
 import * as api from '@/services/api';
 
-type IconName = keyof typeof Ionicons.glyphMap;
+type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
 interface EditData {
   full_name: string;
@@ -137,12 +137,12 @@ export default function PatientProfile() {
 
   // ── Profile rows definition ───────────────────────────────────────────────
   const viewItems: { icon: IconName; label: string; value: string; bg: string; color: string }[] = [
-    { icon: 'person-outline',      label: 'Full Name',     value: patient?.full_name || '-',          bg: '#E6E3FA', color: '#1E0E62' },
-    { icon: 'mail-outline',        label: 'Email',         value: user?.email || '-',                 bg: '#E0F0FF', color: '#1E6FFF' },
-    { icon: 'call-outline',        label: 'Phone',         value: user?.phone_number || '-',          bg: '#DFF6E8', color: '#06A357' },
-    { icon: 'calendar-outline',    label: 'Date of Birth', value: patient?.date_of_birth || '-',      bg: '#FFF4DC', color: '#C7891A' },
-    { icon: 'male-female-outline', label: 'Gender',        value: patient?.gender || '-',             bg: '#FFE5E5', color: '#E53935' },
-    { icon: 'location-outline',    label: 'Address',       value: patient?.address || 'Not provided', bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'account-outline',      label: 'Full Name',     value: patient?.full_name || '-',          bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'email-outline',        label: 'Email',         value: user?.email || '-',                 bg: '#E0F0FF', color: '#1E6FFF' },
+    { icon: 'phone-outline',        label: 'Phone',         value: user?.phone_number || '-',          bg: '#DFF6E8', color: '#06A357' },
+    { icon: 'calendar-outline',     label: 'Date of Birth', value: patient?.date_of_birth || '-',      bg: '#FFF4DC', color: '#C7891A' },
+    { icon: 'gender-male-female',   label: 'Gender',        value: patient?.gender || '-',             bg: '#FFE5E5', color: '#E53935' },
+    { icon: 'map-marker-outline',   label: 'Address',       value: patient?.address || 'Not provided', bg: '#E6E3FA', color: '#1E0E62' },
   ];
 
   const editFields: {
@@ -151,12 +151,12 @@ export default function PatientProfile() {
     bg: string; color: string; editable: boolean;
     keyboard?: 'default' | 'phone-pad' | 'email-address';
   }[] = [
-    { key: 'full_name',     icon: 'person-outline',      label: 'Full Name',     placeholder: 'Enter full name',     bg: '#E6E3FA', color: '#1E0E62', editable: true },
-    { key: 'email',         icon: 'mail-outline',        label: 'Email',         placeholder: user?.email || '-',    bg: '#E0F0FF', color: '#1E6FFF', editable: false, keyboard: 'email-address' },
-    { key: 'phone_number',  icon: 'call-outline',        label: 'Phone',         placeholder: 'Enter phone number',  bg: '#DFF6E8', color: '#06A357', editable: true,  keyboard: 'phone-pad' },
-    { key: 'date_of_birth', icon: 'calendar-outline',    label: 'Date of Birth', placeholder: 'YYYY-MM-DD',          bg: '#FFF4DC', color: '#C7891A', editable: true },
-    { key: 'gender',        icon: 'male-female-outline', label: 'Gender',        placeholder: 'Male / Female / Other',bg: '#FFE5E5', color: '#E53935', editable: true },
-    { key: 'address',       icon: 'location-outline',    label: 'Address',       placeholder: 'Enter address',       bg: '#E6E3FA', color: '#1E0E62', editable: true },
+    { key: 'full_name',     icon: 'account-outline',    label: 'Full Name',     placeholder: 'Enter full name',      bg: '#E6E3FA', color: '#1E0E62', editable: true },
+    { key: 'email',         icon: 'email-outline',      label: 'Email',         placeholder: user?.email || '-',     bg: '#E0F0FF', color: '#1E6FFF', editable: false, keyboard: 'email-address' },
+    { key: 'phone_number',  icon: 'phone-outline',      label: 'Phone',         placeholder: 'Enter phone number',   bg: '#DFF6E8', color: '#06A357', editable: true,  keyboard: 'phone-pad' },
+    { key: 'date_of_birth', icon: 'calendar-outline',   label: 'Date of Birth', placeholder: 'YYYY-MM-DD',           bg: '#FFF4DC', color: '#C7891A', editable: true },
+    { key: 'gender',        icon: 'gender-male-female', label: 'Gender',        placeholder: 'Male / Female / Other', bg: '#FFE5E5', color: '#E53935', editable: true },
+    { key: 'address',       icon: 'map-marker-outline', label: 'Address',       placeholder: 'Enter address',        bg: '#E6E3FA', color: '#1E0E62', editable: true },
   ];
 
   return (
@@ -178,7 +178,7 @@ export default function PatientProfile() {
           </View>
         ) : (
           <TouchableOpacity style={styles.headerBtn} onPress={handleEdit} activeOpacity={0.7}>
-            <Ionicons name="create-outline" size={20} color={AppColors.primary} />
+            <MaterialCommunityIcons name="pencil-outline" size={20} color={AppColors.primary} />
           </TouchableOpacity>
         )}
       </View>
@@ -198,12 +198,12 @@ export default function PatientProfile() {
               {currentPicture ? (
                 <Image source={{ uri: currentPicture }} style={styles.avatarImage} />
               ) : (
-                <Ionicons name="person" size={42} color={AppColors.primary} />
+                <MaterialCommunityIcons name="account" size={42} color={AppColors.primary} />
               )}
             </View>
             {isEditing && (
               <View style={styles.cameraOverlay}>
-                <Ionicons name="camera" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="camera" size={18} color={AppColors.white} />
               </View>
             )}
           </TouchableOpacity>
@@ -223,7 +223,7 @@ export default function PatientProfile() {
             {viewItems.map((item, idx) => (
               <View key={item.label} style={[styles.profileRow, idx < viewItems.length - 1 && styles.profileRowBorder]}>
                 <View style={[styles.profileIcon, { backgroundColor: item.bg }]}>
-                  <Ionicons name={item.icon} size={18} color={item.color} />
+                  <MaterialCommunityIcons name={item.icon} size={18} color={item.color} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.profileLabel}>{item.label}</Text>
@@ -240,7 +240,7 @@ export default function PatientProfile() {
             {editFields.map((field, idx) => (
               <View key={field.key} style={[styles.profileRow, idx < editFields.length - 1 && styles.profileRowBorder]}>
                 <View style={[styles.profileIcon, { backgroundColor: field.bg }]}>
-                  <Ionicons name={field.icon} size={18} color={field.color} />
+                  <MaterialCommunityIcons name={field.icon} size={18} color={field.color} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.profileLabel}>{field.label}</Text>
@@ -259,7 +259,7 @@ export default function PatientProfile() {
                   )}
                 </View>
                 {!field.editable && (
-                  <Ionicons name="lock-closed-outline" size={14} color={AppColors.textSecondary} />
+                  <MaterialCommunityIcons name="lock-outline" size={14} color={AppColors.textSecondary} />
                 )}
               </View>
             ))}
@@ -268,7 +268,7 @@ export default function PatientProfile() {
 
         {!isEditing && (
           <TouchableOpacity style={styles.signOutBtn} onPress={handleSignOut} activeOpacity={0.85}>
-            <Ionicons name="log-out-outline" size={20} color={AppColors.error} />
+            <MaterialCommunityIcons name="logout" size={20} color={AppColors.error} />
             <Text style={styles.signOutText}>Sign Out</Text>
           </TouchableOpacity>
         )}

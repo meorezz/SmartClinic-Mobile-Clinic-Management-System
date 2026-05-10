@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -57,7 +57,7 @@ export default function LoginScreen() {
         keyboardShouldPersistTaps="handled">
         <View style={styles.topBar}>
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()} activeOpacity={0.7}>
-            <Ionicons name="chevron-back" size={22} color={AppColors.primary} />
+            <MaterialCommunityIcons name="chevron-left" size={22} color={AppColors.primary} />
           </TouchableOpacity>
         </View>
 
@@ -76,7 +76,7 @@ export default function LoginScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Username</Text>
             <View style={styles.inputContainer}>
-              <Ionicons name="person-outline" size={20} color={AppColors.primary} />
+              <MaterialCommunityIcons name="account-outline" size={20} color={AppColors.primary} />
               <TextInput
                 style={styles.input}
                 placeholder="Enter your username"
@@ -92,7 +92,7 @@ export default function LoginScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Password</Text>
             <View style={styles.inputContainer}>
-              <Ionicons name="lock-closed-outline" size={20} color={AppColors.primary} />
+              <MaterialCommunityIcons name="lock-outline" size={20} color={AppColors.primary} />
               <TextInput
                 style={styles.input}
                 placeholder="Enter your password"
@@ -102,7 +102,7 @@ export default function LoginScreen() {
                 secureTextEntry={!showPassword}
               />
               <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                <Ionicons
+                <MaterialCommunityIcons
                   name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                   size={20}
                   color={AppColors.textSecondary}
@@ -121,7 +121,7 @@ export default function LoginScreen() {
             ) : (
               <>
                 <Text style={styles.loginBtnText}>Sign In</Text>
-                <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
               </>
             )}
           </TouchableOpacity>

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useRef, useState } from 'react';
 import {
   Modal,
@@ -199,11 +199,11 @@ export function CalendarPicker({
         style={[styles.triggerRow, containerStyle]}
         onPress={openCalendar}
         activeOpacity={0.8}>
-        <Ionicons name="calendar-outline" size={20} color={AppColors.primary} />
+        <MaterialCommunityIcons name="calendar-outline" size={20} color={AppColors.primary} />
         <Text style={[styles.triggerText, !value && styles.triggerPlaceholder]}>
           {value ? toDisplayFormat(value) : placeholder}
         </Text>
-        <Ionicons name="chevron-down" size={16} color={AppColors.textLight} />
+        <MaterialCommunityIcons name="chevron-down" size={16} color={AppColors.textLight} />
       </TouchableOpacity>
 
       {/* ── Calendar Modal ── */}
@@ -218,8 +218,8 @@ export function CalendarPicker({
                 style={[styles.navBtn, isPickerOpen && styles.navBtnDisabled]}
                 activeOpacity={isPickerOpen ? 1 : 0.7}
                 disabled={isPickerOpen}>
-                <Ionicons
-                  name="chevron-back"
+                <MaterialCommunityIcons
+                  name="chevron-left"
                   size={20}
                   color={isPickerOpen ? AppColors.border : AppColors.primary}
                 />
@@ -240,7 +240,7 @@ export function CalendarPicker({
                   ]}>
                     {MONTHS[viewMonth]}
                   </Text>
-                  <Ionicons
+                  <MaterialCommunityIcons
                     name={showMonthPicker ? 'chevron-up' : 'chevron-down'}
                     size={13}
                     color={showMonthPicker ? AppColors.white : AppColors.primary}
@@ -262,7 +262,7 @@ export function CalendarPicker({
                   ]}>
                     {viewYear}
                   </Text>
-                  <Ionicons
+                  <MaterialCommunityIcons
                     name={showYearPicker ? 'chevron-up' : 'chevron-down'}
                     size={13}
                     color={showYearPicker ? AppColors.white : AppColors.primary}
@@ -276,8 +276,8 @@ export function CalendarPicker({
                 style={[styles.navBtn, isPickerOpen && styles.navBtnDisabled]}
                 activeOpacity={isPickerOpen ? 1 : 0.7}
                 disabled={isPickerOpen}>
-                <Ionicons
-                  name="chevron-forward"
+                <MaterialCommunityIcons
+                  name="chevron-right"
                   size={20}
                   color={isPickerOpen ? AppColors.border : AppColors.primary}
                 />

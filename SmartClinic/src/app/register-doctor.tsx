@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -142,12 +142,12 @@ export default function RegisterDoctorScreen() {
         contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
         keyboardShouldPersistTaps="handled">
         <TouchableOpacity style={styles.backBtn} onPress={goBack} activeOpacity={0.7}>
-          <Ionicons name="chevron-back" size={22} color={AppColors.primary} />
+          <MaterialCommunityIcons name="chevron-left" size={22} color={AppColors.primary} />
         </TouchableOpacity>
 
         <View style={styles.header}>
           <View style={styles.roleChip}>
-            <Ionicons name="medkit" size={14} color={AppColors.primary} />
+            <MaterialCommunityIcons name="medical-bag" size={14} color={AppColors.primary} />
             <Text style={styles.roleChipText}>Doctor Registration</Text>
           </View>
           <Text style={styles.title}>
@@ -168,7 +168,7 @@ export default function RegisterDoctorScreen() {
             <View key={s} style={styles.stepItemRow}>
               <View style={[styles.stepDot, s <= step && styles.stepDotActive]}>
                 {s < step ? (
-                  <Ionicons name="checkmark" size={12} color={AppColors.white} />
+                  <MaterialCommunityIcons name="check" size={12} color={AppColors.white} />
                 ) : (
                   <Text style={[styles.stepDotText, s <= step && styles.stepDotTextActive]}>
                     {s}
@@ -191,7 +191,7 @@ export default function RegisterDoctorScreen() {
             <>
               <InputField
                 label="Full Name *"
-                icon="person-outline"
+                icon="account-outline"
                 placeholder="Dr. John Doe"
                 value={form.full_name}
                 onChangeText={(v) => updateField('full_name', v)}
@@ -224,7 +224,7 @@ export default function RegisterDoctorScreen() {
 
               <TouchableOpacity style={styles.nextBtn} onPress={goNext}>
                 <Text style={styles.nextBtnText}>Continue</Text>
-                <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
               </TouchableOpacity>
             </>
           )}
@@ -255,7 +255,7 @@ export default function RegisterDoctorScreen() {
                           {spec}
                         </Text>
                         {form.specialization === spec && (
-                          <Ionicons name="checkmark" size={14} color={AppColors.white} />
+                          <MaterialCommunityIcons name="check" size={14} color={AppColors.white} />
                         )}
                       </TouchableOpacity>
                     ))}
@@ -265,7 +265,7 @@ export default function RegisterDoctorScreen() {
 
               <InputField
                 label="Medical License Number *"
-                icon="document-text-outline"
+                icon="file-document-outline"
                 placeholder="e.g., MMC-12345"
                 value={form.license_number}
                 onChangeText={(v) => updateField('license_number', v)}
@@ -274,7 +274,7 @@ export default function RegisterDoctorScreen() {
 
               <TouchableOpacity style={styles.nextBtn} onPress={goNext}>
                 <Text style={styles.nextBtnText}>Continue</Text>
-                <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
               </TouchableOpacity>
             </>
           )}
@@ -312,7 +312,7 @@ export default function RegisterDoctorScreen() {
                 secureTextEntry={!showPassword}
                 rightIcon={
                   <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                    <Ionicons
+                    <MaterialCommunityIcons
                       name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                       size={20}
                       color={AppColors.textLight}
@@ -338,7 +338,7 @@ export default function RegisterDoctorScreen() {
                   <ActivityIndicator color={AppColors.white} />
                 ) : (
                   <>
-                    <Ionicons name="checkmark-circle" size={20} color={AppColors.white} />
+                    <MaterialCommunityIcons name="check-circle" size={20} color={AppColors.white} />
                     <Text style={styles.registerBtnText}>Create Doctor Account</Text>
                   </>
                 )}
@@ -370,7 +370,7 @@ function InputField({
   rightIcon,
 }: {
   label: string;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
   placeholder: string;
   value: string;
   onChangeText: (v: string) => void;
@@ -383,7 +383,7 @@ function InputField({
     <View style={styles.inputGroup}>
       <Text style={styles.label}>{label}</Text>
       <View style={styles.inputContainer}>
-        <Ionicons name={icon} size={20} color={AppColors.textLight} />
+        <MaterialCommunityIcons name={icon} size={20} color={AppColors.textLight} />
         <TextInput
           style={styles.input}
           placeholder={placeholder}

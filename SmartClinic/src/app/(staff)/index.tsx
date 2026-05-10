@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import {
@@ -18,7 +18,7 @@ import { useNotifications } from '@/context/NotificationContext';
 import * as api from '@/services/api';
 import type { Appointment, Billing } from '@/types';
 
-type IconName = keyof typeof Ionicons.glyphMap;
+type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
 export default function StaffDashboard() {
   const insets = useSafeAreaInsets();
@@ -62,17 +62,17 @@ export default function StaffDashboard() {
     .reduce((sum, b) => sum + Number(b.total_amount), 0);
 
   const stats: { label: string; value: number | string; icon: IconName; bg: string; color: string }[] = [
-    { label: "Today's Appts", value: todayAppts.length,             icon: 'today',         bg: '#E6E3FA', color: '#1E0E62' },
-    { label: 'Pending',       value: pendingCount,                  icon: 'time',          bg: '#FFF4DC', color: '#C7891A' },
-    { label: 'Unpaid Bills',  value: unpaidCount,                   icon: 'alert-circle',  bg: '#FFE5E5', color: '#E53935' },
-    { label: 'Revenue',       value: `RM ${totalRevenue.toFixed(0)}`,icon: 'cash',          bg: '#DFF6E8', color: '#06A357' },
+    { label: "Today's Appts", value: todayAppts.length,             icon: 'calendar-today',  bg: '#E6E3FA', color: '#1E0E62' },
+    { label: 'Pending',       value: pendingCount,                  icon: 'clock-time-four', bg: '#FFF4DC', color: '#C7891A' },
+    { label: 'Unpaid Bills',  value: unpaidCount,                   icon: 'alert-circle',    bg: '#FFE5E5', color: '#E53935' },
+    { label: 'Revenue',       value: `RM ${totalRevenue.toFixed(0)}`,icon: 'cash',            bg: '#DFF6E8', color: '#06A357' },
   ];
 
   const quickActions: { icon: IconName; label: string; route: string; bg: string; color: string }[] = [
-    { icon: 'calendar-outline',  label: 'Manage\nAppointments', route: '/(staff)/appointments', bg: '#E6E3FA', color: '#1E0E62' },
-    { icon: 'people-outline',    label: 'View\nPatients',       route: '/(staff)/patients',     bg: '#DFF6E8', color: '#06A357' },
-    { icon: 'card-outline',      label: 'Manage\nBilling',      route: '/(staff)/billing',      bg: '#FFF4DC', color: '#C7891A' },
-    { icon: 'bar-chart-outline', label: 'Generate\nReports',    route: '/(staff)/reports',      bg: '#E0F0FF', color: '#1E6FFF' },
+    { icon: 'calendar-outline',      label: 'Manage\nAppointments', route: '/(staff)/appointments', bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'account-group-outline', label: 'View\nPatients',       route: '/(staff)/patients',     bg: '#DFF6E8', color: '#06A357' },
+    { icon: 'credit-card-outline',   label: 'Manage\nBilling',      route: '/(staff)/billing',      bg: '#FFF4DC', color: '#C7891A' },
+    { icon: 'chart-bar',             label: 'Generate\nReports',    route: '/(staff)/reports',      bg: '#E0F0FF', color: '#1E6FFF' },
   ];
 
   return (
@@ -95,7 +95,7 @@ export default function StaffDashboard() {
           style={styles.bellBtn}
           activeOpacity={0.7}
           onPress={() => router.push('/(staff)/notifications')}>
-          <Ionicons name="notifications-outline" size={22} color={AppColors.primary} />
+          <MaterialCommunityIcons name="bell-outline" size={22} color={AppColors.primary} />
           {unreadCount > 0 && (
             <View style={styles.bellBadge}>
               <Text style={styles.bellBadgeText}>{unreadCount > 9 ? '9+' : unreadCount}</Text>
@@ -116,7 +116,7 @@ export default function StaffDashboard() {
               onPress={() => router.push('/(staff)/reports')}
               activeOpacity={0.85}>
               <Text style={styles.bannerCtaText}>View Reports</Text>
-              <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
+              <MaterialCommunityIcons name="arrow-right" size={14} color={AppColors.primaryDark} />
             </TouchableOpacity>
           </View>
           <Image
@@ -131,7 +131,7 @@ export default function StaffDashboard() {
         {stats.map((s) => (
           <View key={s.label} style={styles.statCard}>
             <View style={[styles.statIcon, { backgroundColor: s.bg }]}>
-              <Ionicons name={s.icon} size={18} color={s.color} />
+              <MaterialCommunityIcons name={s.icon} size={18} color={s.color} />
             </View>
             <Text style={styles.statNumber} numberOfLines={1}>{s.value}</Text>
             <Text style={styles.statLabel}>{s.label}</Text>
@@ -149,7 +149,7 @@ export default function StaffDashboard() {
               onPress={() => router.push(action.route as any)}
               activeOpacity={0.7}>
               <View style={[styles.actionIconBg, { backgroundColor: action.bg }]}>
-                <Ionicons name={action.icon} size={24} color={action.color} />
+                <MaterialCommunityIcons name={action.icon} size={24} color={action.color} />
               </View>
               <Text style={styles.actionLabel}>{action.label}</Text>
             </TouchableOpacity>
@@ -174,7 +174,7 @@ export default function StaffDashboard() {
             <View key={apt.appointment_id} style={styles.aptCard}>
               <View style={styles.aptRow}>
                 <View style={styles.aptIcon}>
-                  <Ionicons name="person" size={20} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="account" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.aptPatient} numberOfLines={1}>

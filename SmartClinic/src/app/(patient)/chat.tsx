@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -47,7 +47,7 @@ function TypingIndicator() {
   return (
     <View style={styles.typingBubble}>
       <View style={styles.botAvatarSmall}>
-        <Ionicons name="medical" size={12} color={AppColors.white} />
+        <MaterialCommunityIcons name="medical-bag" size={12} color={AppColors.white} />
       </View>
       <View style={styles.typingDots}>
         {[dot1, dot2, dot3].map((dot, i) => (
@@ -79,7 +79,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   return (
     <View style={styles.botRow}>
       <View style={styles.botAvatarSmall}>
-        <Ionicons name="medical" size={12} color={AppColors.white} />
+        <MaterialCommunityIcons name="medical-bag" size={12} color={AppColors.white} />
       </View>
       <View style={styles.botBubble}>
         <Text style={styles.botText}>{message.content}</Text>
@@ -93,7 +93,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
 function QuickReply({ label, icon, onPress }: { label: string; icon: string; onPress: () => void }) {
   return (
     <TouchableOpacity style={styles.quickChip} onPress={onPress} activeOpacity={0.7}>
-      <Ionicons name={icon as any} size={14} color={AppColors.primary} />
+      <MaterialCommunityIcons name={icon as any} size={14} color={AppColors.primary} />
       <Text style={styles.quickChipText}>{label}</Text>
     </TouchableOpacity>
   );
@@ -114,8 +114,8 @@ export default function ChatScreen() {
 
   const QUICK_REPLIES = [
     { label: 'My Appointments', icon: 'calendar-outline' },
-    { label: 'My Prescriptions', icon: 'medkit-outline' },
-    { label: 'Billing Info', icon: 'card-outline' },
+    { label: 'My Prescriptions', icon: 'medical-bag' },
+    { label: 'Billing Info', icon: 'credit-card-outline' },
     { label: 'Health Tips', icon: 'heart-outline' },
   ];
 
@@ -166,7 +166,7 @@ export default function ChatScreen() {
       <View style={styles.header}>
         <View style={styles.headerCenter}>
           <View style={styles.headerAvatar}>
-            <Ionicons name="medical" size={24} color={AppColors.white} />
+            <MaterialCommunityIcons name="medical-bag" size={24} color={AppColors.white} />
           </View>
           <Text style={styles.headerName}>Reyna</Text>
           <View style={styles.onlineRow}>
@@ -238,7 +238,7 @@ export default function ChatScreen() {
           {isLoading ? (
             <ActivityIndicator size="small" color={AppColors.white} />
           ) : (
-            <Ionicons name="send" size={18} color={AppColors.primaryDark} />
+            <MaterialCommunityIcons name="send" size={18} color={AppColors.primaryDark} />
           )}
         </TouchableOpacity>
       </View>

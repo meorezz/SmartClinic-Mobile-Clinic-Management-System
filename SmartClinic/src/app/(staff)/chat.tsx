@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -53,7 +53,7 @@ function TypingIndicator() {
   return (
     <View style={styles.typingBubble}>
       <View style={styles.botAvatar}>
-        <Ionicons name="briefcase" size={12} color={AppColors.white} />
+        <MaterialCommunityIcons name="briefcase" size={12} color={AppColors.white} />
       </View>
       <View style={styles.typingDots}>
         {[dot1, dot2, dot3].map((dot, i) => (
@@ -85,7 +85,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   return (
     <View style={styles.botRow}>
       <View style={styles.botAvatar}>
-        <Ionicons name="briefcase" size={12} color={AppColors.white} />
+        <MaterialCommunityIcons name="briefcase" size={12} color={AppColors.white} />
       </View>
       <View style={styles.botBubble}>
         <Text style={styles.botText}>{message.content}</Text>
@@ -99,7 +99,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
 function QuickReply({ label, icon, onPress }: { label: string; icon: string; onPress: () => void }) {
   return (
     <TouchableOpacity style={styles.quickChip} onPress={onPress} activeOpacity={0.7}>
-      <Ionicons name={icon as any} size={14} color={STAFF_COLOR_DARK} />
+      <MaterialCommunityIcons name={icon as any} size={14} color={STAFF_COLOR_DARK} />
       <Text style={styles.quickChipText}>{label}</Text>
     </TouchableOpacity>
   );
@@ -121,10 +121,10 @@ export default function StaffChatScreen() {
 
   const QUICK_REPLIES = [
     { label: "Today's Appointments", icon: 'calendar-outline' },
-    { label: 'Book Appointment', icon: 'add-circle-outline' },
-    { label: 'Patient List', icon: 'people-outline' },
-    { label: 'Billing Summary', icon: 'card-outline' },
-    { label: 'Generate Report', icon: 'bar-chart-outline' },
+    { label: 'Book Appointment', icon: 'plus-circle-outline' },
+    { label: 'Patient List', icon: 'account-group-outline' },
+    { label: 'Billing Summary', icon: 'credit-card-outline' },
+    { label: 'Generate Report', icon: 'chart-bar' },
     { label: 'Pending Payments', icon: 'alert-circle-outline' },
   ];
 
@@ -173,7 +173,7 @@ export default function StaffChatScreen() {
       <View style={styles.header}>
         <View style={styles.headerCenter}>
           <View style={styles.headerAvatar}>
-            <Ionicons name="briefcase" size={24} color={AppColors.white} />
+            <MaterialCommunityIcons name="briefcase" size={24} color={AppColors.white} />
           </View>
           <Text style={styles.headerName}>Balmond</Text>
           <View style={styles.onlineRow}>
@@ -185,7 +185,7 @@ export default function StaffChatScreen() {
 
       {/* ── Info Banner ── */}
       <View style={styles.infoBanner}>
-        <Ionicons name="information-circle-outline" size={14} color={STAFF_COLOR_DARK} />
+        <MaterialCommunityIcons name="information-outline" size={14} color={STAFF_COLOR_DARK} />
         <Text style={styles.infoBannerText}>
           I can manage appointments, patients, billing, and generate reports.
         </Text>
@@ -253,7 +253,7 @@ export default function StaffChatScreen() {
           {isLoading ? (
             <ActivityIndicator size="small" color={AppColors.white} />
           ) : (
-            <Ionicons name="send" size={18} color={AppColors.primaryDark} />
+            <MaterialCommunityIcons name="send" size={18} color={AppColors.primaryDark} />
           )}
         </TouchableOpacity>
       </View>

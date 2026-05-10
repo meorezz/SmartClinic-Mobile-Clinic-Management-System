@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import {
@@ -56,17 +56,17 @@ export default function PatientDashboard() {
   };
 
   const quickActions: {
-    icon: keyof typeof Ionicons.glyphMap;
+    icon: keyof typeof MaterialCommunityIcons.glyphMap;
     label: string;
     route: string;
     bg: string;
     color: string;
   }[] = [
-    { icon: 'calendar-outline',      label: 'Book\nAppointment',  route: '/(patient)/appointments',    bg: '#E6E3FA', color: '#1E0E62' },
-    { icon: 'time-outline',          label: 'My\nAppointments',   route: '/(patient)/appointments',    bg: '#FFF4DC', color: '#C7891A' },
-    { icon: 'document-text-outline', label: 'Medical\nRecords',   route: '/(patient)/medical-records', bg: '#DFF6E8', color: '#06A357' },
-    { icon: 'medkit-outline',        label: 'View\nPrescriptions',route: '/(patient)/prescriptions',   bg: '#FFE5E5', color: '#E53935' },
-    { icon: 'card-outline',          label: 'Billing &\nPayments',route: '/(patient)/billing',         bg: '#E0F0FF', color: '#1E6FFF' },
+    { icon: 'calendar-outline',        label: 'Book\nAppointment',  route: '/(patient)/appointments',    bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'clock-outline',           label: 'My\nAppointments',   route: '/(patient)/appointments',    bg: '#FFF4DC', color: '#C7891A' },
+    { icon: 'file-document-outline',   label: 'Medical\nRecords',   route: '/(patient)/medical-records', bg: '#DFF6E8', color: '#06A357' },
+    { icon: 'medical-bag',             label: 'View\nPrescriptions',route: '/(patient)/prescriptions',   bg: '#FFE5E5', color: '#E53935' },
+    { icon: 'credit-card-outline',     label: 'Billing &\nPayments',route: '/(patient)/billing',         bg: '#E0F0FF', color: '#1E6FFF' },
   ];
 
   return (
@@ -86,7 +86,7 @@ export default function PatientDashboard() {
           style={styles.bellBtn}
           activeOpacity={0.7}
           onPress={() => router.push('/(patient)/notifications')}>
-          <Ionicons name="notifications-outline" size={22} color={AppColors.primary} />
+          <MaterialCommunityIcons name="bell-outline" size={22} color={AppColors.primary} />
           {unreadCount > 0 && (
             <View style={styles.bellBadge}>
               <Text style={styles.bellBadgeText}>{unreadCount > 9 ? '9+' : unreadCount}</Text>
@@ -97,7 +97,7 @@ export default function PatientDashboard() {
 
       <View style={styles.searchWrapper}>
         <View style={styles.searchBar}>
-          <Ionicons name="search" size={20} color={AppColors.textLight} />
+          <MaterialCommunityIcons name="magnify" size={20} color={AppColors.textLight} />
           <TextInput
             style={styles.searchInput}
             placeholder="Search doctors, records..."
@@ -106,7 +106,7 @@ export default function PatientDashboard() {
             onChangeText={setSearch}
           />
           <View style={styles.searchDivider} />
-          <Ionicons name="options-outline" size={20} color={AppColors.primary} />
+          <MaterialCommunityIcons name="tune-variant" size={20} color={AppColors.primary} />
         </View>
       </View>
 
@@ -122,7 +122,7 @@ export default function PatientDashboard() {
               onPress={() => router.push('/(patient)/appointments')}
               activeOpacity={0.85}>
               <Text style={styles.bannerCtaText}>Book Now</Text>
-              <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
+              <MaterialCommunityIcons name="arrow-right" size={14} color={AppColors.primaryDark} />
             </TouchableOpacity>
           </View>
           <Image
@@ -143,7 +143,7 @@ export default function PatientDashboard() {
               onPress={() => router.push(action.route as any)}
               activeOpacity={0.7}>
               <View style={[styles.quickIconBg, { backgroundColor: action.bg }]}>
-                <Ionicons name={action.icon} size={24} color={action.color} />
+                <MaterialCommunityIcons name={action.icon} size={24} color={action.color} />
               </View>
               <Text style={styles.quickLabel}>{action.label}</Text>
             </TouchableOpacity>
@@ -162,7 +162,7 @@ export default function PatientDashboard() {
         {upcomingAppointments.length === 0 ? (
           <View style={styles.emptyCard}>
             <View style={styles.emptyIconBg}>
-              <Ionicons name="calendar-outline" size={32} color={AppColors.primary} />
+              <MaterialCommunityIcons name="calendar-outline" size={32} color={AppColors.primary} />
             </View>
             <Text style={styles.emptyText}>No upcoming appointments</Text>
             <TouchableOpacity
@@ -177,14 +177,14 @@ export default function PatientDashboard() {
             <View key={apt.appointment_id} style={styles.appointmentCard}>
               <View style={styles.aptRow}>
                 <View style={styles.aptAvatar}>
-                  <Ionicons name="person" size={22} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="account" size={22} color={AppColors.primary} />
                 </View>
                 <View style={styles.aptInfo}>
                   <Text style={styles.aptDoctor} numberOfLines={1}>
                     Dr. {apt.doctor?.full_name || apt.doctor_name || 'Doctor'}
                   </Text>
                   <View style={styles.aptMetaRow}>
-                    <Ionicons name="calendar-outline" size={12} color={AppColors.textSecondary} />
+                    <MaterialCommunityIcons name="calendar-outline" size={12} color={AppColors.textSecondary} />
                     <Text style={styles.aptTime}>
                       {apt.appointment_date} · {apt.appointment_time}
                     </Text>

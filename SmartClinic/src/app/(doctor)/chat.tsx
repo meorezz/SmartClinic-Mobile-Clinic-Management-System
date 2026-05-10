@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -47,7 +47,7 @@ function TypingIndicator() {
   return (
     <View style={styles.typingBubble}>
       <View style={styles.botAvatar}>
-        <Ionicons name="pulse" size={12} color={AppColors.white} />
+        <MaterialCommunityIcons name="heart-pulse" size={12} color={AppColors.white} />
       </View>
       <View style={styles.typingDots}>
         {[dot1, dot2, dot3].map((dot, i) => (
@@ -79,7 +79,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   return (
     <View style={styles.botRow}>
       <View style={styles.botAvatar}>
-        <Ionicons name="pulse" size={12} color={AppColors.white} />
+        <MaterialCommunityIcons name="heart-pulse" size={12} color={AppColors.white} />
       </View>
       <View style={styles.botBubble}>
         <Text style={styles.botText}>{message.content}</Text>
@@ -93,7 +93,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
 function QuickReply({ label, icon, onPress }: { label: string; icon: string; onPress: () => void }) {
   return (
     <TouchableOpacity style={styles.quickChip} onPress={onPress} activeOpacity={0.7}>
-      <Ionicons name={icon as any} size={14} color={AppColors.primaryDark} />
+      <MaterialCommunityIcons name={icon as any} size={14} color={AppColors.primaryDark} />
       <Text style={styles.quickChipText}>{label}</Text>
     </TouchableOpacity>
   );
@@ -116,11 +116,11 @@ export default function DoctorChatScreen() {
 
   const QUICK_REPLIES = [
     { label: "Today's Appointments", icon: 'calendar-outline' },
-    { label: 'Suggest Prescription', icon: 'medkit-outline' },
-    { label: 'Drug Interaction Check', icon: 'warning-outline' },
+    { label: 'Suggest Prescription', icon: 'medical-bag' },
+    { label: 'Drug Interaction Check', icon: 'alert-outline' },
     { label: 'Treatment Plan', icon: 'clipboard-outline' },
-    { label: 'Patient Follow-up', icon: 'person-outline' },
-    { label: 'Referral Guidelines', icon: 'share-outline' },
+    { label: 'Patient Follow-up', icon: 'account-outline' },
+    { label: 'Referral Guidelines', icon: 'share' },
   ];
 
   useEffect(() => {
@@ -169,7 +169,7 @@ export default function DoctorChatScreen() {
       <View style={styles.header}>
         <View style={styles.headerCenter}>
           <View style={styles.headerAvatar}>
-            <Ionicons name="pulse" size={24} color={AppColors.white} />
+            <MaterialCommunityIcons name="heart-pulse" size={24} color={AppColors.white} />
           </View>
           <Text style={styles.headerName}>Violet</Text>
           <View style={styles.onlineRow}>
@@ -181,7 +181,7 @@ export default function DoctorChatScreen() {
 
       {/* ── Disclaimer Banner ── */}
       <View style={styles.disclaimer}>
-        <Ionicons name="information-circle-outline" size={14} color={AppColors.primaryDark} />
+        <MaterialCommunityIcons name="information-outline" size={14} color={AppColors.primaryDark} />
         <Text style={styles.disclaimerText}>
           AI suggestions are for reference only. Always apply clinical judgement.
         </Text>
@@ -249,7 +249,7 @@ export default function DoctorChatScreen() {
           {isLoading ? (
             <ActivityIndicator size="small" color={AppColors.white} />
           ) : (
-            <Ionicons name="send" size={18} color={AppColors.primaryDark} />
+            <MaterialCommunityIcons name="send" size={18} color={AppColors.primaryDark} />
           )}
         </TouchableOpacity>
       </View>

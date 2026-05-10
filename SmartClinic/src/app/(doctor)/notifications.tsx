@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import React, { useCallback } from 'react';
@@ -29,13 +29,13 @@ function timeAgo(isoString: string): string {
   return `${days}d ago`;
 }
 
-function notifIcon(type: NotificationType): { name: keyof typeof Ionicons.glyphMap; bg: string; color: string } {
+function notifIcon(type: NotificationType): { name: keyof typeof MaterialCommunityIcons.glyphMap; bg: string; color: string } {
   switch (type) {
-    case 'appointment':  return { name: 'calendar',         bg: '#E6E3FA', color: '#1E0E62' };
-    case 'billing':      return { name: 'card',             bg: '#FFF4DC', color: '#C7891A' };
-    case 'prescription': return { name: 'medkit',           bg: '#FFE5E5', color: '#E53935' };
-    case 'medical_record': return { name: 'document-text', bg: '#DFF6E8', color: '#06A357' };
-    default:             return { name: 'notifications',    bg: '#E0F0FF', color: '#1E6FFF' };
+    case 'appointment':    return { name: 'calendar',              bg: '#E6E3FA', color: '#1E0E62' };
+    case 'billing':        return { name: 'credit-card-outline',   bg: '#FFF4DC', color: '#C7891A' };
+    case 'prescription':   return { name: 'medical-bag',           bg: '#FFE5E5', color: '#E53935' };
+    case 'medical_record': return { name: 'file-document-outline', bg: '#DFF6E8', color: '#06A357' };
+    default:               return { name: 'bell-outline',          bg: '#E0F0FF', color: '#1E6FFF' };
   }
 }
 
@@ -62,7 +62,7 @@ export default function DoctorNotifications() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color={AppColors.text} />
+          <MaterialCommunityIcons name="arrow-left" size={22} color={AppColors.text} />
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.headerTitle}>Notifications</Text>
@@ -98,7 +98,7 @@ export default function DoctorNotifications() {
           {notifications.length === 0 ? (
             <View style={styles.emptyContainer}>
               <View style={styles.emptyIconBg}>
-                <Ionicons name="notifications-off-outline" size={36} color={AppColors.textLight} />
+                <MaterialCommunityIcons name="bell-off-outline" size={36} color={AppColors.textLight} />
               </View>
               <Text style={styles.emptyTitle}>No notifications yet</Text>
               <Text style={styles.emptySubtext}>
@@ -116,7 +116,7 @@ export default function DoctorNotifications() {
                     onPress={() => handlePress(notif)}
                     activeOpacity={0.75}>
                     <View style={[styles.iconBg, { backgroundColor: icon.bg }]}>
-                      <Ionicons name={icon.name} size={20} color={icon.color} />
+                      <MaterialCommunityIcons name={icon.name} size={20} color={icon.color} />
                     </View>
                     <View style={styles.cardBody}>
                       <View style={styles.cardRow}>

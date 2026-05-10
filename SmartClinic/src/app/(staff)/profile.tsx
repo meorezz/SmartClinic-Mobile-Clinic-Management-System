@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -10,7 +10,7 @@ import { AppColors } from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
 import * as api from '@/services/api';
 
-type IconName = keyof typeof Ionicons.glyphMap;
+type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
 interface EditData {
   full_name: string;
@@ -128,11 +128,11 @@ export default function StaffProfile() {
   };
 
   const viewItems: { icon: IconName; label: string; value: string; bg: string; color: string }[] = [
-    { icon: 'person-outline',    label: 'Full Name',  value: staff?.full_name || '-',             bg: '#E6E3FA', color: '#1E0E62' },
-    { icon: 'mail-outline',      label: 'Email',      value: user?.email || '-',                  bg: '#E0F0FF', color: '#1E6FFF' },
-    { icon: 'call-outline',      label: 'Phone',      value: user?.phone_number || '-',           bg: '#DFF6E8', color: '#06A357' },
-    { icon: 'briefcase-outline', label: 'Position',   value: staff?.position || '-',              bg: '#FFF4DC', color: '#C7891A' },
-    { icon: 'business-outline',  label: 'Department', value: staff?.department || 'Not assigned', bg: '#FFE5E5', color: '#E53935' },
+    { icon: 'account-outline',          label: 'Full Name',  value: staff?.full_name || '-',             bg: '#E6E3FA', color: '#1E0E62' },
+    { icon: 'email-outline',            label: 'Email',      value: user?.email || '-',                  bg: '#E0F0FF', color: '#1E6FFF' },
+    { icon: 'phone-outline',            label: 'Phone',      value: user?.phone_number || '-',           bg: '#DFF6E8', color: '#06A357' },
+    { icon: 'briefcase-outline',        label: 'Position',   value: staff?.position || '-',              bg: '#FFF4DC', color: '#C7891A' },
+    { icon: 'office-building-outline',  label: 'Department', value: staff?.department || 'Not assigned', bg: '#FFE5E5', color: '#E53935' },
   ];
 
   return (
@@ -153,7 +153,7 @@ export default function StaffProfile() {
           </View>
         ) : (
           <TouchableOpacity style={styles.headerBtn} onPress={handleEdit} activeOpacity={0.7}>
-            <Ionicons name="create-outline" size={20} color={AppColors.primary} />
+            <MaterialCommunityIcons name="pencil-outline" size={20} color={AppColors.primary} />
           </TouchableOpacity>
         )}
       </View>
@@ -172,12 +172,12 @@ export default function StaffProfile() {
               {currentPicture ? (
                 <Image source={{ uri: currentPicture }} style={styles.avatarImage} />
               ) : (
-                <Ionicons name="people" size={40} color={AppColors.primary} />
+                <MaterialCommunityIcons name="account-group" size={40} color={AppColors.primary} />
               )}
             </View>
             {isEditing && (
               <View style={styles.cameraOverlay}>
-                <Ionicons name="camera" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="camera" size={18} color={AppColors.white} />
               </View>
             )}
           </TouchableOpacity>
@@ -197,7 +197,7 @@ export default function StaffProfile() {
             {viewItems.map((item, idx) => (
               <View key={item.label} style={[styles.profileRow, idx < viewItems.length - 1 && styles.profileRowBorder]}>
                 <View style={[styles.profileIcon, { backgroundColor: item.bg }]}>
-                  <Ionicons name={item.icon} size={18} color={item.color} />
+                  <MaterialCommunityIcons name={item.icon} size={18} color={item.color} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.profileLabel}>{item.label}</Text>
@@ -214,7 +214,7 @@ export default function StaffProfile() {
             {/* Full Name */}
             <View style={[styles.profileRow, styles.profileRowBorder]}>
               <View style={[styles.profileIcon, { backgroundColor: '#E6E3FA' }]}>
-                <Ionicons name="person-outline" size={18} color="#1E0E62" />
+                <MaterialCommunityIcons name="account-outline" size={18} color="#1E0E62" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.profileLabel}>Full Name</Text>
@@ -224,18 +224,18 @@ export default function StaffProfile() {
             {/* Email (read-only) */}
             <View style={[styles.profileRow, styles.profileRowBorder]}>
               <View style={[styles.profileIcon, { backgroundColor: '#E0F0FF' }]}>
-                <Ionicons name="mail-outline" size={18} color="#1E6FFF" />
+                <MaterialCommunityIcons name="email-outline" size={18} color="#1E6FFF" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.profileLabel}>Email</Text>
                 <Text style={[styles.profileValue, styles.readonlyValue]}>{user?.email || '-'}</Text>
               </View>
-              <Ionicons name="lock-closed-outline" size={14} color={AppColors.textSecondary} />
+              <MaterialCommunityIcons name="lock-outline" size={14} color={AppColors.textSecondary} />
             </View>
             {/* Phone */}
             <View style={[styles.profileRow, styles.profileRowBorder]}>
               <View style={[styles.profileIcon, { backgroundColor: '#DFF6E8' }]}>
-                <Ionicons name="call-outline" size={18} color="#06A357" />
+                <MaterialCommunityIcons name="phone-outline" size={18} color="#06A357" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.profileLabel}>Phone</Text>
@@ -245,7 +245,7 @@ export default function StaffProfile() {
             {/* Position */}
             <View style={[styles.profileRow, styles.profileRowBorder]}>
               <View style={[styles.profileIcon, { backgroundColor: '#FFF4DC' }]}>
-                <Ionicons name="briefcase-outline" size={18} color="#C7891A" />
+                <MaterialCommunityIcons name="briefcase-outline" size={18} color="#C7891A" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.profileLabel}>Position</Text>
@@ -255,7 +255,7 @@ export default function StaffProfile() {
             {/* Department */}
             <View style={styles.profileRow}>
               <View style={[styles.profileIcon, { backgroundColor: '#FFE5E5' }]}>
-                <Ionicons name="business-outline" size={18} color="#E53935" />
+                <MaterialCommunityIcons name="office-building-outline" size={18} color="#E53935" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.profileLabel}>Department</Text>
@@ -267,7 +267,7 @@ export default function StaffProfile() {
 
         {!isEditing && (
           <TouchableOpacity style={styles.signOutBtn} onPress={handleSignOut} activeOpacity={0.85}>
-            <Ionicons name="log-out-outline" size={20} color={AppColors.error} />
+            <MaterialCommunityIcons name="logout" size={20} color={AppColors.error} />
             <Text style={styles.signOutText}>Sign Out</Text>
           </TouchableOpacity>
         )}

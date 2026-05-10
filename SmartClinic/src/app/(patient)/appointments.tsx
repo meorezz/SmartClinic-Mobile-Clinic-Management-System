@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { CalendarPicker } from '@/components/CalendarPicker';
 import React, { useCallback, useState, useMemo, useEffect } from 'react';
 import {
@@ -270,7 +270,7 @@ export default function PatientAppointments() {
         <TouchableOpacity
           style={styles.bookBtn}
           onPress={() => setShowBooking(true)}>
-          <Ionicons name="add" size={20} color={AppColors.white} />
+          <MaterialCommunityIcons name="plus" size={20} color={AppColors.white} />
           <Text style={styles.bookBtnText}>Book</Text>
         </TouchableOpacity>
       </View>
@@ -297,7 +297,7 @@ export default function PatientAppointments() {
         }>
         {displayed.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="calendar-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="calendar-outline" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyText}>
               No {tab === 'upcoming' ? 'upcoming' : 'past'} appointments
             </Text>
@@ -314,7 +314,7 @@ export default function PatientAppointments() {
             <View key={apt.appointment_id} style={styles.card}>
               <View style={styles.cardHeader}>
                 <View style={styles.cardIconBg}>
-                  <Ionicons name="person" size={20} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="account" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardDoctor}>
@@ -329,11 +329,11 @@ export default function PatientAppointments() {
 
               <View style={styles.cardDetails}>
                 <View style={styles.detailRow}>
-                  <Ionicons name="calendar-outline" size={16} color={AppColors.textSecondary} />
+                  <MaterialCommunityIcons name="calendar-outline" size={16} color={AppColors.textSecondary} />
                   <Text style={styles.detailText}>{formatDisplayDate(apt.appointment_date)}</Text>
                 </View>
                 <View style={styles.detailRow}>
-                  <Ionicons name="time-outline" size={16} color={AppColors.textSecondary} />
+                  <MaterialCommunityIcons name="clock-outline" size={16} color={AppColors.textSecondary} />
                   <Text style={styles.detailText}>{apt.appointment_time}</Text>
                 </View>
               </View>
@@ -348,13 +348,13 @@ export default function PatientAppointments() {
                   <TouchableOpacity
                     style={styles.rescheduleBtn}
                     onPress={() => openReschedule(apt)}>
-                    <Ionicons name="swap-horizontal-outline" size={16} color={AppColors.primary} />
+                    <MaterialCommunityIcons name="swap-horizontal" size={16} color={AppColors.primary} />
                     <Text style={styles.rescheduleBtnText}>Reschedule</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={styles.cancelBtn}
                     onPress={() => handleCancel(apt.appointment_id)}>
-                    <Ionicons name="close-circle-outline" size={16} color={AppColors.error} />
+                    <MaterialCommunityIcons name="close-circle-outline" size={16} color={AppColors.error} />
                     <Text style={styles.cancelBtnText}>Cancel</Text>
                   </TouchableOpacity>
                 </View>
@@ -378,8 +378,8 @@ export default function PatientAppointments() {
                   resetForm();
                 }
               }}>
-              <Ionicons
-                name={bookingStep > 1 ? 'arrow-back' : 'close'}
+              <MaterialCommunityIcons
+                name={bookingStep > 1 ? 'arrow-left' : 'close'}
                 size={24}
                 color={AppColors.text}
               />
@@ -396,7 +396,7 @@ export default function PatientAppointments() {
               <View key={s} style={styles.stepItemRow}>
                 <View style={[styles.stepDot, s <= bookingStep && styles.stepDotActive]}>
                   {s < bookingStep ? (
-                    <Ionicons name="checkmark" size={12} color={AppColors.white} />
+                    <MaterialCommunityIcons name="check" size={12} color={AppColors.white} />
                   ) : (
                     <Text style={[styles.stepDotText, s <= bookingStep && styles.stepDotTextActive]}>
                       {s}
@@ -422,7 +422,7 @@ export default function PatientAppointments() {
                 <Text style={styles.fieldLabel}>Choose a Doctor</Text>
                 {doctors.length === 0 ? (
                   <View style={styles.noSlotsMsg}>
-                    <Ionicons name="information-circle-outline" size={18} color={AppColors.textLight} />
+                    <MaterialCommunityIcons name="information-outline" size={18} color={AppColors.textLight} />
                     <Text style={styles.noSlotsMsgText}>
                       {doctorsLoadError ? doctorsLoadError : 'No doctors found. Please try again later.'}
                     </Text>
@@ -441,8 +441,8 @@ export default function PatientAppointments() {
                           styles.doctorAvatarBg,
                           selectedDoctor === doc.doctor_id && styles.doctorAvatarBgActive,
                         ]}>
-                        <Ionicons
-                          name="person"
+                        <MaterialCommunityIcons
+                          name="account"
                           size={22}
                           color={selectedDoctor === doc.doctor_id ? AppColors.white : AppColors.primary}
                         />
@@ -464,7 +464,7 @@ export default function PatientAppointments() {
                         </Text>
                       </View>
                       {selectedDoctor === doc.doctor_id && (
-                        <Ionicons name="checkmark-circle" size={24} color={AppColors.white} />
+                        <MaterialCommunityIcons name="check-circle" size={24} color={AppColors.white} />
                       )}
                     </TouchableOpacity>
                   ))
@@ -475,7 +475,7 @@ export default function PatientAppointments() {
                   onPress={() => selectedDoctor && setBookingStep(2)}
                   disabled={!selectedDoctor}>
                   <Text style={styles.nextBtnText}>Continue</Text>
-                  <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                  <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
                 </TouchableOpacity>
               </>
             )}
@@ -539,8 +539,8 @@ export default function PatientAppointments() {
                             selectedSlot === slot && styles.slotChipActive,
                           ]}
                           onPress={() => setSelectedSlot(slot)}>
-                          <Ionicons
-                            name="time-outline"
+                          <MaterialCommunityIcons
+                            name="clock-outline"
                             size={14}
                             color={selectedSlot === slot ? AppColors.white : AppColors.textSecondary}
                           />
@@ -559,7 +559,7 @@ export default function PatientAppointments() {
 
                 {!loadingSlots && date && availableSlots.length === 0 && (
                   <View style={styles.noSlotsMsg}>
-                    <Ionicons name="information-circle-outline" size={18} color={AppColors.textLight} />
+                    <MaterialCommunityIcons name="information-outline" size={18} color={AppColors.textLight} />
                     <Text style={styles.noSlotsMsgText}>
                       No slots found. Try selecting a date above or tap "Find Available Slots".
                     </Text>
@@ -571,7 +571,7 @@ export default function PatientAppointments() {
                   onPress={() => date && selectedSlot && setBookingStep(3)}
                   disabled={!date || !selectedSlot}>
                   <Text style={styles.nextBtnText}>Continue</Text>
-                  <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                  <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
                 </TouchableOpacity>
               </>
             )}
@@ -584,7 +584,7 @@ export default function PatientAppointments() {
 
                   <View style={styles.confirmRow}>
                     <View style={styles.confirmIconBg}>
-                      <Ionicons name="person" size={18} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="account" size={18} color={AppColors.primary} />
                     </View>
                     <View>
                       <Text style={styles.confirmLabel}>Doctor</Text>
@@ -601,7 +601,7 @@ export default function PatientAppointments() {
 
                   <View style={styles.confirmRow}>
                     <View style={styles.confirmIconBg}>
-                      <Ionicons name="calendar" size={18} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="calendar" size={18} color={AppColors.primary} />
                     </View>
                     <View>
                       <Text style={styles.confirmLabel}>Date & Time</Text>
@@ -630,7 +630,7 @@ export default function PatientAppointments() {
                     <ActivityIndicator color={AppColors.white} />
                   ) : (
                     <>
-                      <Ionicons name="checkmark-circle" size={20} color={AppColors.white} />
+                      <MaterialCommunityIcons name="check-circle" size={20} color={AppColors.white} />
                       <Text style={styles.confirmBookBtnText}>Confirm Booking</Text>
                     </>
                   )}
@@ -649,7 +649,7 @@ export default function PatientAppointments() {
           keyboardShouldPersistTaps="handled">
           <View style={styles.modalHeader}>
             <TouchableOpacity onPress={() => { setShowReschedule(false); setRescheduleAppt(null); }}>
-              <Ionicons name="close" size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
             </TouchableOpacity>
             <Text style={styles.modalTitle}>Reschedule</Text>
             <View style={{ width: 24 }} />
@@ -661,13 +661,13 @@ export default function PatientAppointments() {
               <View style={styles.rescheduleCurrentCard}>
                 <Text style={styles.rescheduleCurrentLabel}>Current Appointment</Text>
                 <View style={styles.rescheduleCurrentRow}>
-                  <Ionicons name="person" size={16} color={AppColors.textSecondary} />
+                  <MaterialCommunityIcons name="account" size={16} color={AppColors.textSecondary} />
                   <Text style={styles.rescheduleCurrentText}>
                     Dr. {rescheduleAppt.doctor?.full_name || rescheduleAppt.doctor_name || 'Doctor'}
                   </Text>
                 </View>
                 <View style={styles.rescheduleCurrentRow}>
-                  <Ionicons name="calendar" size={16} color={AppColors.textSecondary} />
+                  <MaterialCommunityIcons name="calendar" size={16} color={AppColors.textSecondary} />
                   <Text style={styles.rescheduleCurrentText}>
                     {formatDisplayDate(rescheduleAppt.appointment_date)} at {rescheduleAppt.appointment_time}
                   </Text>
@@ -725,8 +725,8 @@ export default function PatientAppointments() {
                           rescheduleSelectedSlot === slot && styles.slotChipActive,
                         ]}
                         onPress={() => setRescheduleSelectedSlot(slot)}>
-                        <Ionicons
-                          name="time-outline"
+                        <MaterialCommunityIcons
+                          name="clock-outline"
                           size={14}
                           color={rescheduleSelectedSlot === slot ? AppColors.white : AppColors.textSecondary}
                         />
@@ -745,7 +745,7 @@ export default function PatientAppointments() {
 
               {!loadingRescheduleSlots && rescheduleDate && rescheduleSlots.length === 0 && (
                 <View style={styles.noSlotsMsg}>
-                  <Ionicons name="information-circle-outline" size={18} color={AppColors.warning} />
+                  <MaterialCommunityIcons name="information-outline" size={18} color={AppColors.warning} />
                   <Text style={styles.noSlotsMsgText}>No available slots on this date. Try another date.</Text>
                 </View>
               )}
@@ -762,7 +762,7 @@ export default function PatientAppointments() {
                   <ActivityIndicator color={AppColors.white} />
                 ) : (
                   <>
-                    <Ionicons name="swap-horizontal" size={20} color={AppColors.white} />
+                    <MaterialCommunityIcons name="swap-horizontal" size={20} color={AppColors.white} />
                     <Text style={styles.confirmBookBtnText}>Confirm Reschedule</Text>
                   </>
                 )}

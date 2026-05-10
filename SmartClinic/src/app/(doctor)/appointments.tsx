@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -173,7 +173,7 @@ export default function DoctorAppointments() {
         }>
         {displayed.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="calendar-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="calendar-outline" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyTitle}>
               {tab === 'today'
                 ? 'No appointments today'
@@ -189,14 +189,14 @@ export default function DoctorAppointments() {
               <View key={apt.appointment_id} style={styles.card}>
                 <View style={styles.cardHeader}>
                   <View style={styles.cardIconBg}>
-                    <Ionicons name="person" size={20} color={AppColors.primary} />
+                    <MaterialCommunityIcons name="account" size={20} color={AppColors.primary} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.cardPatient}>
                       {apt.patient?.full_name || apt.patient_name || 'Patient'}
                     </Text>
                     <View style={styles.cardTimeRow}>
-                      <Ionicons name="calendar-outline" size={14} color={AppColors.textSecondary} />
+                      <MaterialCommunityIcons name="calendar-outline" size={14} color={AppColors.textSecondary} />
                       <Text style={styles.cardTime}>
                         {formatDisplayDate(apt.appointment_date)} at {apt.appointment_time}
                       </Text>
@@ -207,7 +207,7 @@ export default function DoctorAppointments() {
 
                 {apt.reason && (
                   <View style={styles.reasonRow}>
-                    <Ionicons name="chatbubble-outline" size={14} color={AppColors.textLight} />
+                    <MaterialCommunityIcons name="chat-outline" size={14} color={AppColors.textLight} />
                     <Text style={styles.reasonText}>{apt.reason}</Text>
                   </View>
                 )}
@@ -224,7 +224,7 @@ export default function DoctorAppointments() {
                           <ActivityIndicator size="small" color={AppColors.confirmed} />
                         ) : (
                           <>
-                            <Ionicons name="checkmark-circle-outline" size={16} color={AppColors.confirmed} />
+                            <MaterialCommunityIcons name="check-circle-outline" size={16} color={AppColors.confirmed} />
                             <Text style={styles.confirmActionText}>Confirm</Text>
                           </>
                         )}
@@ -239,7 +239,7 @@ export default function DoctorAppointments() {
                           <ActivityIndicator size="small" color={AppColors.white} />
                         ) : (
                           <>
-                            <Ionicons name="checkmark-done-outline" size={16} color={AppColors.white} />
+                            <MaterialCommunityIcons name="check-all" size={16} color={AppColors.white} />
                             <Text style={styles.completeActionText}>Complete</Text>
                           </>
                         )}
@@ -249,7 +249,7 @@ export default function DoctorAppointments() {
                       style={styles.cancelActionBtn}
                       onPress={() => handleCancelAppt(apt)}
                       disabled={isLoading}>
-                      <Ionicons name="close-circle-outline" size={16} color={AppColors.error} />
+                      <MaterialCommunityIcons name="close-circle-outline" size={16} color={AppColors.error} />
                       <Text style={styles.cancelActionText}>Cancel</Text>
                     </TouchableOpacity>
                   </View>

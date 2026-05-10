@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -108,7 +108,7 @@ export default function StaffPatients() {
       {/* Search */}
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
-          <Ionicons name="search-outline" size={18} color={AppColors.textLight} />
+          <MaterialCommunityIcons name="magnify" size={18} color={AppColors.textLight} />
           <TextInput
             style={styles.searchInput}
             placeholder="Search patients by name..."
@@ -120,7 +120,7 @@ export default function StaffPatients() {
           />
           {search.length > 0 && (
             <TouchableOpacity onPress={() => setSearch('')}>
-              <Ionicons name="close-circle" size={18} color={AppColors.textLight} />
+              <MaterialCommunityIcons name="close-circle" size={18} color={AppColors.textLight} />
             </TouchableOpacity>
           )}
         </View>
@@ -138,7 +138,7 @@ export default function StaffPatients() {
           </View>
         ) : filtered.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="people-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="account-group-outline" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyText}>
               {search ? 'No patients match your search' : 'No patients registered yet'}
             </Text>
@@ -163,8 +163,8 @@ export default function StaffPatients() {
                     <View style={styles.cardMeta}>
                       {patient.gender && (
                         <View style={styles.metaChip}>
-                          <Ionicons
-                            name={patient.gender === 'Male' ? 'male' : patient.gender === 'Female' ? 'female' : 'person'}
+                          <MaterialCommunityIcons
+                            name={patient.gender === 'Male' ? 'gender-male' : patient.gender === 'Female' ? 'gender-female' : 'person'}
                             size={12}
                             color={AppColors.textSecondary}
                           />
@@ -178,7 +178,7 @@ export default function StaffPatients() {
                       )}
                     </View>
                   </View>
-                  <Ionicons name="chevron-forward" size={18} color={AppColors.textLight} />
+                  <MaterialCommunityIcons name="chevron-right" size={18} color={AppColors.textLight} />
                 </View>
                 {patient.date_of_birth && (
                   <Text style={styles.cardDob}>
@@ -201,7 +201,7 @@ export default function StaffPatients() {
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>Patient Details</Text>
             <TouchableOpacity onPress={() => setSelectedPatient(null)}>
-              <Ionicons name="close" size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
             </TouchableOpacity>
           </View>
 
@@ -220,13 +220,13 @@ export default function StaffPatients() {
                 <View style={styles.infoDetails}>
                   {selectedPatient.gender && (
                     <View style={styles.infoChip}>
-                      <Ionicons name="person-outline" size={14} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="account-outline" size={14} color={AppColors.primary} />
                       <Text style={styles.infoChipText}>{selectedPatient.gender}</Text>
                     </View>
                   )}
                   {selectedPatient.date_of_birth && (
                     <View style={styles.infoChip}>
-                      <Ionicons name="calendar-outline" size={14} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="calendar-outline" size={14} color={AppColors.primary} />
                       <Text style={styles.infoChipText}>
                         {formatDate(selectedPatient.date_of_birth)}
                         {calculateAge(selectedPatient.date_of_birth) !== null &&
@@ -236,7 +236,7 @@ export default function StaffPatients() {
                   )}
                   {selectedPatient.address && (
                     <View style={styles.infoChip}>
-                      <Ionicons name="location-outline" size={14} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="map-marker-outline" size={14} color={AppColors.primary} />
                       <Text style={styles.infoChipText}>{selectedPatient.address}</Text>
                     </View>
                   )}
@@ -256,7 +256,7 @@ export default function StaffPatients() {
                 />
               ) : records.length === 0 ? (
                 <View style={styles.emptyRecords}>
-                  <Ionicons name="document-text-outline" size={36} color={AppColors.textLight} />
+                  <MaterialCommunityIcons name="file-document-outline" size={36} color={AppColors.textLight} />
                   <Text style={styles.emptyRecordsText}>No medical records found</Text>
                 </View>
               ) : (
@@ -268,7 +268,7 @@ export default function StaffPatients() {
                     activeOpacity={0.7}>
                     <View style={styles.recordRow}>
                       <View style={styles.recordIcon}>
-                        <Ionicons name="medkit" size={18} color={AppColors.primary} />
+                        <MaterialCommunityIcons name="medical-bag" size={18} color={AppColors.primary} />
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text style={styles.recordDiagnosis} numberOfLines={1}>
@@ -282,7 +282,7 @@ export default function StaffPatients() {
                         <Text style={styles.recordDate}>{formatDate(record.created_at)}</Text>
                       </View>
                       <View style={styles.rxBadge}>
-                        <Ionicons name="medical" size={12} color={AppColors.primary} />
+                        <MaterialCommunityIcons name="medical-bag" size={12} color={AppColors.primary} />
                         <Text style={styles.rxCount}>
                           {record.prescriptions?.length || 0}
                         </Text>
@@ -307,7 +307,7 @@ export default function StaffPatients() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Record Details</Text>
               <TouchableOpacity onPress={() => setSelectedRecord(null)}>
-                <Ionicons name="close" size={24} color={AppColors.text} />
+                <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
               </TouchableOpacity>
             </View>
 

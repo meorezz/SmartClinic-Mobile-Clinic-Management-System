@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -101,7 +101,7 @@ export default function PatientMedicalRecords() {
         {records.length === 0 ? (
           <View style={styles.emptyState}>
             <View style={styles.emptyIconBg}>
-              <Ionicons name="document-text-outline" size={48} color={AppColors.textLight} />
+              <MaterialCommunityIcons name="file-document-outline" size={48} color={AppColors.textLight} />
             </View>
             <Text style={styles.emptyTitle}>No Medical Records</Text>
             <Text style={styles.emptySubtext}>
@@ -118,7 +118,7 @@ export default function PatientMedicalRecords() {
               {/* Card Header */}
               <View style={styles.cardHeader}>
                 <View style={styles.cardIconBg}>
-                  <Ionicons name="document-text" size={20} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="file-document" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardDiagnosis} numberOfLines={1}>
@@ -126,15 +126,15 @@ export default function PatientMedicalRecords() {
                   </Text>
                   <Text style={styles.cardDate}>{formatDate(record.created_at)}</Text>
                 </View>
-                <Ionicons name="chevron-forward" size={20} color={AppColors.textLight} />
+                <MaterialCommunityIcons name="chevron-right" size={20} color={AppColors.textLight} />
               </View>
 
               {/* Symptoms Preview */}
               {record.symptoms && (
                 <View style={styles.previewRow}>
                   <View style={styles.previewTag}>
-                    <Ionicons
-                      name="fitness-outline"
+                    <MaterialCommunityIcons
+                      name="dumbbell"
                       size={14}
                       color={AppColors.warning}
                     />
@@ -150,8 +150,8 @@ export default function PatientMedicalRecords() {
               {record.treatment && (
                 <View style={styles.previewRow}>
                   <View style={styles.previewTag}>
-                    <Ionicons
-                      name="medical-outline"
+                    <MaterialCommunityIcons
+                      name="medical-bag"
                       size={14}
                       color={AppColors.success}
                     />
@@ -166,7 +166,7 @@ export default function PatientMedicalRecords() {
               {/* Prescriptions count */}
               {record.prescriptions && record.prescriptions.length > 0 && (
                 <View style={styles.prescriptionCountRow}>
-                  <Ionicons name="medkit" size={14} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="medical-bag" size={14} color={AppColors.primary} />
                   <Text style={styles.prescriptionCountText}>
                     {record.prescriptions.length} medication
                     {record.prescriptions.length > 1 ? 's' : ''} prescribed
@@ -191,7 +191,7 @@ export default function PatientMedicalRecords() {
                 setShowDetail(false);
                 setSelectedRecord(null);
               }}>
-              <Ionicons name="close" size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
             </TouchableOpacity>
           </View>
 
@@ -199,7 +199,7 @@ export default function PatientMedicalRecords() {
             <>
               {/* Date */}
               <View style={styles.detailDateRow}>
-                <Ionicons name="calendar-outline" size={16} color={AppColors.textSecondary} />
+                <MaterialCommunityIcons name="calendar-outline" size={16} color={AppColors.textSecondary} />
                 <Text style={styles.detailDateText}>
                   {formatDate(selectedRecord.created_at)}
                 </Text>
@@ -209,7 +209,7 @@ export default function PatientMedicalRecords() {
               <View style={styles.detailSection}>
                 <View style={styles.detailSectionHeader}>
                   <View style={[styles.detailIconBg, { backgroundColor: '#E0F2FE' }]}>
-                    <Ionicons name="search" size={18} color="#0369A1" />
+                    <MaterialCommunityIcons name="magnify" size={18} color="#0369A1" />
                   </View>
                   <Text style={styles.detailSectionTitle}>Diagnosis</Text>
                 </View>
@@ -223,7 +223,7 @@ export default function PatientMedicalRecords() {
                 <View style={styles.detailSection}>
                   <View style={styles.detailSectionHeader}>
                     <View style={[styles.detailIconBg, { backgroundColor: '#FEF3C7' }]}>
-                      <Ionicons name="fitness-outline" size={18} color="#B45309" />
+                      <MaterialCommunityIcons name="dumbbell" size={18} color="#B45309" />
                     </View>
                     <Text style={styles.detailSectionTitle}>Symptoms</Text>
                   </View>
@@ -238,7 +238,7 @@ export default function PatientMedicalRecords() {
                 <View style={styles.detailSection}>
                   <View style={styles.detailSectionHeader}>
                     <View style={[styles.detailIconBg, { backgroundColor: '#D1FAE5' }]}>
-                      <Ionicons name="medical-outline" size={18} color="#047857" />
+                      <MaterialCommunityIcons name="medical-bag" size={18} color="#047857" />
                     </View>
                     <Text style={styles.detailSectionTitle}>Treatment</Text>
                   </View>
@@ -253,7 +253,7 @@ export default function PatientMedicalRecords() {
                 <View style={styles.detailSection}>
                   <View style={styles.detailSectionHeader}>
                     <View style={[styles.detailIconBg, { backgroundColor: '#ECFEFF' }]}>
-                      <Ionicons name="medkit" size={18} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="medical-bag" size={18} color={AppColors.primary} />
                     </View>
                     <Text style={styles.detailSectionTitle}>Prescribed Medications</Text>
                   </View>
@@ -278,8 +278,8 @@ export default function PatientMedicalRecords() {
                       </View>
                       {rx.instructions && (
                         <View style={styles.rxInstructions}>
-                          <Ionicons
-                            name="information-circle-outline"
+                          <MaterialCommunityIcons
+                            name="information-outline"
                             size={14}
                             color={AppColors.primary}
                           />

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -20,10 +20,10 @@ import * as api from '@/services/api';
 import type { Billing } from '@/types';
 
 const paymentMethods = [
-  { id: 'DuitNow QR', label: 'DuitNow QR', icon: 'qr-code-outline' as const },
-  { id: 'Touch N Go', label: 'Touch N Go', icon: 'phone-portrait-outline' as const },
-  { id: 'Card', label: 'Card', icon: 'card-outline' as const },
-  { id: 'Cash', label: 'Cash', icon: 'cash-outline' as const },
+  { id: 'DuitNow QR', label: 'DuitNow QR', icon: 'qrcode' as const },
+  { id: 'Touch N Go', label: 'Touch N Go', icon: 'cellphone' as const },
+  { id: 'Card', label: 'Card', icon: 'credit-card-outline' as const },
+  { id: 'Cash', label: 'Cash', icon: 'cash' as const },
 ];
 
 /** Extract lines from the --- Fee Breakdown --- block in the description */
@@ -130,7 +130,7 @@ export default function PatientBilling() {
 
         {billings.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="receipt-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="receipt-outline" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyText}>No bills yet</Text>
           </View>
         ) : (
@@ -145,7 +145,7 @@ export default function PatientBilling() {
                     <View key={bill.billing_id} style={[styles.card, styles.cardReady]}>
                       <View style={styles.cardRow}>
                         <View style={[styles.cardIcon, { backgroundColor: '#FEF3C7' }]}>
-                          <Ionicons name="receipt-outline" size={20} color="#D97706" />
+                          <MaterialCommunityIcons name="receipt-outline" size={20} color="#D97706" />
                         </View>
                         <View style={{ flex: 1 }}>
                           <Text style={styles.cardAmount}>
@@ -169,7 +169,7 @@ export default function PatientBilling() {
                       <TouchableOpacity
                         style={styles.payBtn}
                         onPress={() => openPayModal(bill)}>
-                        <Ionicons name="wallet-outline" size={18} color={AppColors.white} />
+                        <MaterialCommunityIcons name="wallet-outline" size={18} color={AppColors.white} />
                         <Text style={styles.payBtnText}>Pay Now</Text>
                       </TouchableOpacity>
                     </View>
@@ -188,7 +188,7 @@ export default function PatientBilling() {
                   <View key={bill.billing_id} style={[styles.card, styles.cardPending]}>
                     <View style={styles.cardRow}>
                       <View style={[styles.cardIcon, { backgroundColor: AppColors.surface }]}>
-                        <Ionicons name="time-outline" size={20} color={AppColors.textSecondary} />
+                        <MaterialCommunityIcons name="clock-outline" size={20} color={AppColors.textSecondary} />
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text style={styles.cardPendingLabel}>Awaiting Staff Finalisation</Text>
@@ -197,7 +197,7 @@ export default function PatientBilling() {
                       <StatusBadge status="Unpaid" />
                     </View>
                     <View style={styles.pendingNotice}>
-                      <Ionicons name="information-circle-outline" size={16} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="information-outline" size={16} color={AppColors.primary} />
                       <Text style={styles.pendingNoticeText}>
                         Your bill is being prepared. You'll be notified once the total is ready.
                       </Text>
@@ -218,7 +218,7 @@ export default function PatientBilling() {
                     onPress={() => setReceipt(bill)}>
                     <View style={styles.cardRow}>
                       <View style={[styles.cardIcon, { backgroundColor: '#D1FAE5' }]}>
-                        <Ionicons name="checkmark-circle" size={20} color={AppColors.success} />
+                        <MaterialCommunityIcons name="check-circle" size={20} color={AppColors.success} />
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text style={styles.cardAmount}>
@@ -246,7 +246,7 @@ export default function PatientBilling() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Select Payment Method</Text>
               <TouchableOpacity onPress={() => { setPayModal(null); setSelectedMethod(''); }}>
-                <Ionicons name="close" size={24} color={AppColors.text} />
+                <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
               </TouchableOpacity>
             </View>
 
@@ -277,7 +277,7 @@ export default function PatientBilling() {
                   key={method.id}
                   style={[styles.methodCard, selectedMethod === method.id && styles.methodCardActive]}
                   onPress={() => setSelectedMethod(method.id)}>
-                  <Ionicons
+                  <MaterialCommunityIcons
                     name={method.icon}
                     size={28}
                     color={selectedMethod === method.id ? AppColors.white : AppColors.primary}
@@ -297,7 +297,7 @@ export default function PatientBilling() {
                 <ActivityIndicator color={AppColors.white} />
               ) : (
                 <>
-                  <Ionicons name="checkmark-circle-outline" size={20} color={AppColors.white} />
+                  <MaterialCommunityIcons name="check-circle-outline" size={20} color={AppColors.white} />
                   <Text style={styles.confirmPayBtnText}>Confirm Payment</Text>
                 </>
               )}
@@ -312,7 +312,7 @@ export default function PatientBilling() {
           <View style={[styles.receiptContent, { paddingBottom: insets.bottom + 20 }]}>
             <View style={styles.receiptHeader}>
               <View style={styles.receiptCheckmark}>
-                <Ionicons name="checkmark" size={32} color={AppColors.white} />
+                <MaterialCommunityIcons name="check" size={32} color={AppColors.white} />
               </View>
               <Text style={styles.receiptTitle}>Payment Successful</Text>
               <Text style={styles.receiptSubtitle}>Thank you for your payment</Text>

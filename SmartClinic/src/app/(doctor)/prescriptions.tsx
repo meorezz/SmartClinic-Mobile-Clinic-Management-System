@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -118,7 +118,7 @@ export default function DoctorPrescriptions() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={AppColors.primary} />}>
         {appointments.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="medkit-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="medical-bag" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyTitle}>No Completed Consultations</Text>
             <Text style={styles.emptySubtext}>
               Complete a consultation first to create prescriptions.
@@ -129,7 +129,7 @@ export default function DoctorPrescriptions() {
             <View key={apt.appointment_id} style={styles.card}>
               <View style={styles.cardRow}>
                 <View style={styles.cardIcon}>
-                  <Ionicons name="person" size={20} color={AppColors.primary} />
+                  <MaterialCommunityIcons name="account" size={20} color={AppColors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardPatient}>
@@ -143,7 +143,7 @@ export default function DoctorPrescriptions() {
               <TouchableOpacity
                 style={styles.createBtn}
                 onPress={() => openCreateForPatient(apt.patient_id)}>
-                <Ionicons name="add-circle-outline" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="plus-circle-outline" size={18} color={AppColors.white} />
                 <Text style={styles.createBtnText}>Create Prescription</Text>
               </TouchableOpacity>
             </View>
@@ -160,7 +160,7 @@ export default function DoctorPrescriptions() {
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>New Prescription</Text>
             <TouchableOpacity onPress={() => { setShowCreate(false); resetForm(); }}>
-              <Ionicons name="close" size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
             </TouchableOpacity>
           </View>
 

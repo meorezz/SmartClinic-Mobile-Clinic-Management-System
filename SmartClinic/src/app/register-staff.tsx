@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -141,12 +141,12 @@ export default function RegisterStaffScreen() {
         contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
         keyboardShouldPersistTaps="handled">
         <TouchableOpacity style={styles.backBtn} onPress={goBack} activeOpacity={0.7}>
-          <Ionicons name="arrow-back" size={24} color={AppColors.text} />
+          <MaterialCommunityIcons name="arrow-left" size={24} color={AppColors.text} />
         </TouchableOpacity>
 
         <View style={styles.header}>
           <View style={styles.roleChip}>
-            <Ionicons name="people" size={14} color={AppColors.primary} />
+            <MaterialCommunityIcons name="account-group" size={14} color={AppColors.primary} />
             <Text style={styles.roleChipText}>Staff Registration</Text>
           </View>
           <Text style={styles.title}>
@@ -167,7 +167,7 @@ export default function RegisterStaffScreen() {
             <View key={s} style={styles.stepItemRow}>
               <View style={[styles.stepDot, s <= step && styles.stepDotActive]}>
                 {s < step ? (
-                  <Ionicons name="checkmark" size={12} color={AppColors.white} />
+                  <MaterialCommunityIcons name="check" size={12} color={AppColors.white} />
                 ) : (
                   <Text style={[styles.stepDotText, s <= step && styles.stepDotTextActive]}>
                     {s}
@@ -190,14 +190,14 @@ export default function RegisterStaffScreen() {
             <>
               <InputField
                 label="Full Name *"
-                icon="person-outline"
+                icon="account-outline"
                 placeholder="Enter your full name"
                 value={form.full_name}
                 onChangeText={(v) => updateField('full_name', v)}
               />
               <InputField
                 label="Username *"
-                icon="at-outline"
+                icon="at"
                 placeholder="Choose a username"
                 value={form.username}
                 onChangeText={(v) => updateField('username', v)}
@@ -205,7 +205,7 @@ export default function RegisterStaffScreen() {
               />
               <InputField
                 label="Email *"
-                icon="mail-outline"
+                icon="email-outline"
                 placeholder="staff@clinic.com"
                 value={form.email}
                 onChangeText={(v) => updateField('email', v)}
@@ -214,7 +214,7 @@ export default function RegisterStaffScreen() {
               />
               <InputField
                 label="Phone Number *"
-                icon="call-outline"
+                icon="phone-outline"
                 placeholder="e.g., 0123456789"
                 value={form.phone_number}
                 onChangeText={(v) => updateField('phone_number', v)}
@@ -223,7 +223,7 @@ export default function RegisterStaffScreen() {
 
               <TouchableOpacity style={styles.nextBtn} onPress={goNext}>
                 <Text style={styles.nextBtnText}>Continue</Text>
-                <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
               </TouchableOpacity>
             </>
           )}
@@ -250,7 +250,7 @@ export default function RegisterStaffScreen() {
                         {pos}
                       </Text>
                       {form.position === pos && (
-                        <Ionicons name="checkmark" size={14} color={AppColors.white} />
+                        <MaterialCommunityIcons name="check" size={14} color={AppColors.white} />
                       )}
                     </TouchableOpacity>
                   ))}
@@ -278,7 +278,7 @@ export default function RegisterStaffScreen() {
                         {dept}
                       </Text>
                       {form.department === dept && (
-                        <Ionicons name="checkmark" size={14} color={AppColors.white} />
+                        <MaterialCommunityIcons name="check" size={14} color={AppColors.white} />
                       )}
                     </TouchableOpacity>
                   ))}
@@ -287,7 +287,7 @@ export default function RegisterStaffScreen() {
 
               <TouchableOpacity style={styles.nextBtn} onPress={goNext}>
                 <Text style={styles.nextBtnText}>Continue</Text>
-                <Ionicons name="arrow-forward" size={18} color={AppColors.white} />
+                <MaterialCommunityIcons name="arrow-right" size={18} color={AppColors.white} />
               </TouchableOpacity>
             </>
           )}
@@ -319,14 +319,14 @@ export default function RegisterStaffScreen() {
 
               <InputField
                 label="Password *"
-                icon="lock-closed-outline"
+                icon="lock-outline"
                 placeholder="Min 6 characters"
                 value={form.password}
                 onChangeText={(v) => updateField('password', v)}
                 secureTextEntry={!showPassword}
                 rightIcon={
                   <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                    <Ionicons
+                    <MaterialCommunityIcons
                       name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                       size={20}
                       color={AppColors.textLight}
@@ -336,7 +336,7 @@ export default function RegisterStaffScreen() {
               />
               <InputField
                 label="Confirm Password *"
-                icon="lock-closed-outline"
+                icon="lock-outline"
                 placeholder="Re-enter password"
                 value={form.confirmPassword}
                 onChangeText={(v) => updateField('confirmPassword', v)}
@@ -352,7 +352,7 @@ export default function RegisterStaffScreen() {
                   <ActivityIndicator color={AppColors.white} />
                 ) : (
                   <>
-                    <Ionicons name="checkmark-circle" size={20} color={AppColors.white} />
+                    <MaterialCommunityIcons name="check-circle" size={20} color={AppColors.white} />
                     <Text style={styles.registerBtnText}>Create Staff Account</Text>
                   </>
                 )}
@@ -384,7 +384,7 @@ function InputField({
   rightIcon,
 }: {
   label: string;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
   placeholder: string;
   value: string;
   onChangeText: (v: string) => void;
@@ -397,7 +397,7 @@ function InputField({
     <View style={styles.inputGroup}>
       <Text style={styles.label}>{label}</Text>
       <View style={styles.inputContainer}>
-        <Ionicons name={icon} size={20} color={AppColors.textLight} />
+        <MaterialCommunityIcons name={icon} size={20} color={AppColors.textLight} />
         <TextInput
           style={styles.input}
           placeholder={placeholder}

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { AppColors } from '@/constants/colors';
@@ -21,7 +21,7 @@ export function ScreenHeader({ title, subtitle, onBack, rightAction }: ScreenHea
       <View style={styles.row}>
         {onBack ? (
           <TouchableOpacity style={styles.backBtn} onPress={onBack} activeOpacity={0.7}>
-            <Ionicons name="chevron-back" size={22} color={AppColors.primary} />
+            <MaterialCommunityIcons name="chevron-left" size={22} color={AppColors.primary} />
           </TouchableOpacity>
         ) : (
           <View style={{ width: 44 }} />

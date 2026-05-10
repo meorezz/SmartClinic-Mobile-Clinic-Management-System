@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import {
   View,
@@ -139,7 +139,7 @@ export default function DoctorPatients() {
       {/* Search */}
       <View style={styles.searchRow}>
         <View style={styles.searchInput}>
-          <Ionicons name="search" size={18} color={AppColors.textLight} />
+          <MaterialCommunityIcons name="magnify" size={18} color={AppColors.textLight} />
           <TextInput
             style={styles.searchField}
             placeholder="Search patients..."
@@ -149,7 +149,7 @@ export default function DoctorPatients() {
           />
           {search.length > 0 && (
             <TouchableOpacity onPress={() => setSearch('')}>
-              <Ionicons name="close-circle" size={18} color={AppColors.textLight} />
+              <MaterialCommunityIcons name="close-circle" size={18} color={AppColors.textLight} />
             </TouchableOpacity>
           )}
         </View>
@@ -162,7 +162,7 @@ export default function DoctorPatients() {
         }>
         {filteredPatients.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="people-outline" size={48} color={AppColors.textLight} />
+            <MaterialCommunityIcons name="account-group-outline" size={48} color={AppColors.textLight} />
             <Text style={styles.emptyTitle}>
               {search ? 'No patients found' : 'No patients yet'}
             </Text>
@@ -180,7 +180,7 @@ export default function DoctorPatients() {
               activeOpacity={0.7}
               onPress={() => openPatientDetail(p)}>
               <View style={styles.patientAvatar}>
-                <Ionicons name="person" size={22} color={AppColors.primary} />
+                <MaterialCommunityIcons name="account" size={22} color={AppColors.primary} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.patientName}>{p.full_name}</Text>
@@ -194,7 +194,7 @@ export default function DoctorPatients() {
                   </Text>
                 </View>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={AppColors.textLight} />
+              <MaterialCommunityIcons name="chevron-right" size={20} color={AppColors.textLight} />
             </TouchableOpacity>
           ))
         )}
@@ -205,7 +205,7 @@ export default function DoctorPatients() {
         <View style={[styles.modalContainer, { paddingTop: insets.top + 10 }]}>
           <View style={styles.modalHeader}>
             <TouchableOpacity onPress={() => setShowDetail(false)}>
-              <Ionicons name="close" size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name="close" size={24} color={AppColors.text} />
             </TouchableOpacity>
             <Text style={styles.modalTitle}>Patient Records</Text>
             <View style={{ width: 24 }} />
@@ -214,7 +214,7 @@ export default function DoctorPatients() {
           {selectedPatient && (
             <View style={styles.patientBanner}>
               <View style={styles.bannerAvatar}>
-                <Ionicons name="person" size={24} color={AppColors.primary} />
+                <MaterialCommunityIcons name="account" size={24} color={AppColors.primary} />
               </View>
               <View>
                 <Text style={styles.bannerName}>{selectedPatient.full_name}</Text>
@@ -233,7 +233,7 @@ export default function DoctorPatients() {
               </View>
             ) : patientRecords.length === 0 ? (
               <View style={styles.emptyState}>
-                <Ionicons name="document-text-outline" size={40} color={AppColors.textLight} />
+                <MaterialCommunityIcons name="file-document-outline" size={40} color={AppColors.textLight} />
                 <Text style={styles.emptyTitle}>No Medical Records</Text>
                 <Text style={styles.emptySubtext}>
                   No consultation records found for this patient.
@@ -248,7 +248,7 @@ export default function DoctorPatients() {
                   onPress={() => openRecordDetail(record)}>
                   <View style={styles.recordHeader}>
                     <View style={styles.recordIconBg}>
-                      <Ionicons name="document-text" size={18} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="file-document" size={18} color={AppColors.primary} />
                     </View>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.recordDiagnosis} numberOfLines={1}>
@@ -256,7 +256,7 @@ export default function DoctorPatients() {
                       </Text>
                       <Text style={styles.recordDate}>{formatDate(record.created_at)}</Text>
                     </View>
-                    <Ionicons name="chevron-forward" size={18} color={AppColors.textLight} />
+                    <MaterialCommunityIcons name="chevron-right" size={18} color={AppColors.textLight} />
                   </View>
                   {record.symptoms && (
                     <Text style={styles.recordPreview} numberOfLines={2}>
@@ -265,7 +265,7 @@ export default function DoctorPatients() {
                   )}
                   {record.prescriptions && record.prescriptions.length > 0 && (
                     <View style={styles.recordRxCount}>
-                      <Ionicons name="medkit" size={12} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="medical-bag" size={12} color={AppColors.primary} />
                       <Text style={styles.recordRxCountText}>
                         {record.prescriptions.length} medication{record.prescriptions.length > 1 ? 's' : ''}
                       </Text>
@@ -285,7 +285,7 @@ export default function DoctorPatients() {
           contentContainerStyle={{ paddingBottom: 40, paddingHorizontal: 20 }}>
           <View style={[styles.modalHeader, { paddingHorizontal: 0 }]}>
             <TouchableOpacity onPress={() => setShowRecordDetail(false)}>
-              <Ionicons name="arrow-back" size={24} color={AppColors.text} />
+              <MaterialCommunityIcons name="arrow-left" size={24} color={AppColors.text} />
             </TouchableOpacity>
             <Text style={styles.modalTitle}>Record Details</Text>
             <View style={{ width: 24 }} />
@@ -298,7 +298,7 @@ export default function DoctorPatients() {
               <View style={styles.detailSection}>
                 <View style={styles.detailSectionHeader}>
                   <View style={[styles.detailIconBg, { backgroundColor: '#E0F2FE' }]}>
-                    <Ionicons name="search" size={18} color="#0369A1" />
+                    <MaterialCommunityIcons name="magnify" size={18} color="#0369A1" />
                   </View>
                   <Text style={styles.detailSectionTitle}>Diagnosis</Text>
                 </View>
@@ -311,7 +311,7 @@ export default function DoctorPatients() {
                 <View style={styles.detailSection}>
                   <View style={styles.detailSectionHeader}>
                     <View style={[styles.detailIconBg, { backgroundColor: '#FEF3C7' }]}>
-                      <Ionicons name="fitness-outline" size={18} color="#B45309" />
+                      <MaterialCommunityIcons name="dumbbell" size={18} color="#B45309" />
                     </View>
                     <Text style={styles.detailSectionTitle}>Symptoms</Text>
                   </View>
@@ -325,7 +325,7 @@ export default function DoctorPatients() {
                 <View style={styles.detailSection}>
                   <View style={styles.detailSectionHeader}>
                     <View style={[styles.detailIconBg, { backgroundColor: '#D1FAE5' }]}>
-                      <Ionicons name="medical-outline" size={18} color="#047857" />
+                      <MaterialCommunityIcons name="medical-bag" size={18} color="#047857" />
                     </View>
                     <Text style={styles.detailSectionTitle}>Treatment</Text>
                   </View>
@@ -339,7 +339,7 @@ export default function DoctorPatients() {
                 <View style={styles.detailSection}>
                   <View style={styles.detailSectionHeader}>
                     <View style={[styles.detailIconBg, { backgroundColor: '#ECFEFF' }]}>
-                      <Ionicons name="medkit" size={18} color={AppColors.primary} />
+                      <MaterialCommunityIcons name="medical-bag" size={18} color={AppColors.primary} />
                     </View>
                     <Text style={styles.detailSectionTitle}>Prescriptions</Text>
                   </View>
@@ -364,7 +364,7 @@ export default function DoctorPatients() {
                       </View>
                       {rx.instructions && (
                         <View style={styles.rxInstructions}>
-                          <Ionicons name="information-circle-outline" size={14} color={AppColors.primary} />
+                          <MaterialCommunityIcons name="information-outline" size={14} color={AppColors.primary} />
                           <Text style={styles.rxInstructionsText}>{rx.instructions}</Text>
                         </View>
                       )}

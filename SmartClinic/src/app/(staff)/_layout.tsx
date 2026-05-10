@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { AppColors } from '@/constants/colors';
@@ -38,19 +38,19 @@ export default function StaffLayout() {
             tabBarItemStyle: { paddingVertical: 4 },
           }}>
           <Tabs.Screen name="index" options={{ title: 'Dashboard',
-            tabBarIcon: ({ color, size }) => <Ionicons name="grid-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="view-grid-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="appointments" options={{ title: 'Appointments',
-            tabBarIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="calendar-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="patients" options={{ title: 'Patients',
-            tabBarIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="account-group-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="chat" options={{ title: 'Balmond',
-            tabBarIcon: ({ color, size }) => <Ionicons name="briefcase" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="briefcase" size={size} color={color} /> }} />
           <Tabs.Screen name="billing" options={{ title: 'Billing',
-            tabBarIcon: ({ color, size }) => <Ionicons name="card-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="credit-card-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="reports" options={{ title: 'Reports',
-            tabBarIcon: ({ color, size }) => <Ionicons name="bar-chart-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="chart-bar" size={size} color={color} /> }} />
           <Tabs.Screen name="profile" options={{ title: 'Profile',
-            tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} /> }} />
+            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="account-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="notifications" options={{ href: null, headerShown: false }} />
         </Tabs>
       </StaffChatProvider>

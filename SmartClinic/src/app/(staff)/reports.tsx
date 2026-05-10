@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { CalendarPicker } from '@/components/CalendarPicker';
 import React, { useState } from 'react';
 import {
@@ -28,10 +28,10 @@ export default function StaffReports() {
   const [revenueReport, setRevenueReport] = useState<RevenueReport | null>(null);
   const [visitsReport, setVisitsReport] = useState<PatientVisitsReport | null>(null);
 
-  const reportTypes: { type: ReportType; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  const reportTypes: { type: ReportType; label: string; icon: keyof typeof MaterialCommunityIcons.glyphMap }[] = [
     { type: 'appointment', label: 'Appointment\nSummary', icon: 'calendar-outline' },
-    { type: 'revenue', label: 'Revenue\nReport', icon: 'cash-outline' },
-    { type: 'visits', label: 'Patient\nVisits', icon: 'people-outline' },
+    { type: 'revenue', label: 'Revenue\nReport', icon: 'cash' },
+    { type: 'visits', label: 'Patient\nVisits', icon: 'account-group-outline' },
   ];
 
   const handleGenerate = async () => {
@@ -79,7 +79,7 @@ export default function StaffReports() {
               key={rt.type}
               style={[styles.typeCard, selectedType === rt.type && styles.typeCardActive]}
               onPress={() => setSelectedType(rt.type)}>
-              <Ionicons
+              <MaterialCommunityIcons
                 name={rt.icon}
                 size={22}
                 color={selectedType === rt.type ? AppColors.white : AppColors.primary}
@@ -122,7 +122,7 @@ export default function StaffReports() {
             <ActivityIndicator color={AppColors.white} />
           ) : (
             <>
-              <Ionicons name="document-text-outline" size={20} color={AppColors.white} />
+              <MaterialCommunityIcons name="file-document-outline" size={20} color={AppColors.white} />
               <Text style={styles.generateBtnText}>Generate Report</Text>
             </>
           )}

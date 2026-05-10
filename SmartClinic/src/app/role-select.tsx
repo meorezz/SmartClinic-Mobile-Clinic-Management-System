@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+﻿import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
@@ -9,7 +9,7 @@ import type { UserRole } from '@/types';
 
 const roles: {
   role: UserRole;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
   label: string;
   description: string;
   bg: string;
@@ -17,7 +17,7 @@ const roles: {
 }[] = [
   {
     role: 'Patient',
-    icon: 'person-outline',
+    icon: 'account-outline',
     label: 'Patient',
     description: 'Book appointments, view prescriptions & make payments',
     bg: '#E6E3FA',
@@ -25,7 +25,7 @@ const roles: {
   },
   {
     role: 'Doctor',
-    icon: 'medkit-outline',
+    icon: 'medical-bag',
     label: 'Doctor',
     description:
       'Manage consultations, access patient medical histories, record consultation notes & manage prescriptions',
@@ -34,7 +34,7 @@ const roles: {
   },
   {
     role: 'Staff',
-    icon: 'people-outline',
+    icon: 'account-group-outline',
     label: 'Clinic Staff',
     description: 'Manage patient registration, appointments, billing, & generating reports.',
     bg: '#FFF4DC',
@@ -58,7 +58,7 @@ export default function RoleSelectScreen() {
       contentContainerStyle={{ paddingBottom: insets.bottom + 20 }}>
       <View style={styles.topBar}>
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()} activeOpacity={0.7}>
-          <Ionicons name="chevron-back" size={22} color={AppColors.primary} />
+          <MaterialCommunityIcons name="chevron-left" size={22} color={AppColors.primary} />
         </TouchableOpacity>
       </View>
 
@@ -78,7 +78,7 @@ export default function RoleSelectScreen() {
             onPress={() => handleRoleSelect(item.role)}
             activeOpacity={0.85}>
             <View style={[styles.roleIconContainer, { backgroundColor: item.bg }]}>
-              <Ionicons name={item.icon} size={28} color={item.color} />
+              <MaterialCommunityIcons name={item.icon} size={28} color={item.color} />
             </View>
             <View style={styles.roleInfo}>
               <Text style={styles.roleLabel}>{item.label}</Text>
@@ -87,7 +87,7 @@ export default function RoleSelectScreen() {
               </Text>
             </View>
             <View style={styles.chevronWrap}>
-              <Ionicons name="chevron-forward" size={18} color={AppColors.primary} />
+              <MaterialCommunityIcons name="chevron-right" size={18} color={AppColors.primary} />
             </View>
           </TouchableOpacity>
         ))}
