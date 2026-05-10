@@ -4,23 +4,23 @@
     "slug": "SmartClinic",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/SmartClinic.jpg",
+    "icon": "./assets/images/SmartClinic-1.png",
     "scheme": "smartclinic",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/SmartClinic.jpg"
+      "icon": "./assets/images/SmartClinic-1.png"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/SmartClinic.jpg"
+        "foregroundImage": "./assets/images/SmartClinic-1.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.meorez969.SmartClinic"
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/SmartClinic.jpg"
+      "favicon": "./assets/images/SmartClinic-1.png"
     },
     "plugins": [
       "expo-router",
@@ -28,7 +28,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
-          "image": "./assets/SmartClinic.jpg",
+          "image": "./assets/images/SmartClinic-1.png",
           "imageWidth": 200
         }
       ],
