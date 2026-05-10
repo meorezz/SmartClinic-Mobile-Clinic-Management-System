@@ -13,6 +13,8 @@ load_dotenv()
 DB_SERVER = os.getenv("DB_SERVER", "DESKTOP-TMC0KEH")
 DB_NAME = os.getenv("DB_NAME", "SmartClinicDB")
 DB_DRIVER = os.getenv("DB_DRIVER", "ODBC Driver 17 for SQL Server")
+DB_USERNAME = os.getenv("DB_USERNAME", "sa")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 
 
 def create_database():
@@ -21,7 +23,8 @@ def create_database():
         f"DRIVER={{{DB_DRIVER}}};"
         f"SERVER={DB_SERVER};"
         f"DATABASE=master;"
-        f"Trusted_Connection=yes;"
+        f"UID={DB_USERNAME};"
+        f"PWD={DB_PASSWORD};"
         f"TrustServerCertificate=yes;"
     )
     try:
@@ -63,7 +66,7 @@ if __name__ == "__main__":
     print(f"Server: {DB_SERVER}")
     print(f"Database: {DB_NAME}")
     print(f"Driver: {DB_DRIVER}")
-    print(f"Auth: Windows Authentication (Trusted Connection)")
+    print(f"Auth: SQL Server Authentication (User: {DB_USERNAME})")
     print("=" * 50)
 
     create_database()

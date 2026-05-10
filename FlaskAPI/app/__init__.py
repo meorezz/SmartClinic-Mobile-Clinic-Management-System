@@ -56,16 +56,19 @@ def _auto_migrate(app):
 def create_app():
     app = Flask(__name__)
 
-    # Database configuration for MSSQL (Windows Authentication)
+    # Database configuration for MSSQL (SQL Server Authentication)
     db_server = os.getenv("DB_SERVER", "DESKTOP-TMC0KEH")
     db_name = os.getenv("DB_NAME", "SmartClinicDB")
     db_driver = os.getenv("DB_DRIVER", "ODBC Driver 17 for SQL Server")
+    db_username = os.getenv("DB_USERNAME", "sa")
+    db_password = os.getenv("DB_PASSWORD", "")
 
     params = urllib.parse.quote_plus(
         f"DRIVER={{{db_driver}}};"
         f"SERVER={db_server};"
         f"DATABASE={db_name};"
-        f"Trusted_Connection=yes;"
+        f"UID={db_username};"
+        f"PWD={db_password};"
         f"TrustServerCertificate=yes;"
     )
     app.config["SQLALCHEMY_DATABASE_URI"] = f"mssql+pyodbc:///?odbc_connect={params}"
