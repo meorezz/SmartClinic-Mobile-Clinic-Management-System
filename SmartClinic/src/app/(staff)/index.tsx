@@ -118,9 +118,6 @@ export default function StaffDashboard() {
               <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
             </TouchableOpacity>
           </View>
-          <View style={styles.bannerBadge}>
-            <Ionicons name="briefcase" size={36} color={AppColors.secondary} />
-          </View>
         </View>
       </View>
 

@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   RefreshControl,
   TextInput,
+  Image,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppColors } from '@/constants/colors';
@@ -124,9 +125,11 @@ export default function PatientDashboard() {
               <Ionicons name="arrow-forward" size={14} color={AppColors.primaryDark} />
             </TouchableOpacity>
           </View>
-          <View style={styles.bannerBadge}>
-            <Ionicons name="medkit" size={36} color={AppColors.secondary} />
-          </View>
+          <Image
+            source={require('../../../assets/images/patient_experience.png')}
+            style={styles.bannerImage}
+            resizeMode="contain"
+          />
         </View>
       </View>
 
@@ -290,6 +293,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,203,69,0.10)',
   },
   bannerContent: { flex: 1, gap: 8 },
+  bannerImage: {
+    width: 250, height: 180,
+    position: 'absolute', right: -20, bottom: -10,
+  },
   bannerKicker: {
     fontSize: 11,
     fontWeight: '700',
