@@ -1,22 +1,7 @@
-import { Platform } from 'react-native';
+// Azure App Service backend — works on all platforms (emulator, physical device, web)
+const AZURE_API_URL = 'https://smartclinic-api-fyp.azurewebsites.net/api';
 
-// ─── HOW TO SET THE CORRECT IP ────────────────────────────────────────────────
-// Android EMULATOR  → leave PHYSICAL_DEVICE_IP as null  (10.0.2.2 is used)
-// Android PHYSICAL  → set PHYSICAL_DEVICE_IP to your PC's local IP, e.g.:
-//                     const PHYSICAL_DEVICE_IP = '192.168.1.5';
-// Find your PC IP:  run  ipconfig  (Windows) or  ifconfig  (Mac/Linux)
-// ─────────────────────────────────────────────────────────────────────────────
-const PHYSICAL_DEVICE_IP: string | null = null; // ← change this for physical device
-
-const getBaseUrl = () => {
-  if (Platform.OS === 'android') {
-    const host = PHYSICAL_DEVICE_IP ?? '10.0.2.2';
-    return `http://${host}:5000/api`;
-  }
-  return 'http://localhost:5000/api';
-};
-
-export const API_BASE_URL = getBaseUrl();
+export const API_BASE_URL = AZURE_API_URL;
 
 export const API_ENDPOINTS = {
   // Auth

@@ -4,31 +4,23 @@ Initialize the SmartClinicDB database and create all tables.
 Run this script once to set up the database:
     python init_db.py
 """
-import pyodbc
+import pymssql
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
-DB_SERVER = os.getenv("DB_SERVER", "DESKTOP-TMC0KEH")
+DB_SERVER = os.getenv("DB_SERVER", "localhost")
 DB_NAME = os.getenv("DB_NAME", "SmartClinicDB")
-DB_DRIVER = os.getenv("DB_DRIVER", "ODBC Driver 17 for SQL Server")
 DB_USERNAME = os.getenv("DB_USERNAME", "sa")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 
 
 def create_database():
     """Create the SmartClinicDB database if it doesn't exist."""
-    conn_str = (
-        f"DRIVER={{{DB_DRIVER}}};"
-        f"SERVER={DB_SERVER};"
-        f"DATABASE=master;"
-        f"UID={DB_USERNAME};"
-        f"PWD={DB_PASSWORD};"
-        f"TrustServerCertificate=yes;"
-    )
     try:
-        conn = pyodbc.connect(conn_str, autocommit=True)
+        conn = pymssql.connect(server=DB_SERVER, user=DB_USERNAME, password=DB_PASSWORD, database="master")
+        conn.autocommit(True)
         cursor = conn.cursor()
 
         # Check if database exists
@@ -65,7 +57,6 @@ if __name__ == "__main__":
     print("=" * 50)
     print(f"Server: {DB_SERVER}")
     print(f"Database: {DB_NAME}")
-    print(f"Driver: {DB_DRIVER}")
     print(f"Auth: SQL Server Authentication (User: {DB_USERNAME})")
     print("=" * 50)
 

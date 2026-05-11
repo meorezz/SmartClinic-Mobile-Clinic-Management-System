@@ -56,22 +56,15 @@ def _auto_migrate(app):
 def create_app():
     app = Flask(__name__)
 
-    # Database configuration for MSSQL (SQL Server Authentication)
-    db_server = os.getenv("DB_SERVER", "DESKTOP-TMC0KEH")
+    # Database configuration for MSSQL (pymssql - no ODBC driver needed)
+    db_server = os.getenv("DB_SERVER", "localhost")
     db_name = os.getenv("DB_NAME", "SmartClinicDB")
-    db_driver = os.getenv("DB_DRIVER", "ODBC Driver 17 for SQL Server")
     db_username = os.getenv("DB_USERNAME", "sa")
-    db_password = os.getenv("DB_PASSWORD", "")
+    db_password = urllib.parse.quote_plus(os.getenv("DB_PASSWORD", ""))
 
-    params = urllib.parse.quote_plus(
-        f"DRIVER={{{db_driver}}};"
-        f"SERVER={db_server};"
-        f"DATABASE={db_name};"
-        f"UID={db_username};"
-        f"PWD={db_password};"
-        f"TrustServerCertificate=yes;"
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        f"mssql+pymssql://{db_username}:{db_password}@{db_server}/{db_name}"
     )
-    app.config["SQLALCHEMY_DATABASE_URI"] = f"mssql+pyodbc:///?odbc_connect={params}"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     # JWT configuration
@@ -115,8 +108,9 @@ def create_app():
     # Ensure all models are imported so Flask-Migrate picks them up
     from app.models import notification  # noqa: F401
 
-    # ── Auto-migrate: add any missing columns to existing tables ──────────────
-    _auto_migrate(app)
+    # ── Auto-migrate: run in background so it doesn't block worker startup ────
+    import threading
+    threading.Thread(target=_auto_migrate, args=(app,), daemon=True).start()
 
     # ── Global JSON error handlers ─────────────────────────────────────────
     # Ensures ALL errors (404, 405, 500, unhandled exceptions) return JSON

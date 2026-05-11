@@ -13,7 +13,11 @@
       "Bash(npx expo:*)",
       "Bash(npm uninstall:*)",
       "Bash(dir /s \"C:\\\\Users\\\\USER\\\\Documents\\\\GitHub\\\\SmartClinic-Mobile-Clinic-Management-System\")",
-      "Bash(findstr /i \"chat\\\\|bot\\\\|api\")"
+      "Bash(findstr /i \"chat\\\\|bot\\\\|api\")",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\USER\\\\AppData\\\\Local\\\\Temp\\\\smartclinic-logs\" -Recurse -File | ForEach-Object { $_.FullName })",
+      "PowerShell(pip install pymssql --quiet 2>&1)",
+      "mcp__Claude_in_Chrome__navigate",
+      "Bash(ls -la /tmp/sc-logs3/ 2>/dev/null || echo \"not found\" *)"
     ]
   }
 }
