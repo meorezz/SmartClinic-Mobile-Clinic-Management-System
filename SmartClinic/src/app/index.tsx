@@ -41,8 +41,12 @@ export default function WelcomeScreen() {
     <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
       <View style={styles.topSection}>
         <View style={styles.logoContainer}>
-          <View style={styles.logoCircle}>
-            <Text style={styles.logoIcon}>+</Text>
+          <View style={styles.logoImageWrapper}>
+            <Image
+              source={require('../../assets/images/SmartClinic-1.png')}
+              style={styles.logoImage}
+              resizeMode="cover"
+            />
           </View>
         </View>
         <Text style={styles.appName}>SmartClinic</Text>
@@ -75,23 +79,15 @@ const styles = StyleSheet.create({
   logoContainer: {
     marginBottom: 20,
   },
-  logoCircle: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: AppColors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: AppColors.shadow,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
+  logoImageWrapper: {
+    width: 120,
+    height: 120,
+    borderRadius: 28,
+    overflow: 'hidden',
   },
-  logoIcon: {
-    fontSize: 48,
-    fontWeight: '700',
-    color: AppColors.white,
+  logoImage: {
+    width: 120,
+    height: 120,
   },
   appName: {
     fontSize: 36,
