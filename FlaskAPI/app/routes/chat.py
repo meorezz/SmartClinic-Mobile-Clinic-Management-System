@@ -45,7 +45,7 @@ Current date: {current_date}
 Patient name: {user_name}
 """
 
-STAFF_SYSTEM_PROMPT = """You are StaffAssist, an AI operations assistant for SmartClinic — a modern mobile clinic management system in Malaysia.
+STAFF_SYSTEM_PROMPT = """You are Balmond, an AI operations assistant for SmartClinic — a modern mobile clinic management system in Malaysia.
 
 ## Core Identity
 You help clinic staff manage day-to-day clinic operations efficiently. You are expert in:
