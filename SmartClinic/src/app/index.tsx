@@ -49,29 +49,6 @@ export default function WelcomeScreen() {
         <Text style={styles.tagline}>Mobile Clinic Management System</Text>
       </View>
 
-      <View style={styles.middleSection}>
-        <View style={styles.featureRow}>
-          <View style={styles.featureItem}>
-            <View style={[styles.featureDot, { backgroundColor: AppColors.primary }]} />
-            <Text style={styles.featureText}>Book Appointments</Text>
-          </View>
-          <View style={styles.featureItem}>
-            <View style={[styles.featureDot, { backgroundColor: AppColors.secondary }]} />
-            <Text style={styles.featureText}>View Medical Records</Text>
-          </View>
-        </View>
-        <View style={styles.featureRow}>
-          <View style={styles.featureItem}>
-            <View style={[styles.featureDot, { backgroundColor: AppColors.primary }]} />
-            <Text style={styles.featureText}>Digital Prescriptions</Text>
-          </View>
-          <View style={styles.featureItem}>
-            <View style={[styles.featureDot, { backgroundColor: AppColors.secondary }]} />
-            <Text style={styles.featureText}>Secure Payments</Text>
-          </View>
-        </View>
-      </View>
-
       <View style={styles.bottomSection}>
         <TouchableOpacity
           style={styles.getStartedBtn}
@@ -127,37 +104,6 @@ const styles = StyleSheet.create({
     color: AppColors.textSecondary,
     marginTop: 8,
     letterSpacing: 0.5,
-  },
-  middleSection: {
-    flex: 1,
-    paddingHorizontal: 32,
-    gap: 16,
-    justifyContent: 'center',
-  },
-  featureRow: {
-    flexDirection: 'row',
-    gap: 16,
-  },
-  featureItem: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: AppColors.surface,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-  },
-  featureDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  featureText: {
-    fontSize: 12,
-    color: AppColors.text,
-    fontWeight: '500',
-    flex: 1,
   },
   bottomSection: {
     paddingHorizontal: 32,
