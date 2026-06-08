@@ -1,9 +1,12 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Image } from 'react-native';
 import { AppColors } from '@/constants/colors';
 import { ChatProvider } from '@/context/PatientChatContext';
 import { NotificationProvider } from '@/context/NotificationContext';
+
+const REYNA_AVATAR = require('../../../assets/ChatbotAvatar/reynabot.png');
 
 export default function PatientLayout() {
   return (
@@ -42,7 +45,7 @@ export default function PatientLayout() {
           <Tabs.Screen name="medical-records" options={{ title: 'Records',
             tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="file-document-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="chat" options={{ title: 'Reyna',
-            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="medical-bag" size={size} color={color} /> }} />
+            tabBarIcon: ({ focused }) => <Image source={REYNA_AVATAR} style={{ width: 28, height: 28, borderRadius: 14, opacity: focused ? 1 : 0.5 }} /> }} />
           <Tabs.Screen name="billing" options={{ title: 'Billing',
             tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="credit-card-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="prescriptions" options={{ title: 'Prescriptions',

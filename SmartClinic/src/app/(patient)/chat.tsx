@@ -13,7 +13,10 @@ import {
   Animated,
   Easing,
   RefreshControl,
+  Image,
 } from 'react-native';
+
+const REYNA_AVATAR = require('../../../assets/ChatbotAvatar/reynabot.png');
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppColors } from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
@@ -47,7 +50,7 @@ function TypingIndicator() {
   return (
     <View style={styles.typingBubble}>
       <View style={styles.botAvatarSmall}>
-        <MaterialCommunityIcons name="medical-bag" size={12} color={AppColors.white} />
+        <Image source={REYNA_AVATAR} style={styles.avatarImg} resizeMode="cover" />
       </View>
       <View style={styles.typingDots}>
         {[dot1, dot2, dot3].map((dot, i) => (
@@ -79,7 +82,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   return (
     <View style={styles.botRow}>
       <View style={styles.botAvatarSmall}>
-        <MaterialCommunityIcons name="medical-bag" size={12} color={AppColors.white} />
+        <Image source={REYNA_AVATAR} style={styles.avatarImg} resizeMode="cover" />
       </View>
       <View style={styles.botBubble}>
         <Text style={styles.botText}>{message.content}</Text>
@@ -166,7 +169,7 @@ export default function ChatScreen() {
       <View style={styles.header}>
         <View style={styles.headerCenter}>
           <View style={styles.headerAvatar}>
-            <MaterialCommunityIcons name="medical-bag" size={24} color={AppColors.white} />
+            <Image source={REYNA_AVATAR} style={styles.avatarImg} resizeMode="cover" />
           </View>
           <Text style={styles.headerName}>Reyna</Text>
           <View style={styles.onlineRow}>
@@ -268,14 +271,16 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   headerAvatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     borderWidth: 2,
     borderColor: 'rgba(255,255,255,0.4)',
+    overflow: 'hidden',
+  },
+  avatarImg: {
+    width: '100%',
+    height: '100%',
   },
   headerName: {
     fontSize: 16,
@@ -337,12 +342,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   botAvatarSmall: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: AppColors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    overflow: 'hidden',
   },
   botBubble: {
     backgroundColor: AppColors.white,

@@ -1,9 +1,12 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Image } from 'react-native';
 import { AppColors } from '@/constants/colors';
 import { StaffChatProvider } from '@/context/StaffChatContext';
 import { NotificationProvider } from '@/context/NotificationContext';
+
+const BALMOND_AVATAR = require('../../../assets/ChatbotAvatar/balmondbot.png');
 
 const STAFF_COLOR = '#059669';
 
@@ -44,7 +47,7 @@ export default function StaffLayout() {
           <Tabs.Screen name="patients" options={{ title: 'Patients',
             tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="account-group-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="chat" options={{ title: 'Balmond',
-            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="briefcase" size={size} color={color} /> }} />
+            tabBarIcon: ({ focused }) => <Image source={BALMOND_AVATAR} style={{ width: 28, height: 28, borderRadius: 14, opacity: focused ? 1 : 0.5 }} /> }} />
           <Tabs.Screen name="billing" options={{ title: 'Billing',
             tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="credit-card-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="reports" options={{ title: 'Reports',

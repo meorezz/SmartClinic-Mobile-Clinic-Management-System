@@ -1,9 +1,12 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Image } from 'react-native';
 import { AppColors } from '@/constants/colors';
 import { DoctorChatProvider } from '@/context/DoctorChatContext';
 import { NotificationProvider } from '@/context/NotificationContext';
+
+const VIOLET_AVATAR = require('../../../assets/ChatbotAvatar/violetbot.png');
 
 export default function DoctorLayout() {
   return (
@@ -42,7 +45,7 @@ export default function DoctorLayout() {
           <Tabs.Screen name="consultation" options={{ title: 'Consultation',
             tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="clipboard-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="chat" options={{ title: 'Violet',
-            tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="heart-pulse" size={size} color={color} /> }} />
+            tabBarIcon: ({ focused }) => <Image source={VIOLET_AVATAR} style={{ width: 28, height: 28, borderRadius: 14, opacity: focused ? 1 : 0.5 }} /> }} />
           <Tabs.Screen name="patients" options={{ title: 'Patients',
             tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="account-group-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="prescriptions" options={{ href: null }} />
