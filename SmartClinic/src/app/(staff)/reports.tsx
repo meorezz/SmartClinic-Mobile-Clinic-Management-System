@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { CalendarPicker } from '@/components/CalendarPicker';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -17,6 +17,17 @@ import type { AppointmentSummaryReport, RevenueReport, PatientVisitsReport } fro
 
 type ReportType = 'appointment' | 'revenue' | 'visits';
 
+// Returns { start, end } as 'YYYY-MM-DD' strings for current and previous month
+function getMonthRange(offset: 0 | -1) {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + offset; // 0-based, offset allows prev month
+  const first = new Date(year, month, 1);
+  const last = new Date(year, month + 1, 0);
+  const fmt = (d: Date) => d.toISOString().slice(0, 10);
+  return { start: fmt(first), end: fmt(last) };
+}
+
 export default function StaffReports() {
   const insets = useSafeAreaInsets();
   const [selectedType, setSelectedType] = useState<ReportType>('appointment');
@@ -27,6 +38,28 @@ export default function StaffReports() {
   const [appointmentReport, setAppointmentReport] = useState<AppointmentSummaryReport | null>(null);
   const [revenueReport, setRevenueReport] = useState<RevenueReport | null>(null);
   const [visitsReport, setVisitsReport] = useState<PatientVisitsReport | null>(null);
+
+  const [currentMonthRevenue, setCurrentMonthRevenue] = useState<RevenueReport | null>(null);
+  const [prevMonthRevenue, setPrevMonthRevenue] = useState<RevenueReport | null>(null);
+  const [monthlyLoading, setMonthlyLoading] = useState(false);
+
+  // Auto-fetch monthly overview whenever Revenue tab is selected
+  useEffect(() => {
+    if (selectedType !== 'revenue') return;
+    setMonthlyLoading(true);
+    const cur = getMonthRange(0);
+    const prev = getMonthRange(-1);
+    Promise.all([
+      api.getRevenueReport(cur.start, cur.end),
+      api.getRevenueReport(prev.start, prev.end),
+    ])
+      .then(([curData, prevData]) => {
+        setCurrentMonthRevenue(curData);
+        setPrevMonthRevenue(prevData);
+      })
+      .catch(() => {/* silently ignore — main report still works */})
+      .finally(() => setMonthlyLoading(false));
+  }, [selectedType]);
 
   const reportTypes: { type: ReportType; label: string; icon: keyof typeof MaterialCommunityIcons.glyphMap }[] = [
     { type: 'appointment', label: 'Appointment\nSummary', icon: 'calendar-outline' },
@@ -152,6 +185,80 @@ export default function StaffReports() {
                 <Text style={styles.reportRowValue}>{count}</Text>
               </View>
             ))}
+          </View>
+        )}
+
+        {/* Monthly Revenue Overview — auto-shown when revenue tab is active */}
+        {selectedType === 'revenue' && (
+          <View style={styles.reportCard}>
+            <View style={styles.monthlyHeader}>
+              <MaterialCommunityIcons name="chart-bar" size={18} color={AppColors.primary} />
+              <Text style={styles.reportTitle}>Monthly Overview</Text>
+            </View>
+            {monthlyLoading ? (
+              <ActivityIndicator color={AppColors.primary} style={{ marginVertical: 16 }} />
+            ) : (
+              <>
+                {/* Current Month */}
+                <Text style={styles.monthLabel}>
+                  {new Date().toLocaleString('default', { month: 'long', year: 'numeric' })}
+                </Text>
+                <View style={styles.reportStatRow}>
+                  <View style={[styles.reportStat, { borderLeftColor: AppColors.success }]}>
+                    <Text style={[styles.reportStatNumber, { color: AppColors.success }]}>
+                      RM {Number(currentMonthRevenue?.total_revenue ?? 0).toFixed(2)}
+                    </Text>
+                    <Text style={styles.reportStatLabel}>Revenue</Text>
+                  </View>
+                  <View style={[styles.reportStat, { borderLeftColor: AppColors.error }]}>
+                    <Text style={[styles.reportStatNumber, { color: AppColors.error }]}>
+                      RM {Number(currentMonthRevenue?.total_unpaid ?? 0).toFixed(2)}
+                    </Text>
+                    <Text style={styles.reportStatLabel}>Unpaid</Text>
+                  </View>
+                </View>
+
+                {/* Previous Month */}
+                <Text style={styles.monthLabel}>
+                  {new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1)
+                    .toLocaleString('default', { month: 'long', year: 'numeric' })}
+                </Text>
+                <View style={styles.reportStatRow}>
+                  <View style={[styles.reportStat, { borderLeftColor: AppColors.success }]}>
+                    <Text style={[styles.reportStatNumber, { color: AppColors.success }]}>
+                      RM {Number(prevMonthRevenue?.total_revenue ?? 0).toFixed(2)}
+                    </Text>
+                    <Text style={styles.reportStatLabel}>Revenue</Text>
+                  </View>
+                  <View style={[styles.reportStat, { borderLeftColor: AppColors.error }]}>
+                    <Text style={[styles.reportStatNumber, { color: AppColors.error }]}>
+                      RM {Number(prevMonthRevenue?.total_unpaid ?? 0).toFixed(2)}
+                    </Text>
+                    <Text style={styles.reportStatLabel}>Unpaid</Text>
+                  </View>
+                </View>
+
+                {/* Month-over-month change */}
+                {currentMonthRevenue && prevMonthRevenue && Number(prevMonthRevenue.total_revenue) > 0 && (
+                  <View style={styles.momRow}>
+                    <MaterialCommunityIcons
+                      name={Number(currentMonthRevenue.total_revenue) >= Number(prevMonthRevenue.total_revenue) ? 'trending-up' : 'trending-down'}
+                      size={16}
+                      color={Number(currentMonthRevenue.total_revenue) >= Number(prevMonthRevenue.total_revenue) ? AppColors.success : AppColors.error}
+                    />
+                    <Text style={[styles.momText, {
+                      color: Number(currentMonthRevenue.total_revenue) >= Number(prevMonthRevenue.total_revenue) ? AppColors.success : AppColors.error
+                    }]}>
+                      {Math.abs(
+                        ((Number(currentMonthRevenue.total_revenue) - Number(prevMonthRevenue.total_revenue)) /
+                          Number(prevMonthRevenue.total_revenue)) * 100
+                      ).toFixed(1)}%{' '}
+                      {Number(currentMonthRevenue.total_revenue) >= Number(prevMonthRevenue.total_revenue) ? 'vs last month' : 'vs last month'}
+                    </Text>
+                  </View>
+                )}
+              </>
+            )}
           </View>
         )}
 
@@ -319,4 +426,33 @@ const styles = StyleSheet.create({
   },
   reportRowLabel: { fontSize: 14, color: AppColors.textSecondary },
   reportRowValue: { fontSize: 14, fontWeight: '600', color: AppColors.text },
+  monthlyHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 4,
+  },
+  monthLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: AppColors.textSecondary,
+    marginTop: 12,
+    marginBottom: 8,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  momRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 12,
+    backgroundColor: AppColors.surface,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  momText: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
 });
