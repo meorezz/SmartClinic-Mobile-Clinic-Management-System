@@ -17,7 +17,15 @@
       "PowerShell(Get-ChildItem \"C:\\\\Users\\\\USER\\\\AppData\\\\Local\\\\Temp\\\\smartclinic-logs\" -Recurse -File | ForEach-Object { $_.FullName })",
       "PowerShell(pip install pymssql --quiet 2>&1)",
       "mcp__Claude_in_Chrome__navigate",
-      "Bash(ls -la /tmp/sc-logs3/ 2>/dev/null || echo \"not found\" *)"
+      "Bash(ls -la /tmp/sc-logs3/ 2>/dev/null || echo \"not found\" *)",
+      "Bash(dir /a /b)",
+      "Bash(findstr /i \"env\")",
+      "Bash(az account *)",
+      "Bash(az webapp *)",
+      "Bash(git -C \"C:\\\\Users\\\\USER\\\\Documents\\\\GitHub\\\\SmartClinic-Mobile-Clinic-Management-System\" ls-files --error-unmatch FlaskAPI/.env)",
+      "Bash(git -C \"C:\\\\Users\\\\USER\\\\Documents\\\\GitHub\\\\SmartClinic-Mobile-Clinic-Management-System\" check-ignore -v FlaskAPI/.env)",
+      "Bash(git -C \"C:\\\\Users\\\\USER\\\\Documents\\\\GitHub\\\\SmartClinic-Mobile-Clinic-Management-System\" log --all --oneline -- FlaskAPI/.env)",
+      "Bash(git -C \"C:\\\\Users\\\\USER\\\\Documents\\\\GitHub\\\\SmartClinic-Mobile-Clinic-Management-System\" log --all -p -S \"ANTHROPIC_API_KEY=sk-ant\" -- FlaskAPI/.env)"
     ]
   }
 }

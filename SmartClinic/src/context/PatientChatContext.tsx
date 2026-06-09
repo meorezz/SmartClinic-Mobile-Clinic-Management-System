@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
 import { sendChatMessage, ChatMessage } from '@/services/chatService';
 
 // ── Module-level cache (survives tab switches & remounts, resets on full app restart) ──
@@ -35,7 +35,6 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [showQuickReplies, setShowQuickRepliesState] = useState<boolean>(cache.showQuickReplies);
   const greetingInitialised = useRef(cache.messages.length > 0);
-  const pendingGreetingName = useRef<string | null>(null);
 
   // Keep module-level cache in sync
   const setMessages = useCallback((updater: ChatMessage[] | ((prev: ChatMessage[]) => ChatMessage[])) => {
@@ -55,7 +54,6 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const initGreeting = useCallback((patientName: string) => {
     if (greetingInitialised.current) return;
     greetingInitialised.current = true;
-    pendingGreetingName.current = patientName;
     setMessages([makeGreeting(patientName)]);
   }, [setMessages]);
 
@@ -73,42 +71,40 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
       timestamp: new Date(),
     };
 
-    setMessages((prev) => {
-      const updated = [...prev, userMsg];
-      // Filter out greeting so it's never sent to the API
-      const apiMessages = updated.filter((m) => m.id !== GREETING_ID);
+    // Build updated list from cache (avoids stale closure) and sync state
+    const updated = [...cache.messages, userMsg];
+    setMessages(updated);
 
-      setIsLoading(true);
-      sendChatMessage(apiMessages)
-        .then((reply) => {
-          const botMsg: ChatMessage = {
-            id: (Date.now() + 1).toString(),
-            role: 'assistant',
-            content: reply,
-            timestamp: new Date(),
-          };
-          setMessages((prev2) => [...prev2, botMsg]);
-        })
-        .catch((err: any) => {
-          const detail = err?.message ? ` (${err.message})` : '';
-          const errMsg: ChatMessage = {
-            id: (Date.now() + 1).toString(),
-            role: 'assistant',
-            content: `Sorry, I'm having trouble connecting right now. Please check your connection and try again.${detail} 🔄`,
-            timestamp: new Date(),
-          };
-          setMessages((prev2) => [...prev2, errMsg]);
-        })
-        .finally(() => setIsLoading(false));
+    // Filter out greeting so it's never sent to the API
+    const apiMessages = updated.filter((m) => m.id !== GREETING_ID);
 
-      return updated;
-    });
+    setIsLoading(true);
+    try {
+      const reply = await sendChatMessage(apiMessages);
+      const botMsg: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: reply,
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+    } catch (err: any) {
+      const detail = err?.message ? ` (${err.message})` : '';
+      const errMsg: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: `Sorry, I'm having trouble connecting right now. Please check your connection and try again.${detail} 🔄`,
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, errMsg]);
+    } finally {
+      setIsLoading(false);
+    }
   }, [isLoading, setMessages, setShowQuickReplies]);
 
   // ── Reset chat ────────────────────────────────────────────────────────────
   const resetChat = useCallback((patientName: string) => {
     greetingInitialised.current = true;
-    pendingGreetingName.current = patientName;
     setIsLoading(false);
     setShowQuickReplies(true);
     setMessages([makeGreeting(patientName)]);
