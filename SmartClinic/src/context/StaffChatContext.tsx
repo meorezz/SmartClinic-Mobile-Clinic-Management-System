@@ -84,11 +84,12 @@ export function StaffChatProvider({ children }: { children: React.ReactNode }) {
           };
           setMessages((prev2) => [...prev2, botMsg]);
         })
-        .catch(() => {
+        .catch((err: any) => {
+          const detail = err?.message ? ` (${err.message})` : '';
           const errMsg: ChatMessage = {
             id: (Date.now() + 1).toString(),
             role: 'assistant',
-            content: "Sorry, I'm having trouble connecting right now. Please try again. 🔄",
+            content: `Sorry, I'm having trouble connecting right now. Please try again.${detail} 🔄`,
             timestamp: new Date(),
           };
           setMessages((prev2) => [...prev2, errMsg]);
