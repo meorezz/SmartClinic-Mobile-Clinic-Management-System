@@ -1097,7 +1097,11 @@ def chat():
         if not claude_messages:
             return jsonify({"error": "No valid messages"}), 400
 
-        client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+        api_key = os.getenv("ANTHROPIC_API_KEY")
+        if not api_key:
+            return jsonify({"error": "ANTHROPIC_API_KEY is not configured on the server."}), 503
+
+        client = anthropic.Anthropic(api_key=api_key)
         reply = _run_tool_loop(client, system, tools, claude_messages, tool_executor)
 
         return jsonify({"message": reply, "role": "assistant"})

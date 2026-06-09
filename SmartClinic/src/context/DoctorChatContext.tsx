@@ -69,34 +69,34 @@ export function DoctorChatProvider({ children }: { children: React.ReactNode }) 
       timestamp: new Date(),
     };
 
-    setMessages((prev) => {
-      const updated = [...prev, userMsg];
-      const apiMessages = updated.filter((m) => m.id !== GREETING_ID);
+    // Add user message and capture the updated list synchronously
+    const updatedMessages = [...cache.messages, userMsg];
+    setMessages(updatedMessages);
 
-      setIsLoading(true);
-      sendChatMessage(apiMessages)
-        .then((reply) => {
-          const botMsg: ChatMessage = {
-            id: (Date.now() + 1).toString(),
-            role: 'assistant',
-            content: reply,
-            timestamp: new Date(),
-          };
-          setMessages((prev2) => [...prev2, botMsg]);
-        })
-        .catch(() => {
-          const errMsg: ChatMessage = {
-            id: (Date.now() + 1).toString(),
-            role: 'assistant',
-            content: "Sorry, I'm having trouble connecting right now. Please try again. 🔄",
-            timestamp: new Date(),
-          };
-          setMessages((prev2) => [...prev2, errMsg]);
-        })
-        .finally(() => setIsLoading(false));
+    const apiMessages = updatedMessages.filter((m) => m.id !== GREETING_ID);
 
-      return updated;
-    });
+    setIsLoading(true);
+    try {
+      const reply = await sendChatMessage(apiMessages);
+      const botMsg: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: reply,
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+    } catch (err: any) {
+      const detail = err?.message ? ` (${err.message})` : '';
+      const errMsg: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: `Sorry, I'm having trouble connecting right now. Please try again.${detail} 🔄`,
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, errMsg]);
+    } finally {
+      setIsLoading(false);
+    }
   }, [isLoading, setMessages, setShowQuickReplies]);
 
   // ── Reset chat ────────────────────────────────────────────────────────────

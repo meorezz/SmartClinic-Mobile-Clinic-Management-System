@@ -42,7 +42,7 @@ function notifIcon(type: NotificationType): { name: keyof typeof MaterialCommuni
 export default function StaffNotifications() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { notifications, unreadCount, loading, fetchNotifications, markRead, markAllRead } =
+  const { notifications, unreadCount, loading, fetchNotifications, markRead, markAllRead, clearAll } =
     useNotifications();
 
   useFocusEffect(
@@ -72,13 +72,18 @@ export default function StaffNotifications() {
             </View>
           )}
         </View>
-        {unreadCount > 0 ? (
-          <TouchableOpacity onPress={markAllRead} style={styles.markAllBtn}>
-            <Text style={styles.markAllText}>Mark all read</Text>
-          </TouchableOpacity>
-        ) : (
-          <View style={{ width: 80 }} />
-        )}
+        <View style={styles.headerActions}>
+          {unreadCount > 0 && (
+            <TouchableOpacity onPress={markAllRead}>
+              <Text style={styles.markAllText}>Mark all read</Text>
+            </TouchableOpacity>
+          )}
+          {notifications.length > 0 && (
+            <TouchableOpacity onPress={clearAll}>
+              <Text style={styles.clearText}>Clear</Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
 
       {loading ? (
@@ -175,8 +180,9 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   headerBadgeText: { fontSize: 11, fontWeight: '700', color: '#fff' },
-  markAllBtn: { width: 80, alignItems: 'flex-end' },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   markAllText: { fontSize: 12, fontWeight: '700', color: AppColors.primary },
+  clearText: { fontSize: 12, fontWeight: '700', color: '#E53935' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   emptyContainer: {
     marginTop: 80,

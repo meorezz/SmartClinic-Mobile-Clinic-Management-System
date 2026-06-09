@@ -342,6 +342,13 @@ export async function markAllNotificationsRead(): Promise<void> {
   await handleResponse<unknown>(res);
 }
 
+export async function clearAllNotifications(): Promise<void> {
+  const res = await authFetch(API_ENDPOINTS.notifications, {
+    method: 'DELETE',
+  });
+  await handleResponse<unknown>(res);
+}
+
 // Reports
 export async function getAppointmentSummary(
   startDate?: string,

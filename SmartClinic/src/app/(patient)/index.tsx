@@ -95,21 +95,6 @@ export default function PatientDashboard() {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.searchWrapper}>
-        <View style={styles.searchBar}>
-          <MaterialCommunityIcons name="magnify" size={20} color={AppColors.textLight} />
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search doctors, records..."
-            placeholderTextColor={AppColors.textLight}
-            value={search}
-            onChangeText={setSearch}
-          />
-          <View style={styles.searchDivider} />
-          <MaterialCommunityIcons name="tune-variant" size={20} color={AppColors.primary} />
-        </View>
-      </View>
-
       <View style={styles.bannerWrapper}>
         <View style={styles.banner}>
           <View style={styles.bannerCircleLg} />

@@ -33,6 +33,7 @@ const SPECIALIZATIONS = [
   'Radiology',
   'Surgery',
   'Urology',
+  'Other',
 ];
 
 export default function RegisterDoctorScreen() {
@@ -53,6 +54,7 @@ export default function RegisterDoctorScreen() {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [customSpecialization, setCustomSpecialization] = useState('');
 
   const updateField = (field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -75,6 +77,10 @@ export default function RegisterDoctorScreen() {
     const { specialization, license_number } = form;
     if (!specialization.trim()) {
       Alert.alert('Missing Fields', 'Please select a specialization.');
+      return false;
+    }
+    if (specialization === 'Other' && !customSpecialization.trim()) {
+      Alert.alert('Missing Fields', 'Please enter your specialization.');
       return false;
     }
     if (!license_number.trim()) {
@@ -106,7 +112,7 @@ export default function RegisterDoctorScreen() {
         username: form.username.trim(),
         email: form.email.trim(),
         phone_number: form.phone_number.trim(),
-        specialization: form.specialization,
+        specialization: form.specialization === 'Other' ? customSpecialization.trim() : form.specialization,
         license_number: form.license_number.trim(),
         password: form.password,
         role: 'Doctor',
@@ -198,7 +204,7 @@ export default function RegisterDoctorScreen() {
               />
               <InputField
                 label="Username *"
-                icon="at-outline"
+                icon="at"
                 placeholder="Choose a username"
                 value={form.username}
                 onChangeText={(v) => updateField('username', v)}
@@ -206,7 +212,7 @@ export default function RegisterDoctorScreen() {
               />
               <InputField
                 label="Email *"
-                icon="mail-outline"
+                icon="email-outline"
                 placeholder="doctor@clinic.com"
                 value={form.email}
                 onChangeText={(v) => updateField('email', v)}
@@ -215,7 +221,7 @@ export default function RegisterDoctorScreen() {
               />
               <InputField
                 label="Phone Number *"
-                icon="call-outline"
+                icon="phone-outline"
                 placeholder="e.g., 0123456789"
                 value={form.phone_number}
                 onChangeText={(v) => updateField('phone_number', v)}
@@ -261,6 +267,18 @@ export default function RegisterDoctorScreen() {
                     ))}
                   </View>
                 </ScrollView>
+                {form.specialization === 'Other' && (
+                  <View style={styles.customSpecWrapper}>
+                    <TextInput
+                      style={styles.customSpecInput}
+                      placeholder="Enter your specialization"
+                      placeholderTextColor={AppColors.textLight}
+                      value={customSpecialization}
+                      onChangeText={setCustomSpecialization}
+                      autoCapitalize="words"
+                    />
+                  </View>
+                )}
               </View>
 
               <InputField
@@ -554,6 +572,19 @@ const styles = StyleSheet.create({
   },
   specChipTextActive: {
     color: AppColors.white,
+  },
+  customSpecWrapper: {
+    marginTop: 12,
+  },
+  customSpecInput: {
+    backgroundColor: AppColors.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: AppColors.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 14,
+    color: AppColors.text,
   },
 
   // Summary card (step 3)

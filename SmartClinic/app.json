@@ -32,7 +32,13 @@
           "imageWidth": 200
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow SmartClinic to access your photos to update your profile picture."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

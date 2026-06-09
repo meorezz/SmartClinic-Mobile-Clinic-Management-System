@@ -45,7 +45,7 @@ export default function DoctorLayout() {
           <Tabs.Screen name="consultation" options={{ title: 'Consultation',
             tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="clipboard-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="chat" options={{ title: 'Violet',
-            tabBarIcon: ({ focused }) => <Image source={VIOLET_AVATAR} style={{ width: 28, height: 28, borderRadius: 14, opacity: focused ? 1 : 0.5 }} /> }} />
+            tabBarIcon: ({ focused }) => <Image source={VIOLET_AVATAR} style={{ width: 28, height: 28, borderRadius: 14, opacity: focused ? 1 : 0.5, marginTop: -4 }} /> }} />
           <Tabs.Screen name="patients" options={{ title: 'Patients',
             tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="account-group-outline" size={size} color={color} /> }} />
           <Tabs.Screen name="prescriptions" options={{ href: null }} />

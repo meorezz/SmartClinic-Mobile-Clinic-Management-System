@@ -17,6 +17,7 @@ interface NotificationContextType {
   fetchNotifications: () => Promise<void>;
   markRead: (id: number) => Promise<void>;
   markAllRead: () => Promise<void>;
+  clearAll: () => Promise<void>;
 }
 
 const NotificationContext = createContext<NotificationContextType | null>(null);
@@ -71,6 +72,16 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
     }
   }, []);
 
+  const clearAll = useCallback(async () => {
+    try {
+      await api.clearAllNotifications();
+      setNotifications([]);
+      setUnreadCount(0);
+    } catch {
+      // ignore
+    }
+  }, []);
+
   // Start / stop polling based on auth state
   useEffect(() => {
     if (!isAuthenticated) {
@@ -100,7 +111,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
 
   return (
     <NotificationContext.Provider
-      value={{ notifications, unreadCount, loading, fetchNotifications, markRead, markAllRead }}>
+      value={{ notifications, unreadCount, loading, fetchNotifications, markRead, markAllRead, clearAll }}>
       {children}
     </NotificationContext.Provider>
   );

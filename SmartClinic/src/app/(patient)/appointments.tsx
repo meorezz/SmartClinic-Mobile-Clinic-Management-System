@@ -77,6 +77,9 @@ export default function PatientAppointments() {
   const [reason, setReason] = useState('');
   const [loadingSlots, setLoadingSlots] = useState(false);
 
+  // Doctor search filter
+  const [doctorSearch, setDoctorSearch] = useState('');
+
   // Booking flow step: 1 = pick doctor, 2 = pick date/slot, 3 = confirm
   const [bookingStep, setBookingStep] = useState(1);
 
@@ -211,6 +214,7 @@ export default function PatientAppointments() {
     setSelectedSlot(null);
     setReason('');
     setBookingStep(1);
+    setDoctorSearch('');
   };
 
   // ── Reschedule handlers ─────────────────────────────────
@@ -258,6 +262,17 @@ export default function PatientAppointments() {
       setRescheduling(false);
     }
   };
+
+  // ── Filtered doctors list ────────────────────────────────
+  const filteredDoctors = useMemo(() => {
+    const q = doctorSearch.trim().toLowerCase();
+    if (!q) return doctors;
+    return doctors.filter(
+      (d) =>
+        d.full_name.toLowerCase().includes(q) ||
+        (d.specialization && d.specialization.toLowerCase().includes(q))
+    );
+  }, [doctors, doctorSearch]);
 
   // ── Selected doctor info for booking ────────────────────
   const selectedDoctorInfo = doctors.find((d) => d.doctor_id === selectedDoctor);
@@ -420,6 +435,24 @@ export default function PatientAppointments() {
             {bookingStep === 1 && (
               <>
                 <Text style={styles.fieldLabel}>Choose a Doctor</Text>
+                {/* Search bar */}
+                <View style={styles.searchBar}>
+                  <MaterialCommunityIcons name="magnify" size={18} color={AppColors.textLight} />
+                  <TextInput
+                    style={styles.searchInput}
+                    placeholder="Search by name or specialization"
+                    placeholderTextColor={AppColors.textLight}
+                    value={doctorSearch}
+                    onChangeText={setDoctorSearch}
+                    returnKeyType="search"
+                    clearButtonMode="while-editing"
+                  />
+                  {doctorSearch.length > 0 && (
+                    <TouchableOpacity onPress={() => setDoctorSearch('')}>
+                      <MaterialCommunityIcons name="close-circle" size={18} color={AppColors.textLight} />
+                    </TouchableOpacity>
+                  )}
+                </View>
                 {doctors.length === 0 ? (
                   <View style={styles.noSlotsMsg}>
                     <MaterialCommunityIcons name="information-outline" size={18} color={AppColors.textLight} />
@@ -427,8 +460,13 @@ export default function PatientAppointments() {
                       {doctorsLoadError ? doctorsLoadError : 'No doctors found. Please try again later.'}
                     </Text>
                   </View>
+                ) : filteredDoctors.length === 0 ? (
+                  <View style={styles.noSlotsMsg}>
+                    <MaterialCommunityIcons name="magnify" size={18} color={AppColors.textLight} />
+                    <Text style={styles.noSlotsMsgText}>No doctors match your search.</Text>
+                  </View>
                 ) : (
-                  doctors.map((doc) => (
+                  filteredDoctors.map((doc) => (
                     <TouchableOpacity
                       key={doc.doctor_id}
                       style={[
@@ -974,6 +1012,26 @@ const styles = StyleSheet.create({
     color: AppColors.text,
     marginTop: 20,
     marginBottom: 10,
+  },
+
+  // Doctor search bar
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: AppColors.surface,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+    marginBottom: 12,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 14,
+    color: AppColors.text,
+    padding: 0,
   },
 
   // Doctor selection cards (Step 1)

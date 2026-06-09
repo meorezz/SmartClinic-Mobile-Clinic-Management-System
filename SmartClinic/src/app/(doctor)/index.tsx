@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: { fontSize: 17, fontWeight: '800', color: AppColors.text, marginBottom: 14, letterSpacing: -0.2 },
   seeAll: { fontSize: 13, fontWeight: '700', color: AppColors.primary, marginBottom: 14 },
-  actionsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  actionsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'center' },
   actionCard: {
     width: '47%', backgroundColor: AppColors.white,
     borderRadius: 18, padding: 16,
