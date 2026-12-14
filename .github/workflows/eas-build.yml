@@ -1,6 +1,11 @@
 name: EAS Build (Android)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "SmartClinic/**"
+      - ".github/workflows/eas-build.yml"
   workflow_dispatch:
     inputs:
       profile:
